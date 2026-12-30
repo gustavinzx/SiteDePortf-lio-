@@ -21,73 +21,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Parallax 3D na Bonequinha da Giovanna + Câmera Glass
-  const heroStage = document.getElementById('hero-3d-stage');
-  const mascotCard = document.getElementById('giovanna-mascot');
-  const floatingCam = document.getElementById('floating-glass-cam');
-
-  if (heroStage && mascotCard) {
-    heroStage.addEventListener('mousemove', (e) => {
-      const rect = heroStage.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-      mascotCard.style.transform = `perspective(900px) rotateY(${x * 16}deg) rotateX(${-y * 12}deg) translate3d(${x * 10}px, ${y * 8}px, 0)`;
-      if (floatingCam) {
-        floatingCam.style.transform = `perspective(900px) rotateY(${-x * 22}deg) rotateX(${y * 16}deg) translate3d(${-x * 18}px, ${-y * 14}px, 0)`;
-      }
-    });
-
-    heroStage.addEventListener('mouseleave', () => {
-      mascotCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translate3d(0,0,0)';
-      if (floatingCam) {
-        floatingCam.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translate3d(0,0,0)';
-      }
-    });
-  }
-
-  // 3. Efeito de Flash + Corações ao clicar no Avatar 3D
-  function triggerAvatarSparkle(clientX, clientY) {
-    const flash = document.createElement('div');
-    flash.className = 'camera-flash-overlay';
-    document.body.appendChild(flash);
-    setTimeout(() => flash.remove(), 550);
-
-    const icons = ['💖', '✨', '📸', '💜'];
-    for (let i = 0; i < 7; i++) {
-      const p = document.createElement('span');
-      p.className = 'pop-particle text-xl select-none';
-      p.textContent = icons[i % icons.length];
-      const offsetX = (Math.random() - 0.5) * 120;
-      const offsetY = (Math.random() - 0.5) * 45;
-      p.style.left = `${clientX + offsetX}px`;
-      p.style.top = `${clientY + offsetY}px`;
-      document.body.appendChild(p);
-      setTimeout(() => p.remove(), 950);
-    }
-  }
-
-  const avatarTrigger = document.getElementById('avatar-interactive-trigger');
+  // 2. Interação com a Bonequinha 3D (acena ao clicar e alterna mensagem de boas-vindas)
+  const canvas3d = document.getElementById('giovanna-3d-canvas');
   const speechBubble = document.getElementById('avatar-speech');
   const speeches = [
-    'Oi! Tudo bem? Venha conhecer meu trabalho ✨',
-    'Click! 📸 Câmera pronta para eternizar o seu momento!',
-    'Quer fazer um tour rápido comigo pelo portfólio? 💜',
-    'Fotografia, Real Time, Retratos & Social Media 🎀'
+    'Oi! Tudo bem? Venha conhecer meu trabalho.',
+    'Gire o modelo em 360 graus e explore o portfólio.',
+    'Clique em "Fazer Tour Guiado" para eu te mostrar cada seção.',
+    'Fotografia, Real Time, Retratos e Social Media.'
   ];
   let speechIndex = 0;
 
-  if (avatarTrigger) {
-    avatarTrigger.addEventListener('click', (e) => {
-      triggerAvatarSparkle(e.clientX, e.clientY);
-      if (speechBubble) {
-        speechIndex = (speechIndex + 1) % speeches.length;
-        speechBubble.textContent = speeches[speechIndex];
-      }
+  if (canvas3d && speechBubble) {
+    canvas3d.addEventListener('click', () => {
+      speechIndex = (speechIndex + 1) % speeches.length;
+      speechBubble.textContent = speeches[speechIndex];
     });
   }
 
-  // 4. Tour Guiado Interativo com a Bonequinha 3D
+  // 3. Tour Guiado Interativo
   const tourDock = document.getElementById('tour-dock');
   const tourText = document.getElementById('tour-dock-text');
   const tourStepBadge = document.getElementById('tour-step-badge');
@@ -103,22 +55,22 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       targetId: 'trabalhos',
       badge: 'Passo 1 de 4',
-      text: 'Aqui ficam meus destaques: Showreel e Coberturas Real Time feitas ao vivo para Stories! ⚡'
+      text: 'Aqui ficam os destaques: Showreel e Coberturas Real Time feitas ao vivo para Stories.'
     },
     {
       targetId: 'videos',
       badge: 'Passo 2 de 4',
-      text: 'Nessa vitrine estão meus Vídeos & Reels para redes sociais. Passe o mouse ou clique para assistir! 🎬'
+      text: 'Nessa vitrine estão os Vídeos e Reels para redes sociais. Passe o mouse ou clique para assistir.'
     },
     {
       targetId: 'galerias',
       badge: 'Passo 3 de 4',
-      text: 'Aqui você navega pelas minhas galerias de fotografia: Casamentos, Retratos, Cultura e Eventos! 📸'
+      text: 'Aqui você acessa todas as galerias de fotografia: Casamento, Retratos, Cultura e Eventos.'
     },
     {
       targetId: 'orcamento',
       badge: 'Passo 4 de 4',
-      text: 'Gostou? Monte seu orçamento rápido aqui e já me chama direto no WhatsApp! 💖'
+      text: 'Gostou do trabalho? Monte seu orçamento rápido aqui e envie direto para o WhatsApp.'
     }
   ];
 
@@ -150,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tourText.textContent = step.text;
 
     if (tourNextBtn) {
-      tourNextBtn.textContent = idx === tourSteps.length - 1 ? 'Concluir ✨' : 'Próximo →';
+      tourNextBtn.textContent = idx === tourSteps.length - 1 ? 'Concluir' : 'Próximo';
     }
     if (tourPrevBtn) {
       tourPrevBtn.disabled = idx === 0;
@@ -164,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function startTour() {
+    if (typeof window.triggerGiovannaWave === 'function') window.triggerGiovannaWave();
     showTourStep(0);
   }
 
@@ -191,22 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Tilt 3D nos Bento Cards (desktop)
-  if (window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('.tilt-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(1000px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) translateY(-4px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
-  }
-
-  // 6. Filtros de Categoria do Portfólio (Home)
+  // 4. Filtros de Categoria do Portfólio
   const filterButtons = document.querySelectorAll('.filter-btn');
   const filterItems = document.querySelectorAll('[data-category]');
 
@@ -227,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Carrossel MODOA ("Favoritos") com setas < > e botão de curtir ❤️
+  // 5. Carrossel "Favoritos" com setas e curtida
   const favCarousel = document.getElementById('favorites-carousel');
   const favPrev = document.getElementById('fav-prev');
   const favNext = document.getElementById('fav-next');
@@ -245,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const key = `gl_like_${btn.getAttribute('data-like-id')}`;
     const icon = btn.querySelector('i');
     if (localStorage.getItem(key) === '1' && icon) {
-      icon.className = 'fa-solid fa-heart text-pink-500';
+      icon.className = 'fa-solid fa-heart text-pink-400';
     }
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -253,15 +191,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const liked = localStorage.getItem(key) === '1';
       if (liked) {
         localStorage.removeItem(key);
-        if (icon) icon.className = 'fa-regular fa-heart text-plum';
+        if (icon) icon.className = 'fa-regular fa-heart text-white/80';
       } else {
         localStorage.setItem(key, '1');
-        if (icon) icon.className = 'fa-solid fa-heart text-pink-500 scale-125 transition-transform';
+        if (icon) icon.className = 'fa-solid fa-heart text-pink-400 scale-125 transition-transform';
       }
     });
   });
 
-  // 8. Modal Player de Vídeo com Próximo / Anterior
+  // 6. Modal Player de Vídeo com Próximo / Anterior
   const videoModal = document.getElementById('video-modal');
   const modalPlayer = document.getElementById('modal-video-player');
   const modalTitle = document.getElementById('modal-video-title');
@@ -318,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowLeft') loadVideoByIndex(currentVideoIdx - 1);
   });
 
-  // 9. Preview mudo ao passar o mouse nos cards de vídeo
+  // 7. Preview mudo ao passar o mouse nos cards de vídeo
   document.querySelectorAll('.video-hover-preview').forEach((video) => {
     const parent = video.closest('[data-video-src]');
     if (!parent) return;
@@ -330,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 10. Simulador de Orçamento Rápido -> WhatsApp
+  // 8. Simulador de Orçamento Rápido -> WhatsApp
   const quoteForm = document.getElementById('quote-form');
   if (quoteForm) {
     quoteForm.addEventListener('submit', (e) => {
