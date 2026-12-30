@@ -1,16 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg-base: #1f0a33;
-  --ink-primary: #ffffff;
-  --ink-secondary: rgba(255, 240, 250, 0.82);
-  --pink-accent: #ff5ca8;
-  --pink-soft: #ffb3d9;
-  --lilac-accent: #c084fc;
-  --glass-bg: rgba(255, 255, 255, 0.13);
-  --glass-bg-strong: rgba(255, 255, 255, 0.21);
-  --glass-border: rgba(255, 255, 255, 0.36);
-  --glass-shadow: 0 20px 50px rgba(12, 3, 24, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.42);
+  --ink-primary: #1e1229;
+  --ink-secondary: #5e4b70;
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 20px 48px rgba(168, 85, 247, 0.12), 0 4px 16px rgba(236, 72, 153, 0.08);
 }
 
 * {
@@ -26,110 +22,88 @@ html {
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink-primary);
-  background-color: var(--bg-base);
+  background-color: #fbf5ff;
   background-image:
-    radial-gradient(circle at 15% 18%, rgba(236, 72, 153, 0.65) 0%, transparent 45%),
-    radial-gradient(circle at 85% 14%, rgba(168, 85, 247, 0.7) 0%, transparent 46%),
-    radial-gradient(circle at 75% 75%, rgba(244, 114, 182, 0.55) 0%, transparent 48%),
-    radial-gradient(circle at 20% 82%, rgba(139, 92, 246, 0.62) 0%, transparent 50%),
-    linear-gradient(135deg, #250b3d 0%, #4b1259 48%, #701a66 100%);
+    radial-gradient(at 10% 10%, rgba(244, 114, 182, 0.34) 0px, transparent 48%),
+    radial-gradient(at 90% 15%, rgba(192, 132, 252, 0.38) 0px, transparent 50%),
+    radial-gradient(at 80% 78%, rgba(249, 168, 212, 0.32) 0px, transparent 50%),
+    radial-gradient(at 15% 85%, rgba(216, 180, 254, 0.35) 0px, transparent 48%);
   background-attachment: fixed;
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-.logo-giovanna {
-  font-family: 'Great Vibes', cursive !important;
-  font-weight: 400 !important;
 }
 
 .font-editorial {
   font-family: 'Bodoni Moda', Georgia, serif;
 }
 
-/* Formas vívidas atrás do vidro para criar profundidade real de Glassmorphism */
+/* Orbs suaves para profundidade atrás do vidro */
 .bg-orb {
   position: fixed;
   border-radius: 9999px;
-  filter: blur(45px);
+  filter: blur(75px);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.75;
-  animation: orbFloat 18s ease-in-out infinite alternate;
+  opacity: 0.65;
 }
 
 .bg-orb-1 {
-  width: 380px;
-  height: 380px;
-  top: -60px;
-  left: -60px;
-  background: linear-gradient(135deg, #ff4da6, #c084fc);
+  width: 420px;
+  height: 420px;
+  top: -100px;
+  left: -90px;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.55), transparent 70%);
 }
 
 .bg-orb-2 {
-  width: 440px;
-  height: 440px;
-  top: 22%;
-  right: -90px;
-  background: linear-gradient(135deg, #a855f7, #f472b6);
-  animation-delay: -6s;
+  width: 480px;
+  height: 480px;
+  top: 28%;
+  right: -120px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.45), transparent 70%);
 }
 
 .bg-orb-3 {
-  width: 360px;
-  height: 360px;
-  bottom: -80px;
-  left: 28%;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
-  animation-delay: -10s;
+  width: 380px;
+  height: 380px;
+  bottom: -90px;
+  left: 30%;
+  background: radial-gradient(circle, rgba(232, 121, 249, 0.38), transparent 70%);
 }
 
-@keyframes orbFloat {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(40px, -30px) scale(1.1); }
-}
-
-/* Painéis Glassmorphism Reais (baixa opacidade + blur + borda luminosa + sombra interna) */
+/* Painéis Glassmorphism limpos */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
 
 .glass-panel-strong {
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  box-shadow: 0 22px 55px rgba(10, 2, 22, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 22px 52px rgba(168, 85, 247, 0.14), 0 6px 18px rgba(236, 72, 153, 0.09);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(22px) saturate(185%);
-  -webkit-backdrop-filter: blur(22px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  box-shadow: 0 14px 35px rgba(12, 3, 24, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 32px rgba(147, 51, 234, 0.1);
 }
 
 .bento-card {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .bento-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.65);
-  box-shadow: 0 28px 65px rgba(12, 3, 24, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-}
-
-/* Destaque de seção durante o Tour Guiado */
-.tour-highlight {
-  box-shadow: 0 0 0 2px rgba(255, 133, 198, 0.85), 0 28px 70px rgba(236, 72, 153, 0.35) !important;
-  transition: box-shadow 0.4s ease;
+  border-color: #ffffff;
+  box-shadow: 0 26px 60px rgba(168, 85, 247, 0.18), 0 8px 22px rgba(236, 72, 153, 0.12);
 }
 
 @keyframes floatGentle {
@@ -138,42 +112,7 @@ body {
 }
 
 .animate-float-gentle {
-  animation: floatGentle 5s ease-in-out infinite;
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(-3deg); }
-  50% { transform: translateY(-10px) rotate(2deg); }
-}
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-/* Callout pins estilo Stackwell em Glassmorphism */
-.callout-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #ff7ac6, #c084fc);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45), 0 0 16px rgba(255, 92, 168, 0.75);
-}
-
-/* Filtros ativos */
-.filter-btn.active {
-  background: linear-gradient(135deg, #ec4899, #a855f7);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 10px 24px rgba(236, 72, 153, 0.35);
-}
-
-/* Hide scrollbar for MODOA horizontal strip */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  animation: floatGentle 5.5s ease-in-out infinite;
 }
 
 /* Botão WhatsApp flutuante */
@@ -181,24 +120,24 @@ body {
   position: fixed;
   bottom: max(22px, env(safe-area-inset-bottom, 22px));
   right: 22px;
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   background: linear-gradient(135deg, #ec4899, #a855f7);
   color: #ffffff;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  font-size: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 28px rgba(236, 72, 153, 0.3);
   z-index: 90;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease;
   text-decoration: none;
 }
 
 .whatsapp-btn:hover {
-  transform: scale(1.1) translateY(-2px);
+  transform: scale(1.08);
 }
 
 ::-webkit-scrollbar {
@@ -207,10 +146,10 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #220a38;
+  background: #f8edff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #f472b6, #a855f7);
+  background: linear-gradient(180deg, #f472b6, #c084fc);
   border-radius: 10px;
 }
