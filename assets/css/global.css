@@ -1,13 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@700;800&display=swap');
 
 :root {
-  --ink-primary: #1a0c26;
-  --ink-secondary: #432b57;
-  /* Translucidez real: baixa opacidade + blur forte para deixar as formas vívidas reconhecíveis atrás do vidro */
-  --glass-bg: rgba(255, 255, 255, 0.22);
-  --glass-bg-strong: rgba(255, 255, 255, 0.34);
-  --glass-border: rgba(255, 255, 255, 0.52);
-  --glass-shadow: 0 20px 50px rgba(76, 18, 110, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  --ink-primary: #180b24;
+  --ink-secondary: #3b264f;
+  --glass-bg: rgba(255, 255, 255, 0.24);
+  --glass-bg-strong: rgba(255, 255, 255, 0.36);
+  --glass-border: rgba(255, 255, 255, 0.56);
+  --glass-shadow: 0 20px 50px rgba(76, 18, 110, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.68);
 }
 
 * {
@@ -21,26 +20,32 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink-primary);
-  /* Fundo colorido e vívido em rosa e lilás para dar contraste real ao vidro fosco */
+  letter-spacing: -0.01em;
   background-color: #e9c4f7;
   background-image:
-    radial-gradient(circle at 12% 14%, rgba(236, 72, 153, 0.72) 0%, transparent 42%),
-    radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.78) 0%, transparent 44%),
-    radial-gradient(circle at 78% 76%, rgba(244, 114, 182, 0.68) 0%, transparent 46%),
-    radial-gradient(circle at 18% 84%, rgba(139, 92, 246, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 12% 14%, rgba(236, 72, 153, 0.68) 0%, transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.74) 0%, transparent 44%),
+    radial-gradient(circle at 78% 76%, rgba(244, 114, 182, 0.64) 0%, transparent 46%),
+    radial-gradient(circle at 18% 84%, rgba(139, 92, 246, 0.68) 0%, transparent 48%),
     linear-gradient(135deg, #f9a8d4 0%, #d8b4fe 50%, #f0abfc 100%);
   background-attachment: fixed;
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-.font-editorial {
-  font-family: 'Bodoni Moda', Georgia, serif;
+h1 {
+  font-family: 'Syne', sans-serif !important;
+  letter-spacing: -0.035em;
 }
 
-/* Formas geométricas/orgânicas vívidas atrás do vidro (blur moderado para continuar reconhecível através dos painéis) */
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  letter-spacing: -0.02em;
+}
+
+/* Formas vívidas atrás do vidro */
 .bg-orb {
   position: fixed;
   border-radius: 9999px;
@@ -87,16 +92,16 @@ body {
   background: var(--glass-bg-strong);
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 22px 52px rgba(76, 18, 110, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: 0 22px 52px rgba(76, 18, 110, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(20px) saturate(185%);
   -webkit-backdrop-filter: blur(20px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 14px 36px rgba(76, 18, 110, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow: 0 14px 36px rgba(76, 18, 110, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.75);
 }
 
 .bento-card {
@@ -105,8 +110,8 @@ body {
 
 .bento-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 28px 60px rgba(76, 18, 110, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 28px 60px rgba(76, 18, 110, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.88);
 }
 
 @keyframes floatGentle {
@@ -131,7 +136,7 @@ body {
   justify-content: center;
   align-items: center;
   font-size: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow: 0 14px 32px rgba(76, 18, 110, 0.28);
   z-index: 90;
   transition: transform 0.3s ease;
