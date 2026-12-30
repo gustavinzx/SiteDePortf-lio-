@@ -8,11 +8,11 @@
 }
 
 .titulo-interno {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(2.4rem, 5vw, 4.1rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #180b24;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #1a0c26;
 }
 
 /* ===== GRID DE FOTOS GLASSMORPHISM REAL ===== */
