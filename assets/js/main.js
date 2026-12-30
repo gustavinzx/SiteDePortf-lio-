@@ -21,6 +21,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 1b. Alternância suave entre a pose dando oizinho e segurando a câmera
+  const poseWaving = document.getElementById('avatar-pose-waving');
+  const poseCamera = document.getElementById('avatar-pose-camera');
+  const poseToggle = document.getElementById('avatar-pose-toggle');
+
+  if (poseWaving && poseCamera) {
+    let showingWave = true;
+    const swapPose = () => {
+      showingWave = !showingWave;
+      poseWaving.classList.toggle('opacity-100', showingWave);
+      poseWaving.classList.toggle('opacity-0', !showingWave);
+      poseCamera.classList.toggle('opacity-100', !showingWave);
+      poseCamera.classList.toggle('opacity-0', showingWave);
+    };
+    setInterval(swapPose, 4000);
+    if (poseToggle) poseToggle.addEventListener('click', swapPose);
+  }
+
   // 2. Filtros de Vídeos (Todos / Real Time / Redes Sociais)
   const vfilterBtns = document.querySelectorAll('.vfilter-btn');
   const vItems = document.querySelectorAll('[data-vcat]');
