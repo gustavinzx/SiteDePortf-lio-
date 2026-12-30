@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vídeos &amp; Real Time – Giovanna Lobo | Audiovisual em Brasília</title>
+  <meta name="description" content="Vídeos, cobertura real time para Stories e produções para redes sociais por Giovanna Lobo.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/img/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { accent: '#ffb3c6' },
+          fontFamily: {
+            greatvibes: ['"Great Vibes"', 'cursive'],
+            bodoni:     ['"Bodoni Moda"', 'Georgia', 'serif'],
+            garamond:   ['"EB Garamond"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/galeria.css">
+</head>
+<body class="text-white overflow-x-hidden font-garamond" style="background: linear-gradient(135deg, #220a38, #5c0a35); background-attachment: fixed; min-height: 100vh;">
+
+  <!-- ===== SIDEBAR DESKTOP ===== -->
+  <aside class="hidden md:flex fixed left-0 top-0 h-screen w-72 flex-col z-50"
+         style="background: linear-gradient(160deg, #180526 0%, #3d0421 100%); border-right: 1px solid rgba(255,179,198,0.1);">
+    <div class="px-8 pt-10 pb-7 border-b border-white/10">
+      <a href="index.html" class="logo-giovanna text-5xl text-white hover:text-accent transition-colors duration-300 block leading-none">Giovanna</a>
+      <p class="font-garamond text-[10px] text-white/40 tracking-[0.2em] uppercase mt-2">Fotografia</p>
+    </div>
+    <nav class="flex-1 px-8 py-10 flex flex-col gap-6 overflow-y-auto custom-scrollbar">
+      <a href="index.html" class="font-garamond text-[12px] tracking-[0.1em] uppercase text-white/70 hover:text-accent transition-colors duration-300 flex items-center gap-3 group relative w-fit">
+        <i class="fa-solid fa-house text-accent/60 w-4 group-hover:text-accent transition-colors text-[10px]"></i>
+        <span>Início</span>
+      </a>
+      <a href="sobre.html" class="font-garamond text-[12px] tracking-[0.1em] uppercase text-white/60 hover:text-accent transition-colors duration-300 flex items-center gap-3 group relative w-fit">
+        <i class="fa-solid fa-user-circle text-accent/60 w-4 group-hover:text-accent transition-colors text-[10px]"></i>
+        <span>Sobre Mim</span>
+      </a>
+      <div class="pt-2 pb-0">
+        <p class="font-garamond text-[10px] text-white/40 tracking-[0.2em] uppercase">Galerias</p>
+      </div>
+      <div class="flex flex-col gap-4 pl-3 border-l border-white/10">
+        <a href="casamento.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Casamento</a>
+        <a href="retrato.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Retrato</a>
+        <a href="intervencao.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Intervenção Cultural</a>
+        <a href="meskla.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Meskla 2026</a>
+        <a href="redbull.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Red Bull UnB</a>
+        <a href="videos.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-accent">Vídeos &amp; Real Time</a>
+      </div>
+    </nav>
+    <div class="px-8 py-8 border-t border-white/10 space-y-3">
+      <p class="font-garamond text-[12px] text-white/50 flex items-center gap-2"><i class="fa-brands fa-whatsapp text-accent"></i><a href="https://wa.me/5561994088137" target="_blank" class="hover:text-accent transition-colors">+55 61 99408-8137</a></p>
+      <p class="font-garamond text-[12px] text-white/50 flex items-center gap-2"><i class="fa-regular fa-envelope text-accent"></i>giovannaloboav@gmail.com</p>
+      <div class="flex gap-5 pt-3">
+        <a href="https://www.instagram.com/pictures_gl/" target="_blank" class="text-white/40 hover:text-accent transition-colors duration-300 text-sm" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/giovanna-caridade-8955123a4/" target="_blank" class="text-white/40 hover:text-accent transition-colors duration-300 text-sm" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== TOPBAR MOBILE ===== -->
+  <div class="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 h-[61px]"
+       style="background: linear-gradient(90deg, #180526, #3d0421); border-bottom: 1px solid rgba(255,179,198,0.1);">
+    <a href="index.html" class="logo-giovanna text-3xl text-white leading-none">Giovanna</a>
+    <button id="menu-toggle" class="text-white/80 p-2 hover:text-accent transition-colors rounded" aria-label="Abrir menu" aria-expanded="false">
+      <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
+    </button>
+  </div>
+
+  <!-- ===== MENU MOBILE ===== -->
+  <div id="mobile-menu" class="md:hidden fixed top-[61px] left-0 right-0 z-40 hidden px-5 py-6 space-y-5"
+       style="background: rgba(24,5,38,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,179,198,0.1);">
+    <a href="index.html" class="block font-garamond text-[12px] tracking-[0.1em] uppercase text-white/70 hover:text-accent">Início</a>
+    <a href="sobre.html" class="block font-garamond text-[12px] tracking-[0.1em] uppercase text-white/70 hover:text-accent">Sobre Mim</a>
+    <div class="flex flex-col gap-3 pl-3 border-l border-white/10">
+      <a href="casamento.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50">Casamento</a>
+      <a href="retrato.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50">Retrato</a>
+      <a href="intervencao.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50">Intervenção Cultural</a>
+      <a href="meskla.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50">Meskla 2026</a>
+      <a href="redbull.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50">Red Bull UnB</a>
+      <a href="videos.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-accent">Vídeos &amp; Real Time</a>
+    </div>
+  </div>
+
+  <main class="md:ml-72 min-h-screen pt-[61px] md:pt-0 pb-20">
+    <div class="topo-evento">
+      <h2 class="titulo-interno">Vídeos &amp; Real Time</h2>
+    </div>
+
+    <section class="px-8 md:px-14 max-w-6xl mx-auto space-y-16">
+      <!-- Cobertura Real Time -->
+      <div class="space-y-6">
+        <h3 class="font-bodoni text-2xl md:text-3xl text-accent italic">Cobertura Real Time</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="rounded-2xl overflow-hidden bg-black/25 border border-white/10 p-5 space-y-4">
+            <h4 class="font-bodoni text-xl text-white">I RELtratos — 50 anos do IREL/UnB (2026)</h4>
+            <p class="text-white/75 text-sm leading-relaxed">Cobertura real time para os Stories do evento acadêmico promovido pelo Centro Acadêmico de Relações Internacionais da UnB. Atuação completa em captação, edição e publicação em tempo real na página oficial.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <video src="assets/videos/reltratos-1.mp4" poster="assets/videos/posters/reltratos-1.jpg" controls playsinline class="w-full rounded-xl aspect-[9/16] object-cover bg-black"></video>
+              <video src="assets/videos/reltratos-2.mp4" poster="assets/videos/posters/reltratos-2.jpg" controls playsinline class="w-full rounded-xl aspect-[9/16] object-cover bg-black"></video>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-black/25 border border-white/10 p-5 space-y-4">
+            <h4 class="font-bodoni text-xl text-white">Ativação Frescatto — Super Sunshine Run, Super Adega Atacadista (2026)</h4>
+            <p class="text-white/75 text-sm leading-relaxed">Cobertura real time para Stories da ativação de marca durante a corrida. Atuação completa em captação, edição e publicação em tempo real.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <video src="assets/videos/frescatto-1.mp4" poster="assets/videos/posters/frescatto-1.jpg" controls playsinline class="w-full rounded-xl aspect-[9/16] object-cover bg-black"></video>
+              <video src="assets/videos/frescatto-2.mp4" poster="assets/videos/posters/frescatto-2.jpg" controls playsinline class="w-full rounded-xl aspect-[9/16] object-cover bg-black"></video>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vídeos para redes sociais + Vinheta -->
+      <div class="space-y-6">
+        <h3 class="font-bodoni text-2xl md:text-3xl text-accent italic">Vídeos para Redes Sociais &amp; Vinheta</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="rounded-2xl overflow-hidden bg-black/25 border border-white/10 p-4 space-y-3">
+            <video src="assets/videos/vinheta-formatura.mp4" poster="assets/videos/posters/vinheta-formatura.jpg" controls playsinline class="w-full rounded-xl aspect-[9/16] object-cover bg-black"></video>
+            <p class="font-bodoni text-lg text-white">Vinheta Formatura</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-black/25 border border-white/10 p-4 space-y-3">
+            <video src="assets/videos/animacao-up.mp4" poster="assets/videos/posters/animacao-up.jpg" controls playsinline class="w-full rounded-xl aspect-[9/16] object-cover bg-black"></video>
+            <p class="font-bodoni text-lg text-white">Animação UP</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-black/25 border border-white/10 p-4 space-y-3">
+            <video src="assets/videos/natal-up.mp4" poster="assets/videos/posters/natal-up.jpg" controls playsinline class="w-full rounded-xl aspect-[9/16] object-cover bg-black"></video>
+            <p class="font-bodoni text-lg text-white">Vídeo de Natal UP</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-black/25 border border-white/10 p-4 space-y-3">
+            <video src="assets/videos/social-qse.mp4" poster="assets/videos/posters/social-qse.jpg" controls playsinline class="w-full rounded-xl aspect-[9/16] object-cover bg-black"></video>
+            <p class="font-bodoni text-lg text-white">QSE.exp</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-black/25 border border-white/10 p-4 space-y-3">
+            <video src="assets/videos/social-0729.mp4" poster="assets/videos/posters/social-0729.jpg" controls playsinline class="w-full rounded-xl aspect-[9/16] object-cover bg-black"></video>
+            <p class="font-bodoni text-lg text-white">0729</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="https://wa.me/5561994088137" target="_blank" class="whatsapp-btn" aria-label="Fale comigo no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('menu-toggle');
+      var menu   = document.getElementById('mobile-menu');
+      var icon   = document.getElementById('menu-icon');
+      if (!toggle) return;
+      toggle.addEventListener('click', function () {
+        var open = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        icon.className = open ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+      });
+    })();
+  </script>
+  <script src="assets/js/transitions.js"></script>
+</body>
+</html>

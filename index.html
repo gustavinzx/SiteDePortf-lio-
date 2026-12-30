@@ -1,493 +1,303 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GL | Giovanna Lobo — Fotografia &amp; Audiovisual</title>
-  <meta name="description" content="Portfólio de Giovanna Lobo (GL): fotografia documental, cobertura real time, produção de vídeos e direção criativa em Brasília.">
+  <title>Giovanna Lobo | Fotógrafa em Brasília – Casamentos &amp; Eventos</title>
+  <meta name="description" content="Portfólio de Giovanna Lobo, fotógrafa em Brasília especializada em casamentos, intervenções culturais e eventos esportivos. Transformando visões em realidade.">
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="GL | Giovanna Lobo — Fotografia &amp; Audiovisual">
-  <meta property="og:description" content="Transformando visões em realidade através da fotografia, cobertura real time e audiovisual.">
-  <meta property="og:image" content="assets/img/capa-portfolio.jpg">
+  <meta property="og:title" content="Giovanna Lobo | Fotógrafa em Brasília – Casamentos &amp; Eventos">
+  <meta property="og:description" content="Portfólio de Giovanna Lobo, fotógrafa em Brasília especializada em casamentos, intervenções culturais e eventos esportivos. Transformando visões em realidade.">
+  <meta property="og:image" content="https://giovannaloboportfolio.netlify.app/assets/img/casamento/sem%20título-2%20(1).jpg">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://giovannaloboportfolio.netlify.app/">
+  <!-- Favicon -->
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="assets/img/favicon.ico">
+  <!-- Tailwind config (deve vir antes do CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { accent: '#ffb3c6' },
+          fontFamily: {
+            greatvibes: ['"Great Vibes"', 'cursive'],
+            bodoni:     ['"Bodoni Moda"', 'Georgia', 'serif'],
+            garamond:   ['"EB Garamond"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- CSS legado: .fade-on-scroll + imports de fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/global.css">
 </head>
-<body class="antialiased text-[#1a0c26] selection:bg-pink-300/40">
+<body class="text-white overflow-x-hidden font-garamond" style="background: linear-gradient(135deg, #220a38, #5c0a35); background-attachment: fixed; min-height: 100vh;">
+  <!-- SPLASH SCREEN -->
+  <div id="splash-screen" class="fixed inset-0 flex items-center justify-center z-[9999] transition-opacity duration-1000 opacity-100" style="background: linear-gradient(135deg, #180526, #3d0421);">
+    <h1 class="logo-giovanna text-6xl text-accent opacity-0 transition-opacity duration-1000" id="splash-logo">Giovanna</h1>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const splash = document.getElementById('splash-screen');
+      const logo = document.getElementById('splash-logo');
+      
+      setTimeout(() => {
+        logo.classList.remove('opacity-0');
+        logo.classList.add('opacity-100');
+      }, 100);
 
-  <!-- Background Orbs -->
-  <div class="bg-orb bg-orb-1"></div>
-  <div class="bg-orb bg-orb-2"></div>
-  <div class="bg-orb bg-orb-3"></div>
+      setTimeout(() => {
+        splash.classList.remove('opacity-100');
+        splash.classList.add('opacity-0');
+        setTimeout(() => {
+          splash.style.display = 'none';
+        }, 1000);
+      }, 1500);
+    });
+  </script>
 
-  <!-- ===== NAVBAR FLUTUANTE EM PÍLULA ===== -->
-  <header class="fixed top-5 left-0 right-0 z-50 px-5">
-    <nav class="glass-pill max-w-5xl mx-auto rounded-full px-5 py-2.5 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <img src="assets/img/favicon.svg" alt="GL" class="w-9 h-9 rounded-xl shadow-md group-hover:scale-105 transition-transform">
-        <div class="leading-tight">
-          <span class="block text-sm font-extrabold tracking-tight text-[#1a0c26]">Giovanna Lobo</span>
-          <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5e4275]">Audiovisual</span>
-        </div>
+
+  <!-- ===== SIDEBAR DESKTOP ===== -->
+  <aside class="hidden md:flex fixed left-0 top-0 h-screen w-72 flex-col z-50"
+         style="background: linear-gradient(160deg, #180526 0%, #3d0421 100%); border-right: 1px solid rgba(255,179,198,0.1);">
+
+    <!-- Logo -->
+    <div class="px-8 pt-10 pb-7 border-b border-white/10">
+      <a href="index.html" class="logo-giovanna text-5xl text-white hover:text-accent transition-colors duration-300 block leading-none">Giovanna</a>
+      <p class="font-garamond text-[10px] text-white/40 tracking-[0.2em] uppercase mt-2">Fotografia</p>
+    </div>
+
+    <!-- Nav -->
+        <nav class="flex-1 px-8 py-10 flex flex-col gap-6 overflow-y-auto custom-scrollbar">
+      <a href="index.html" class="font-garamond text-[12px] tracking-[0.1em] uppercase text-white/70 hover:text-accent transition-colors duration-300 flex items-center gap-3 group relative w-fit">
+        <i class="fa-solid fa-house text-accent/60 w-4 group-hover:text-accent transition-colors text-[10px]"></i>
+        <span class="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-500 group-hover:after:w-full">Início</span>
       </a>
-
-      <div class="hidden md:flex items-center gap-8 text-[13px] font-semibold text-[#4a355e]">
-        <a href="#destaques" class="hover:text-[#1a0c26] transition-colors">Destaques</a>
-        <a href="#videos" class="hover:text-[#1a0c26] transition-colors">Vídeos &amp; Real Time</a>
-        <a href="#galerias" class="hover:text-[#1a0c26] transition-colors">Galerias</a>
-        <a href="sobre.html" class="hover:text-[#1a0c26] transition-colors">Sobre</a>
+      <a href="sobre.html" class="font-garamond text-[12px] tracking-[0.1em] uppercase text-white/60 hover:text-accent transition-colors duration-300 flex items-center gap-3 group relative w-fit">
+        <i class="fa-solid fa-user-circle text-accent/60 w-4 group-hover:text-accent transition-colors text-[10px]"></i>
+        <span class="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-500 group-hover:after:w-full">Sobre Mim</span>
+      </a>
+      
+      <div class="pt-2 pb-0">
+        <p class="font-garamond text-[10px] text-white/40 tracking-[0.2em] uppercase">Galerias</p>
       </div>
-
-      <div class="flex items-center gap-2.5">
-        <a href="https://wa.me/5561994088137" target="_blank"
-           class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow-md hover:shadow-lg hover:scale-[1.02] transition-all">
-          <span>Contato</span>
-          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-        </a>
-
-        <button id="menu-toggle" class="md:hidden w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#1a0c26]" aria-label="Abrir menu" aria-expanded="false">
-          <i class="fa-solid fa-bars text-base" id="menu-icon"></i>
-        </button>
+      
+      <div class="flex flex-col gap-4 pl-3 border-l border-white/10">
+        <a href="casamento.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Casamento</a>
+        <a href="retrato.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Retrato</a>
+        <a href="intervencao.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Intervenção Cultural</a>
+        <a href="meskla.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Meskla 2026</a>
+        <a href="redbull.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Red Bull UnB</a>
+        <a href="videos.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Vídeos &amp; Real Time</a>
       </div>
     </nav>
 
-    <div id="mobile-menu" class="md:hidden hidden max-w-5xl mx-auto mt-2.5 glass-panel-strong rounded-3xl p-6 space-y-4">
-      <div class="flex flex-col gap-3 text-sm font-semibold text-[#1a0c26]">
-        <a href="#destaques" class="py-1 hover:text-pink-600 transition-colors">Destaques</a>
-        <a href="#videos" class="py-1 hover:text-pink-600 transition-colors">Vídeos &amp; Real Time</a>
-        <a href="#galerias" class="py-1 hover:text-pink-600 transition-colors">Galerias</a>
-        <a href="sobre.html" class="py-1 hover:text-pink-600 transition-colors">Sobre Mim</a>
-      </div>
-      <div class="pt-3 border-t border-white/50 flex flex-wrap gap-2">
-        <a href="casamento.html" class="text-xs font-medium px-3 py-1.5 rounded-full glass-panel">Casamento</a>
-        <a href="retrato.html" class="text-xs font-medium px-3 py-1.5 rounded-full glass-panel">Retrato</a>
-        <a href="intervencao.html" class="text-xs font-medium px-3 py-1.5 rounded-full glass-panel">Intervenção Cultural</a>
-        <a href="meskla.html" class="text-xs font-medium px-3 py-1.5 rounded-full glass-panel">Meskla 2026</a>
-        <a href="redbull.html" class="text-xs font-medium px-3 py-1.5 rounded-full glass-panel">Red Bull UnB</a>
+    <!-- Contato / Redes -->
+    <div class="px-8 py-8 border-t border-white/10 space-y-3">
+      <p class="font-garamond text-[12px] text-white/50 flex items-center gap-2">
+        <i class="fa-brands fa-whatsapp text-accent"></i>
+        <a href="https://wa.me/5561994088137" target="_blank" class="hover:text-accent transition-colors">+55 61 99408-8137</a>
+      </p>
+      <p class="font-garamond text-[12px] text-white/50 flex items-center gap-2">
+        <i class="fa-regular fa-envelope text-accent"></i>
+        giovannaloboav@gmail.com
+      </p>
+      <div class="flex gap-5 pt-3">
+        <a href="https://www.instagram.com/pictures_gl/" target="_blank"
+           class="text-white/40 hover:text-accent transition-colors duration-300 text-sm" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/giovanna-caridade-8955123a4/" target="_blank"
+           class="text-white/40 hover:text-accent transition-colors duration-300 text-sm" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
       </div>
     </div>
-  </header>
+  </aside>
 
-  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
-  <main class="relative z-10 pt-28 md:pt-32 pb-24 px-5 sm:px-8 max-w-6xl mx-auto space-y-20">
+  <!-- ===== TOPBAR MOBILE ===== -->
+  <div class="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 h-[61px]"
+       style="background: linear-gradient(90deg, #180526, #3d0421); border-bottom: 1px solid rgba(255,179,198,0.1);">
+    <a href="index.html" class="logo-giovanna text-3xl text-white leading-none">Giovanna</a>
+    <button id="menu-toggle" class="text-white/80 p-2 hover:text-accent transition-colors rounded" aria-label="Abrir menu" aria-expanded="false">
+      <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
+    </button>
+  </div>
 
-    <!-- ===== HERO SECTION ===== -->
-    <section class="glass-panel rounded-[2.2rem] p-7 sm:p-11 lg:p-14 overflow-hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel-strong text-[11px] font-bold uppercase tracking-[0.16em] text-[#4a355e]">
-            <span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span>
-            Fotografia &amp; Audiovisual • Brasília
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.06] text-[#1a0c26]">
-            Transformando visões
-            <span class="block bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-              em realidade.
-            </span>
-          </h1>
-
-          <p class="text-base sm:text-[17px] text-[#4a355e] leading-relaxed max-w-xl mx-auto lg:mx-0">
-            Cobertura fotográfica documental, produção audiovisual e entregas em tempo real para casamentos, eventos culturais, marcas e redes sociais.
-          </p>
-
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
-            <button type="button"
-                    data-video-src="assets/videos/vinheta-formatura.mp4"
-                    data-video-title="Vinheta Formatura — Giovanna Lobo"
-                    data-video-category="Showreel"
-                    data-video-desc="Vinheta audiovisual assinada por Giovanna Lobo Caridade."
-                    class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow-lg hover:scale-[1.02] transition-transform cursor-pointer">
-              <i class="fa-solid fa-play text-xs"></i>
-              <span>Assistir Showreel</span>
-            </button>
-
-            <a href="#galerias"
-               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-[#1a0c26] glass-panel-strong hover:bg-white/60 transition-all">
-              <span>Explorar Galerias</span>
-              <i class="fa-solid fa-arrow-down text-xs text-pink-600"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 relative flex flex-col items-center justify-center min-h-[300px] sm:min-h-[380px]">
-          <button id="avatar-pose-toggle" type="button" aria-label="Alternar pose da Giovanna 3D"
-                  class="relative w-64 sm:w-80 md:w-[22rem] aspect-[3/4] flex items-center justify-center cursor-pointer focus:outline-none">
-            <img id="avatar-pose-waving" src="assets/img/giovanna-3d-waving.png"
-                 alt="Giovanna 3D dando oi"
-                 class="absolute inset-0 w-full h-full object-contain drop-shadow-[0_26px_42px_rgba(120,40,180,0.22)] animate-float-gentle transition-opacity duration-700 opacity-100">
-            <img id="avatar-pose-camera" src="assets/img/giovanna-3d-avatar.png"
-                 alt="Giovanna 3D segurando câmera glassmorphism"
-                 class="absolute inset-0 w-full h-full object-contain drop-shadow-[0_26px_42px_rgba(120,40,180,0.22)] animate-float-gentle transition-opacity duration-700 opacity-0">
-          </button>
-        </div>
+  <!-- ===== MENU MOBILE ===== -->
+  <div id="mobile-menu" class="md:hidden fixed top-[61px] left-0 right-0 z-40 hidden px-5 py-6 space-y-5"
+       style="background: rgba(24,5,38,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,179,198,0.1);">
+        <a href="index.html" class="block font-garamond text-[12px] tracking-[0.1em] uppercase text-white/70 hover:text-accent transition-colors w-fit relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-500 hover:after:w-full">Início</a>
+    <a href="sobre.html" class="block font-garamond text-[12px] tracking-[0.1em] uppercase text-white/70 hover:text-accent transition-colors w-fit relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-500 hover:after:w-full">Sobre Mim</a>
+    
+    <div class="pt-1">
+      <p class="font-garamond text-[10px] text-white/40 tracking-[0.2em] uppercase mb-3">Galerias</p>
+      <div class="flex flex-col gap-3 pl-3 border-l border-white/10">
+        <a href="casamento.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Casamento</a>
+        <a href="retrato.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Retrato</a>
+        <a href="intervencao.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Intervenção Cultural</a>
+        <a href="meskla.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Meskla 2026</a>
+        <a href="redbull.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Red Bull UnB</a>
+        <a href="videos.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Vídeos &amp; Real Time</a>
       </div>
-
-      <!-- Bento Highlights -->
-      <div id="destaques" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10 pt-8 border-t border-white/40">
-        <button type="button"
-                data-video-src="assets/videos/vinheta-formatura.mp4"
-                data-video-title="Vinheta Formatura — Giovanna Lobo"
-                data-video-category="Showreel"
-                data-video-desc="Vinheta audiovisual assinada por Giovanna Lobo Caridade."
-                class="glass-panel-strong bento-card rounded-3xl p-5 text-left cursor-pointer group flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5e4275]">01 • Showreel</span>
-            <i class="fa-solid fa-play text-xs text-pink-600"></i>
-          </div>
-          <div class="relative rounded-2xl overflow-hidden aspect-video bg-purple-100 mb-3">
-            <video src="assets/videos/vinheta-formatura.mp4" poster="assets/videos/posters/vinheta-formatura.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-          </div>
-          <div>
-            <h3 class="text-sm font-extrabold text-[#1a0c26]">Vinheta &amp; Apresentação</h3>
-            <p class="text-xs text-[#4a355e] mt-1">Edição e ritmo cinematográfico</p>
-          </div>
-        </button>
-
-        <a href="#videos" class="glass-panel-strong bento-card rounded-3xl p-5 flex flex-col justify-between group">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5e4275]">02 • Real Time</span>
-            <i class="fa-solid fa-arrow-right text-xs text-purple-700 group-hover:translate-x-1 transition-transform"></i>
-          </div>
-          <div class="grid grid-cols-4 gap-2 my-auto py-2">
-            <img src="assets/videos/posters/reltratos-1.jpg" alt="RELtratos" class="rounded-xl aspect-[9/14] object-cover">
-            <img src="assets/videos/posters/frescatto-1.jpg" alt="Frescatto" class="rounded-xl aspect-[9/14] object-cover">
-            <img src="assets/videos/posters/animacao-up.jpg" alt="Animação UP" class="rounded-xl aspect-[9/14] object-cover">
-            <img src="assets/videos/posters/social-qse.jpg" alt="QSE.exp" class="rounded-xl aspect-[9/14] object-cover">
-          </div>
-          <div>
-            <h3 class="text-sm font-extrabold text-[#1a0c26]">Stories &amp; Redes Sociais</h3>
-            <p class="text-xs text-[#4a355e] mt-1">Captação, edição e publicação ao vivo</p>
-          </div>
-        </a>
-
-        <a href="#galerias" class="glass-panel-strong bento-card rounded-3xl p-5 flex flex-col justify-between group">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5e4275]">03 • Fotografia</span>
-            <i class="fa-solid fa-arrow-right text-xs text-pink-600 group-hover:translate-x-1 transition-transform"></i>
-          </div>
-          <div class="grid grid-cols-3 gap-2 my-auto py-2">
-            <img src="assets/img/casamento/sem%20t%C3%ADtulo-14.jpg" alt="Casamento" class="rounded-xl aspect-[3/4] object-cover">
-            <img src="assets/img/retrato/IMG_9002.jpg" alt="Retrato" class="rounded-xl aspect-[3/4] object-cover">
-            <img src="assets/img/meskla/IMG_5774-1.jpg" alt="Meskla" class="rounded-xl aspect-[3/4] object-cover">
-          </div>
-          <div>
-            <h3 class="text-sm font-extrabold text-[#1a0c26]">5 Séries Fotográficas</h3>
-            <p class="text-xs text-[#4a355e] mt-1">Casamentos, retratos, cultura e eventos</p>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ===== SEÇÃO VÍDEOS & COBERTURA REAL TIME ===== -->
-    <section id="videos" class="space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#5e4275]">Audiovisual</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a0c26] mt-1">Cobertura Real Time &amp; Vídeos</h2>
-        </div>
-
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-video-filter="all" class="vfilter-btn active px-4 py-2 rounded-full text-xs font-bold glass-panel transition-all cursor-pointer">Todos</button>
-          <button type="button" data-video-filter="realtime" class="vfilter-btn px-4 py-2 rounded-full text-xs font-bold glass-panel text-[#4a355e] hover:text-[#1a0c26] transition-all cursor-pointer">Real Time</button>
-          <button type="button" data-video-filter="social" class="vfilter-btn px-4 py-2 rounded-full text-xs font-bold glass-panel text-[#4a355e] hover:text-[#1a0c26] transition-all cursor-pointer">Redes Sociais</button>
-        </div>
-      </div>
-
-      <!-- Cobertura Real Time (2 projetos principais) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <button type="button" data-vcat="realtime"
-                data-video-src="assets/videos/reltratos-1.mp4"
-                data-video-title="I RELtratos — 50 anos do IREL/UnB (2026)"
-                data-video-category="Cobertura Real time"
-                data-video-desc="Cobertura real time para os Stories do evento acadêmico promovido pelo Centro Acadêmico de Relações Internacionais da UnB. Atuação completa em captação, edição e publicação em tempo real na página oficial."
-                class="glass-panel bento-card rounded-3xl p-5 flex items-center gap-5 text-left cursor-pointer">
-          <div class="w-24 sm:w-28 aspect-[9/14] rounded-2xl overflow-hidden relative flex-shrink-0 bg-purple-100">
-            <video src="assets/videos/reltratos-1.mp4" poster="assets/videos/posters/reltratos-1.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-            <span class="absolute inset-0 flex items-center justify-center bg-black/15 text-white">
-              <i class="fa-solid fa-play text-sm"></i>
-            </span>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-700">Cobertura Real Time</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-[#1a0c26] mt-1">I RELtratos — 50 anos do IREL/UnB (2026)</h3>
-            <p class="text-xs sm:text-sm text-[#4a355e] mt-1.5 leading-relaxed">Cobertura real time para os Stories do evento acadêmico promovido pelo Centro Acadêmico de Relações Internacionais da UnB.</p>
-          </div>
-        </button>
-
-        <button type="button" data-vcat="realtime"
-                data-video-src="assets/videos/frescatto-1.mp4"
-                data-video-title="Ativação Frescatto — Super Sunshine Run (2026)"
-                data-video-category="Cobertura Real time"
-                data-video-desc="Cobertura real time para Stories da ativação de marca durante a corrida na Super Adega Atacadista. Atuação completa em captação, edição e publicação em tempo real."
-                class="glass-panel bento-card rounded-3xl p-5 flex items-center gap-5 text-left cursor-pointer">
-          <div class="w-24 sm:w-28 aspect-[9/14] rounded-2xl overflow-hidden relative flex-shrink-0 bg-pink-100">
-            <video src="assets/videos/frescatto-1.mp4" poster="assets/videos/posters/frescatto-1.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-            <span class="absolute inset-0 flex items-center justify-center bg-black/15 text-white">
-              <i class="fa-solid fa-play text-sm"></i>
-            </span>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800">Cobertura Real Time</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-[#1a0c26] mt-1">Ativação Frescatto — Super Sunshine Run (2026)</h3>
-            <p class="text-xs sm:text-sm text-[#4a355e] mt-1.5 leading-relaxed">Cobertura real time para Stories da ativação de marca durante a corrida na Super Adega Atacadista.</p>
-          </div>
-        </button>
-      </div>
-
-      <!-- Grade de Vídeos (4 colunas) -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-        <button type="button" data-vcat="social" data-video-src="assets/videos/vinheta-formatura.mp4" data-video-title="Vinheta Formatura" data-video-category="Showreel" data-video-desc="Vinheta audiovisual assinada por Giovanna Lobo Caridade."
-                class="glass-panel bento-card rounded-3xl p-2.5 text-left cursor-pointer group">
-          <div class="relative rounded-2xl overflow-hidden aspect-[9/16] bg-purple-100">
-            <video src="assets/videos/vinheta-formatura.mp4" poster="assets/videos/posters/vinheta-formatura.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-between p-4">
-              <span class="self-start px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/85 text-[#1a0c26]">Showreel</span>
-              <p class="text-white font-bold text-sm">Vinheta Formatura</p>
-            </div>
-          </div>
-        </button>
-
-        <button type="button" data-vcat="social" data-video-src="assets/videos/animacao-up.mp4" data-video-title="Animação UP" data-video-category="Vídeos para Redes Sociais" data-video-desc="Produção audiovisual para redes sociais."
-                class="glass-panel bento-card rounded-3xl p-2.5 text-left cursor-pointer group">
-          <div class="relative rounded-2xl overflow-hidden aspect-[9/16] bg-purple-100">
-            <video src="assets/videos/animacao-up.mp4" poster="assets/videos/posters/animacao-up.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-between p-4">
-              <span class="self-start px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/85 text-pink-700">Redes Sociais</span>
-              <p class="text-white font-bold text-sm">Animação UP</p>
-            </div>
-          </div>
-        </button>
-
-        <button type="button" data-vcat="social" data-video-src="assets/videos/natal-up.mp4" data-video-title="Vídeo de Natal UP" data-video-category="Vídeos para Redes Sociais" data-video-desc="Produção audiovisual temática para redes sociais."
-                class="glass-panel bento-card rounded-3xl p-2.5 text-left cursor-pointer group">
-          <div class="relative rounded-2xl overflow-hidden aspect-[9/16] bg-pink-100">
-            <video src="assets/videos/natal-up.mp4" poster="assets/videos/posters/natal-up.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-between p-4">
-              <span class="self-start px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/85 text-purple-800">Redes Sociais</span>
-              <p class="text-white font-bold text-sm">Vídeo de Natal UP</p>
-            </div>
-          </div>
-        </button>
-
-        <button type="button" data-vcat="social" data-video-src="assets/videos/social-qse.mp4" data-video-title="QSE.exp" data-video-category="Vídeos para Redes Sociais" data-video-desc="Conteúdo audiovisual dinâmico para redes sociais."
-                class="glass-panel bento-card rounded-3xl p-2.5 text-left cursor-pointer group">
-          <div class="relative rounded-2xl overflow-hidden aspect-[9/16] bg-purple-100">
-            <video src="assets/videos/social-qse.mp4" poster="assets/videos/posters/social-qse.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-between p-4">
-              <span class="self-start px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/85 text-pink-700">Redes Sociais</span>
-              <p class="text-white font-bold text-sm">QSE.exp</p>
-            </div>
-          </div>
-        </button>
-
-        <button type="button" data-vcat="social" data-video-src="assets/videos/social-0729.mp4" data-video-title="Produção 0729" data-video-category="Vídeos para Redes Sociais" data-video-desc="Conteúdo audiovisual para redes sociais."
-                class="glass-panel bento-card rounded-3xl p-2.5 text-left cursor-pointer group">
-          <div class="relative rounded-2xl overflow-hidden aspect-[9/16] bg-pink-100">
-            <video src="assets/videos/social-0729.mp4" poster="assets/videos/posters/social-0729.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-between p-4">
-              <span class="self-start px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/85 text-purple-800">Redes Sociais</span>
-              <p class="text-white font-bold text-sm">0729</p>
-            </div>
-          </div>
-        </button>
-
-        <button type="button" data-vcat="realtime" data-video-src="assets/videos/reltratos-2.mp4" data-video-title="I RELtratos — Parte II" data-video-category="Cobertura Real Time" data-video-desc="Cobertura real time para os Stories do evento acadêmico na UnB."
-                class="glass-panel bento-card rounded-3xl p-2.5 text-left cursor-pointer group">
-          <div class="relative rounded-2xl overflow-hidden aspect-[9/16] bg-purple-100">
-            <video src="assets/videos/reltratos-2.mp4" poster="assets/videos/posters/reltratos-2.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-between p-4">
-              <span class="self-start px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/85 text-pink-700">Real Time</span>
-              <p class="text-white font-bold text-sm">Evento RELtratos</p>
-            </div>
-          </div>
-        </button>
-
-        <button type="button" data-vcat="realtime" data-video-src="assets/videos/frescatto-2.mp4" data-video-title="Frescatto — Parte II" data-video-category="Cobertura Real Time" data-video-desc="Cobertura real time para Stories da ativação de marca durante a corrida."
-                class="glass-panel bento-card rounded-3xl p-2.5 text-left cursor-pointer group">
-          <div class="relative rounded-2xl overflow-hidden aspect-[9/16] bg-pink-100">
-            <video src="assets/videos/frescatto-2.mp4" poster="assets/videos/posters/frescatto-2.jpg" muted loop playsinline preload="metadata" class="video-hover-preview w-full h-full object-cover"></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-between p-4">
-              <span class="self-start px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/85 text-purple-800">Real Time</span>
-              <p class="text-white font-bold text-sm">Frescatto — Sunshine Run</p>
-            </div>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- ===== SEÇÃO GALERIAS DE FOTOGRAFIA ===== -->
-    <section id="galerias" class="space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#5e4275]">Fotografia</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a0c26] mt-1">Galerias Selecionadas</h2>
-        </div>
-        <p class="text-sm text-[#4a355e]">Clique em qualquer série para abrir a galeria completa.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        <a href="casamento.html" class="md:col-span-7 glass-panel bento-card rounded-3xl p-3 group block">
-          <div class="relative rounded-2xl overflow-hidden h-72 sm:h-96">
-            <img src="assets/img/casamento/sem%20t%C3%ADtulo-2%20(1).jpg" alt="Casamento" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end justify-between p-6">
-              <div>
-                <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/90 text-[#1a0c26] mb-2">21 Fotos</span>
-                <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Casamento</h3>
-              </div>
-              <span class="w-11 h-11 rounded-full bg-white/90 text-[#1a0c26] flex items-center justify-center group-hover:translate-x-1 transition-transform">
-                <i class="fa-solid fa-arrow-right"></i>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <a href="retrato.html" class="md:col-span-5 glass-panel bento-card rounded-3xl p-3 group block">
-          <div class="relative rounded-2xl overflow-hidden h-72 sm:h-96">
-            <img src="assets/img/retrato/IMG_9002.jpg" alt="Retrato" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end justify-between p-6">
-              <div>
-                <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/90 text-pink-700 mb-2">7 Fotos</span>
-                <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Retrato</h3>
-              </div>
-              <span class="w-11 h-11 rounded-full bg-white/90 text-[#1a0c26] flex items-center justify-center group-hover:translate-x-1 transition-transform">
-                <i class="fa-solid fa-arrow-right"></i>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <a href="intervencao.html" class="md:col-span-4 glass-panel bento-card rounded-3xl p-3 group block">
-          <div class="relative rounded-2xl overflow-hidden h-64 sm:h-72">
-            <img src="assets/img/intervencao/sem%20t%C3%ADtulo-2.jpg" alt="Intervenção Cultural" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-between p-5">
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-[#1a0c26] mb-1.5">17 Fotos</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Intervenção Cultural</h3>
-              </div>
-              <span class="w-10 h-10 rounded-full bg-white/90 text-[#1a0c26] flex items-center justify-center">
-                <i class="fa-solid fa-arrow-right text-sm"></i>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <a href="meskla.html" class="md:col-span-4 glass-panel bento-card rounded-3xl p-3 group block">
-          <div class="relative rounded-2xl overflow-hidden h-64 sm:h-72">
-            <img src="assets/img/meskla/IMG_5774-1.jpg" alt="Meskla 2026" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-between p-5">
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-[#1a0c26] mb-1.5">27 Fotos</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Meskla 2026</h3>
-              </div>
-              <span class="w-10 h-10 rounded-full bg-white/90 text-[#1a0c26] flex items-center justify-center">
-                <i class="fa-solid fa-arrow-right text-sm"></i>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <a href="redbull.html" class="md:col-span-4 glass-panel bento-card rounded-3xl p-3 group block">
-          <div class="relative rounded-2xl overflow-hidden h-64 sm:h-72">
-            <img src="assets/img/redbull/Picsart_25-09-10_21-23-10-784.jpg" alt="Red Bull UnB" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-between p-5">
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-[#1a0c26] mb-1.5">6 Fotos</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Red Bull UnB</h3>
-              </div>
-              <span class="w-10 h-10 rounded-full bg-white/90 text-[#1a0c26] flex items-center justify-center">
-                <i class="fa-solid fa-arrow-right text-sm"></i>
-              </span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ===== SEÇÃO SOBRE MIM & CONTATO ===== -->
-    <section id="contato" class="glass-panel rounded-[2.2rem] p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-5">
-        <div class="rounded-3xl overflow-hidden border-2 border-white/80 shadow-xl aspect-[4/5] max-h-[420px] mx-auto">
-          <img src="assets/img/sobre_giovanna.jpg" alt="Giovanna Lobo" class="w-full h-full object-cover">
-        </div>
-      </div>
-      <div class="md:col-span-7 space-y-5">
-        <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#5e4275]">Sobre Mim</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1a0c26]">Giovanna Lobo Caridade</h2>
-        <p class="text-[#4a355e] leading-relaxed">
-          Técnica em Áudio e Vídeo pelo Instituto Federal de Brasília (IFB) e graduanda em Comunicação Social – Audiovisual pela Universidade de Brasília (UnB).
-        </p>
-        <p class="text-[#4a355e] leading-relaxed">
-          Atualmente sou membro ativo da Pupila Audiovisual (Empresa Júnior da UnB), conectando a teoria acadêmica à prática do mercado audiovisual em casamentos, eventos culturais, corporativos e esportivos.
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="https://wa.me/5561994088137" target="_blank"
-             class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow-lg hover:scale-[1.03] transition-transform">
-            <i class="fa-brands fa-whatsapp text-base"></i> +55 61 99408-8137
-          </a>
-          <a href="https://www.instagram.com/pictures_gl/" target="_blank"
-             class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-[#1a0c26] glass-panel-strong hover:bg-white/70 transition-colors">
-            <i class="fa-brands fa-instagram text-pink-600"></i> @pictures_gl
-          </a>
-          <a href="sobre.html"
-             class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-purple-900 glass-panel hover:bg-white/60 transition-colors">
-            Biografia Completa <i class="fa-solid fa-arrow-right text-xs"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <footer class="pb-8 text-center text-xs text-[#4a355e] flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
-      <div class="flex items-center gap-2.5">
-        <img src="assets/img/favicon.svg" alt="GL" class="w-6 h-6 rounded-md">
-        <span>© 2026 Giovanna Lobo Caridade. Todos os direitos reservados.</span>
-      </div>
-      <div class="flex items-center gap-5">
-        <a href="mailto:giovannaloboav@gmail.com" class="hover:text-pink-600 transition-colors">giovannaloboav@gmail.com</a>
-        <a href="https://www.instagram.com/pictures_gl/" target="_blank" aria-label="Instagram" class="hover:text-pink-600 transition-colors text-base"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/giovanna-caridade-8955123a4/" target="_blank" aria-label="LinkedIn" class="hover:text-purple-700 transition-colors text-base"><i class="fa-brands fa-linkedin"></i></a>
-      </div>
-    </footer>
-  </main>
-
-  <!-- ===== MODAL PLAYER DE VÍDEO ===== -->
-  <div id="video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-purple-950/70 backdrop-blur-xl">
-    <div class="glass-panel-strong rounded-3xl max-w-3xl w-full p-4 sm:p-6 relative shadow-2xl">
-      <div class="flex items-start justify-between gap-4 mb-3">
-        <div>
-          <span id="modal-video-category" class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-pink-100 text-pink-700 mb-1">Vídeo</span>
-          <h3 id="modal-video-title" class="text-lg sm:text-xl font-extrabold text-[#1a0c26]">Título</h3>
-        </div>
-        <button id="close-video-modal" type="button" aria-label="Fechar vídeo"
-                class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#1a0c26] hover:bg-pink-500 hover:text-white transition-colors cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="rounded-2xl overflow-hidden bg-black/90 max-h-[60vh] flex items-center justify-center">
-        <video id="modal-video-player" controls playsinline class="max-h-[60vh] w-auto max-w-full"></video>
-      </div>
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-3">
-        <p id="modal-video-desc" class="text-sm text-[#4a355e]"></p>
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <button id="modal-video-prev" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-bold glass-panel text-[#1a0c26] hover:bg-white cursor-pointer">
-            Anterior
-          </button>
-          <button id="modal-video-next" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-500 cursor-pointer">
-            Próximo
-          </button>
-        </div>
+    </div>
+    <div class="border-t border-white/10 pt-4 space-y-2">
+      <p class="font-garamond text-[12px] text-white/50">
+        <i class="fa-brands fa-whatsapp text-accent mr-2"></i>
+        <a href="https://wa.me/5561994088137" target="_blank" class="hover:text-accent">+55 61 99408-8137</a>
+      </p>
+      <p class="font-garamond text-[12px] text-white/50">
+        <i class="fa-regular fa-envelope text-accent mr-2"></i>giovannaloboav@gmail.com
+      </p>
+      <div class="flex gap-4 pt-2">
+        <a href="https://www.instagram.com/pictures_gl/" target="_blank" class="text-white/50 hover:text-accent transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/giovanna-caridade-8955123a4/" target="_blank" class="text-white/50 hover:text-accent transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
       </div>
     </div>
   </div>
 
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main class="md:ml-72 min-h-screen pt-[61px] md:pt-0">
+
+    <!-- Frase de abertura -->
+    <div class="px-8 md:px-14 pt-14 md:pt-20 pb-10">
+      <h1 class="font-bodoni text-[2.5rem] md:text-[5rem] leading-tight text-white/90 opacity-0 animate-fade-in-up">
+        <span class="font-normal not-italic">Transformando visões</span><br>
+        <span class="font-greatvibes text-accent">em realidade.</span>
+      </h1>
+    </div>
+
+    <!-- Grade editorial assimétrica de galerias -->
+    <div class="px-8 md:px-14 pb-16 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+
+      <!-- Casamento — coluna 7, alto (card principal) -->
+      <a href="casamento.html" id="card-casamento"
+         class="fade-on-scroll md:col-span-7 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
+         style="height: clamp(280px, 60vw, 580px);">
+        <img src="assets/img/casamento/sem título-2 (1).jpg" alt="Capa da galeria de Casamento"
+             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+             loading="eager" fetchpriority="high">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">CASAMENTO</span>
+        </div>
+        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Casamento</span>
+      </a>
+
+      <!-- Intervenção Cultural — coluna 5, alto -->
+      <a href="intervencao.html" id="card-intervencao"
+         class="fade-on-scroll md:col-span-5 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
+         style="height: clamp(280px, 60vw, 580px);">
+        <img src="assets/img/intervencao/sem título-2.jpg" alt="Capa da galeria Intervenção Cultural"
+             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+             loading="eager" fetchpriority="high">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-3 md:px-5 py-2 md:py-3 text-center leading-relaxed">INTERVENÇÃO<br>CULTURAL 2025</span>
+        </div>
+        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Intervenção Cultural</span>
+      </a>
+
+      <!-- Red Bull — coluna 5, baixo -->
+      <a href="redbull.html" id="card-redbull"
+         class="fade-on-scroll md:col-span-5 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
+         style="height: clamp(260px, 50vw, 380px);">
+        <img src="assets/img/redbull/Picsart_25-09-10_21-23-10-784.jpg" alt="Capa da galeria Evento Red Bull UnB"
+             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+             loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">EVENTO RED BULL UNB</span>
+        </div>
+        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Red Bull UnB</span>
+      </a>
+
+      <!-- Meskla 2026 — coluna 7, baixo -->
+      <a href="meskla.html" id="card-meskla"
+         class="fade-on-scroll md:col-span-7 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
+         style="height: clamp(260px, 50vw, 380px);">
+        <img src="assets/img/meskla/IMG_5774-1.jpg" alt="Capa da galeria Meskla 2026"
+             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+             loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">MESKLA 2026</span>
+        </div>
+        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Meskla 2026</span>
+      </a>
+
+      <!-- Retrato — coluna 6 -->
+      <a href="retrato.html" id="card-retrato"
+         class="fade-on-scroll md:col-span-6 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
+         style="height: clamp(260px, 50vw, 380px);">
+        <img src="assets/img/retrato/IMG_9002.jpg" alt="Capa da galeria Retrato"
+             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+             loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">RETRATO</span>
+        </div>
+        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Retrato</span>
+      </a>
+
+      <!-- Vídeos & Real Time — coluna 6 -->
+      <a href="videos.html" id="card-videos"
+         class="fade-on-scroll md:col-span-6 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
+         style="height: clamp(260px, 50vw, 380px);">
+        <img src="assets/videos/posters/reltratos-1.jpg" alt="Capa da galeria Vídeos e Real Time"
+             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+             loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">VÍDEOS &amp; REAL TIME</span>
+        </div>
+        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Vídeos &amp; Real Time</span>
+      </a>
+    </div>
+
+    <!-- Rodapé compacto -->
+    <div class="px-8 md:px-14 py-6 border-t border-white/10 text-center">
+      <p class="font-garamond text-[12px] text-white/30 tracking-[0.1em]">© 2026 Giovanna Caridade. Todos os direitos reservados.</p>
+    </div>
+  </main>
+
+  <!-- JS: menu mobile hambúrguer -->
+  <script>
+    (function () {
+      var toggle = document.getElementById('menu-toggle');
+      var menu   = document.getElementById('mobile-menu');
+      var icon   = document.getElementById('menu-icon');
+      if (!toggle) return;
+      toggle.addEventListener('click', function () {
+        var open = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        icon.className = open ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        toggle.setAttribute('aria-expanded', String(!open));
+      });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          menu.classList.add('hidden');
+          icon.className = 'fa-solid fa-bars text-lg';
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+  
+  <!-- WhatsApp Button -->
   <a href="https://wa.me/5561994088137" target="_blank" class="whatsapp-btn" aria-label="Fale comigo no WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/transitions.js"></script>
 </body>
 </html>
