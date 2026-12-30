@@ -3,301 +3,429 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giovanna Lobo | Fotógrafa em Brasília – Casamentos &amp; Eventos</title>
-  <meta name="description" content="Portfólio de Giovanna Lobo, fotógrafa em Brasília especializada em casamentos, intervenções culturais e eventos esportivos. Transformando visões em realidade.">
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Giovanna Lobo | Fotógrafa em Brasília – Casamentos &amp; Eventos">
-  <meta property="og:description" content="Portfólio de Giovanna Lobo, fotógrafa em Brasília especializada em casamentos, intervenções culturais e eventos esportivos. Transformando visões em realidade.">
-  <meta property="og:image" content="https://giovannaloboportfolio.netlify.app/assets/img/casamento/sem%20título-2%20(1).jpg">
-  <!-- Canonical -->
-  <link rel="canonical" href="https://giovannaloboportfolio.netlify.app/">
-  <!-- Favicon -->
+  <title>GL | Giovanna Lobo — Portfólio 3D Interativo</title>
+  <meta name="description" content="Portfólio criativo em livro 3D interativo de Giovanna Lobo: fotografia, casamentos, retratos, eventos culturais e vídeos em Brasília.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="assets/img/favicon.ico">
-  <!-- Tailwind config (deve vir antes do CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { accent: '#ffb3c6' },
-          fontFamily: {
-            greatvibes: ['"Great Vibes"', 'cursive'],
-            bodoni:     ['"Bodoni Moda"', 'Georgia', 'serif'],
-            garamond:   ['"EB Garamond"', 'Georgia', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- CSS legado: .fade-on-scroll + imports de fontes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/book.css">
 </head>
-<body class="text-white overflow-x-hidden font-garamond" style="background: linear-gradient(135deg, #220a38, #5c0a35); background-attachment: fixed; min-height: 100vh;">
-  <!-- SPLASH SCREEN -->
-  <div id="splash-screen" class="fixed inset-0 flex items-center justify-center z-[9999] transition-opacity duration-1000 opacity-100" style="background: linear-gradient(135deg, #180526, #3d0421);">
-    <h1 class="logo-giovanna text-6xl text-accent opacity-0 transition-opacity duration-1000" id="splash-logo">Giovanna</h1>
-  </div>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const splash = document.getElementById('splash-screen');
-      const logo = document.getElementById('splash-logo');
-      
-      setTimeout(() => {
-        logo.classList.remove('opacity-0');
-        logo.classList.add('opacity-100');
-      }, 100);
+<body class="antialiased flex flex-col justify-between py-5 px-4 sm:px-8">
 
-      setTimeout(() => {
-        splash.classList.remove('opacity-100');
-        splash.classList.add('opacity-0');
-        setTimeout(() => {
-          splash.style.display = 'none';
-        }, 1000);
-      }, 1500);
-    });
-  </script>
+  <!-- Formas luminosas atrás do livro de vidro -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
 
-
-  <!-- ===== SIDEBAR DESKTOP ===== -->
-  <aside class="hidden md:flex fixed left-0 top-0 h-screen w-72 flex-col z-50"
-         style="background: linear-gradient(160deg, #180526 0%, #3d0421 100%); border-right: 1px solid rgba(255,179,198,0.1);">
-
-    <!-- Logo -->
-    <div class="px-8 pt-10 pb-7 border-b border-white/10">
-      <a href="index.html" class="logo-giovanna text-5xl text-white hover:text-accent transition-colors duration-300 block leading-none">Giovanna</a>
-      <p class="font-garamond text-[10px] text-white/40 tracking-[0.2em] uppercase mt-2">Fotografia</p>
-    </div>
-
-    <!-- Nav -->
-        <nav class="flex-1 px-8 py-10 flex flex-col gap-6 overflow-y-auto custom-scrollbar">
-      <a href="index.html" class="font-garamond text-[12px] tracking-[0.1em] uppercase text-white/70 hover:text-accent transition-colors duration-300 flex items-center gap-3 group relative w-fit">
-        <i class="fa-solid fa-house text-accent/60 w-4 group-hover:text-accent transition-colors text-[10px]"></i>
-        <span class="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-500 group-hover:after:w-full">Início</span>
-      </a>
-      <a href="sobre.html" class="font-garamond text-[12px] tracking-[0.1em] uppercase text-white/60 hover:text-accent transition-colors duration-300 flex items-center gap-3 group relative w-fit">
-        <i class="fa-solid fa-user-circle text-accent/60 w-4 group-hover:text-accent transition-colors text-[10px]"></i>
-        <span class="relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-500 group-hover:after:w-full">Sobre Mim</span>
-      </a>
-      
-      <div class="pt-2 pb-0">
-        <p class="font-garamond text-[10px] text-white/40 tracking-[0.2em] uppercase">Galerias</p>
+  <!-- ===== BARRA SUPERIOR COM MARCADORES DE PÁGINA ===== -->
+  <header class="relative z-40 max-w-6xl w-full mx-auto mb-4">
+    <div class="glass-ui rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/img/favicon.svg" alt="GL" class="w-8 h-8 rounded-xl shadow">
+        <span class="text-sm font-extrabold text-white tracking-tight">Giovanna Lobo</span>
       </div>
-      
-      <div class="flex flex-col gap-4 pl-3 border-l border-white/10">
-        <a href="casamento.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Casamento</a>
-        <a href="retrato.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Retrato</a>
-        <a href="intervencao.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Intervenção Cultural</a>
-        <a href="meskla.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Meskla 2026</a>
-        <a href="redbull.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Red Bull UnB</a>
-        <a href="videos.html" class="font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors duration-300">Vídeos &amp; Real Time</a>
-      </div>
-    </nav>
 
-    <!-- Contato / Redes -->
-    <div class="px-8 py-8 border-t border-white/10 space-y-3">
-      <p class="font-garamond text-[12px] text-white/50 flex items-center gap-2">
-        <i class="fa-brands fa-whatsapp text-accent"></i>
-        <a href="https://wa.me/5561994088137" target="_blank" class="hover:text-accent transition-colors">+55 61 99408-8137</a>
-      </p>
-      <p class="font-garamond text-[12px] text-white/50 flex items-center gap-2">
-        <i class="fa-regular fa-envelope text-accent"></i>
-        giovannaloboav@gmail.com
-      </p>
-      <div class="flex gap-5 pt-3">
-        <a href="https://www.instagram.com/pictures_gl/" target="_blank"
-           class="text-white/40 hover:text-accent transition-colors duration-300 text-sm" aria-label="Instagram">
-          <i class="fa-brands fa-instagram"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/giovanna-caridade-8955123a4/" target="_blank"
-           class="text-white/40 hover:text-accent transition-colors duration-300 text-sm" aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin"></i>
-        </a>
+      <nav class="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-white/85">
+        <button type="button" data-goto-sheet="0" class="bookmark-btn active px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Capa</button>
+        <button type="button" data-goto-sheet="1" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Sobre</button>
+        <button type="button" data-goto-sheet="2" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Casamento</button>
+        <button type="button" data-goto-sheet="3" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Retrato</button>
+        <button type="button" data-goto-sheet="4" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Cultura &amp; Red Bull</button>
+        <button type="button" data-goto-sheet="5" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Meskla 2026</button>
+        <button type="button" data-goto-sheet="6" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Vídeos</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span id="page-indicator" class="text-xs font-bold text-white/90 px-3 py-1 rounded-full bg-white/15">Capa</span>
+        <button id="book-prev" type="button" aria-label="Página anterior"
+                class="w-9 h-9 rounded-full bg-white/20 text-white hover:bg-white/35 flex items-center justify-center transition-all cursor-pointer">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <button id="book-next" type="button" aria-label="Próxima página"
+                class="w-9 h-9 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow flex items-center justify-center hover:scale-105 transition-all cursor-pointer">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
       </div>
     </div>
-  </aside>
+  </header>
 
-  <!-- ===== TOPBAR MOBILE ===== -->
-  <div class="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 h-[61px]"
-       style="background: linear-gradient(90deg, #180526, #3d0421); border-bottom: 1px solid rgba(255,179,198,0.1);">
-    <a href="index.html" class="logo-giovanna text-3xl text-white leading-none">Giovanna</a>
-    <button id="menu-toggle" class="text-white/80 p-2 hover:text-accent transition-colors rounded" aria-label="Abrir menu" aria-expanded="false">
-      <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
-    </button>
-  </div>
+  <!-- ===== PALCO DO LIVRO 3D GLASSMORPHISM ===== -->
+  <main class="relative z-20 flex-1 flex items-center justify-center my-2">
+    <div class="book-stage">
+      <div id="book-3d" class="book is-closed">
 
-  <!-- ===== MENU MOBILE ===== -->
-  <div id="mobile-menu" class="md:hidden fixed top-[61px] left-0 right-0 z-40 hidden px-5 py-6 space-y-5"
-       style="background: rgba(24,5,38,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,179,198,0.1);">
-        <a href="index.html" class="block font-garamond text-[12px] tracking-[0.1em] uppercase text-white/70 hover:text-accent transition-colors w-fit relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-500 hover:after:w-full">Início</a>
-    <a href="sobre.html" class="block font-garamond text-[12px] tracking-[0.1em] uppercase text-white/70 hover:text-accent transition-colors w-fit relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-500 hover:after:w-full">Sobre Mim</a>
-    
-    <div class="pt-1">
-      <p class="font-garamond text-[10px] text-white/40 tracking-[0.2em] uppercase mb-3">Galerias</p>
-      <div class="flex flex-col gap-3 pl-3 border-l border-white/10">
-        <a href="casamento.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Casamento</a>
-        <a href="retrato.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Retrato</a>
-        <a href="intervencao.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Intervenção Cultural</a>
-        <a href="meskla.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Meskla 2026</a>
-        <a href="redbull.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Red Bull UnB</a>
-        <a href="videos.html" class="block font-garamond text-[11px] tracking-[0.1em] uppercase text-white/50 hover:text-accent transition-colors">Vídeos &amp; Real Time</a>
+        <!-- ===== FOLHA 1: CAPA (FRENTE) / SOBRE MIM - FOTO (VERSO) ===== -->
+        <div class="sheet" data-sheet="0">
+          <!-- CAPA DO LIVRO -->
+          <div class="page-face page-front page-cover flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-pink-200">Portfólio Criativo</span>
+              <img src="assets/img/favicon.svg" alt="GL" class="w-10 h-10 rounded-2xl shadow-lg">
+            </div>
+
+            <div class="my-auto space-y-5 text-center">
+              <div class="w-44 h-56 mx-auto rounded-2xl overflow-hidden border-2 border-white/60 shadow-2xl">
+                <img src="assets/img/capa-portfolio.jpg" alt="Capa Giovanna Lobo" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <h1 class="font-serif-editorial text-4xl sm:text-5xl font-bold text-white leading-tight">Giovanna Lobo</h1>
+                <p class="font-serif-editorial italic text-xl text-pink-200 mt-1">Transformando visões em realidade.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-white/25">
+              <span class="text-xs text-white/75">Brasília • Fotografia &amp; Audiovisual</span>
+              <button id="open-book-btn" type="button"
+                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 border border-white/50 shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                <span>Abrir Livro</span>
+                <i class="fa-solid fa-book-open text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- VERSO DA FOLHA 1 (ESQUERDA): SOBRE MIM - FOTO -->
+          <div class="page-face page-back flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">01 • Apresentação</span>
+              <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26] mt-1">Sobre Mim</h2>
+            </div>
+
+            <div class="my-auto py-3">
+              <div class="book-photo aspect-[4/5] max-h-[410px] mx-auto">
+                <img src="assets/img/sobre_giovanna.jpg" alt="Giovanna Lobo" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <p class="text-xs text-[#4a355e] text-center">Giovanna Lobo Caridade • Brasília, DF</p>
+          </div>
+        </div>
+
+        <!-- ===== FOLHA 2: SOBRE MIM - TEXTO (FRENTE) / CASAMENTO I (VERSO) ===== -->
+        <div class="sheet" data-sheet="1">
+          <!-- FRENTE (DIREITA): SOBRE MIM - BIO -->
+          <div class="page-face page-front flex flex-col justify-between">
+            <div class="space-y-4 my-auto">
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">Trajetória &amp; Olhar</span>
+              <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1a0c26] italic">
+                "Cada clique é uma escolha intencional para contar uma história autêntica."
+              </h3>
+              <p class="text-sm text-[#4a355e] leading-relaxed">
+                Técnica em Áudio e Vídeo pelo Instituto Federal de Brasília (IFB) e graduanda em Comunicação Social – Audiovisual pela Universidade de Brasília (UnB).
+              </p>
+              <p class="text-sm text-[#4a355e] leading-relaxed">
+                Atualmente membro ativo da Pupila Audiovisual (Empresa Júnior da UnB), atuando em casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.
+              </p>
+
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <a href="https://wa.me/5561994088137" target="_blank" class="px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow">
+                  <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp
+                </a>
+                <a href="https://www.instagram.com/pictures_gl/" target="_blank" class="px-4 py-2 rounded-full text-xs font-bold text-[#1a0c26] bg-white/60 border border-white">
+                  <i class="fa-brands fa-instagram text-pink-600 mr-1"></i> @pictures_gl
+                </a>
+                <a href="sobre.html" class="px-4 py-2 rounded-full text-xs font-bold text-purple-900 bg-white/40 border border-white">
+                  Página completa →
+                </a>
+              </div>
+            </div>
+
+            <div class="flex justify-between text-[11px] text-[#4a355e] pt-3 border-t border-purple-200/50">
+              <span>Use as setas ou clique para virar</span>
+              <span>01</span>
+            </div>
+          </div>
+
+          <!-- VERSO (ESQUERDA): CASAMENTO I -->
+          <div class="page-face page-back flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">02 • Galeria</span>
+                <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Casamento</h2>
+              </div>
+              <a href="casamento.html" class="text-xs font-bold text-pink-700 hover:underline">Ver todas (21) →</a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="book-photo col-span-2 aspect-[16/10]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-2%20(1).jpg" alt="Casamento — Destaque" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-14.jpg" alt="Casamento — Cerimônia" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo%20(1).jpg" alt="Casamento — Emoção" class="w-full h-full object-cover"></div>
+            </div>
+
+            <p class="text-[11px] text-[#4a355e] pt-2">Clique em qualquer foto para ampliar</p>
+          </div>
+        </div>
+
+        <!-- ===== FOLHA 3: CASAMENTO II (FRENTE) / RETRATO I (VERSO) ===== -->
+        <div class="sheet" data-sheet="2">
+          <!-- FRENTE (DIREITA): CASAMENTO II -->
+          <div class="page-face page-front flex flex-col justify-between">
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-6.jpg" alt="Casamento — Noivos" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-3.jpg" alt="Casamento — Detalhes" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-18.jpg" alt="Casamento — Luz Natural" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-9.jpg" alt="Casamento — Celebração" class="w-full h-full object-cover"></div>
+            </div>
+
+            <div class="flex justify-between items-center pt-3 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
+              <a href="casamento.html" class="font-bold text-purple-900 hover:underline">Abrir galeria completa de Casamento →</a>
+              <span>02</span>
+            </div>
+          </div>
+
+          <!-- VERSO (ESQUERDA): RETRATO I -->
+          <div class="page-face page-back flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">03 • Galeria</span>
+                <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Retrato</h2>
+              </div>
+              <a href="retrato.html" class="text-xs font-bold text-purple-800 hover:underline">Ver todas (7) →</a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="book-photo col-span-2 aspect-[16/10]"><img src="assets/img/retrato/IMG_9002.jpg" alt="Retrato 1" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9011.jpg" alt="Retrato 2" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9032.jpg" alt="Retrato 3" class="w-full h-full object-cover"></div>
+            </div>
+
+            <p class="text-[11px] text-[#4a355e] pt-2">Ensaios guiados pela luz natural</p>
+          </div>
+        </div>
+
+        <!-- ===== FOLHA 4: RETRATO II (FRENTE) / INTERVENÇÃO CULTURAL (VERSO) ===== -->
+        <div class="sheet" data-sheet="3">
+          <!-- FRENTE (DIREITA): RETRATO II -->
+          <div class="page-face page-front flex flex-col justify-between">
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/retrato-destaque.jpg" alt="Retrato 4" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9159.jpg" alt="Retrato 5" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9162.jpg" alt="Retrato 6" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9166.jpg" alt="Retrato 7" class="w-full h-full object-cover"></div>
+            </div>
+
+            <div class="flex justify-between items-center pt-3 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
+              <a href="retrato.html" class="font-bold text-pink-700 hover:underline">Abrir galeria completa de Retratos →</a>
+              <span>03</span>
+            </div>
+          </div>
+
+          <!-- VERSO (ESQUERDA): INTERVENÇÃO CULTURAL -->
+          <div class="page-face page-back flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">04 • Cultura</span>
+                <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1a0c26]">Intervenção Cultural</h2>
+              </div>
+              <a href="intervencao.html" class="text-xs font-bold text-pink-700 hover:underline">Ver todas (17) →</a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/intervencao/sem%20t%C3%ADtulo-2.jpg" alt="Intervenção Cultural 1" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/intervencao/IMG_8777.jpg" alt="Intervenção Cultural 2" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/intervencao/IMG_8748.jpg" alt="Intervenção Cultural 3" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/intervencao/IMG_8786.jpg" alt="Intervenção Cultural 4" class="w-full h-full object-cover"></div>
+            </div>
+
+            <p class="text-[11px] text-[#4a355e] pt-2">Cobertura documental • 2025</p>
+          </div>
+        </div>
+
+        <!-- ===== FOLHA 5: RED BULL UNB (FRENTE) / MESKLA 2026 I (VERSO) ===== -->
+        <div class="sheet" data-sheet="4">
+          <!-- FRENTE (DIREITA): RED BULL UNB -->
+          <div class="page-face page-front flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">05 • Esportivo</span>
+                <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Red Bull UnB</h2>
+              </div>
+              <a href="redbull.html" class="text-xs font-bold text-purple-800 hover:underline">Ver todas (6) →</a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/redbull/Picsart_25-09-10_21-23-10-784.jpg" alt="Red Bull UnB 1" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/redbull/IMG_8366.jpg" alt="Red Bull UnB 2" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/redbull/Picsart_25-09-10_21-05-41-254.jpg" alt="Red Bull UnB 3" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/redbull/Picsart_25-09-10_21-30-30-973.jpg" alt="Red Bull UnB 4" class="w-full h-full object-cover"></div>
+            </div>
+
+            <div class="flex justify-between text-[11px] text-[#4a355e] pt-3 border-t border-purple-200/50">
+              <a href="redbull.html" class="font-bold text-purple-900 hover:underline">Abrir galeria Red Bull UnB →</a>
+              <span>04</span>
+            </div>
+          </div>
+
+          <!-- VERSO (ESQUERDA): MESKLA 2026 I -->
+          <div class="page-face page-back flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">06 • Festival</span>
+                <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Meskla 2026</h2>
+              </div>
+              <a href="meskla.html" class="text-xs font-bold text-pink-700 hover:underline">Ver todas (27) →</a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="book-photo col-span-2 aspect-[16/10]"><img src="assets/img/meskla/IMG_5774-1.jpg" alt="Meskla 2026 — 1" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5821-7.jpg" alt="Meskla 2026 — 2" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5905-13.jpg" alt="Meskla 2026 — 3" class="w-full h-full object-cover"></div>
+            </div>
+
+            <p class="text-[11px] text-[#4a355e] pt-2">Palco, público e bastidores • 2026</p>
+          </div>
+        </div>
+
+        <!-- ===== FOLHA 6: MESKLA II (FRENTE) / VÍDEOS REAL TIME (VERSO) ===== -->
+        <div class="sheet" data-sheet="5">
+          <!-- FRENTE (DIREITA): MESKLA II -->
+          <div class="page-face page-front flex flex-col justify-between">
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5912-14.jpg" alt="Meskla 2026 — 4" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5920-17.jpg" alt="Meskla 2026 — 5" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5939-23.jpg" alt="Meskla 2026 — 6" class="w-full h-full object-cover"></div>
+              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_6031-36.jpg" alt="Meskla 2026 — 7" class="w-full h-full object-cover"></div>
+            </div>
+
+            <div class="flex justify-between items-center pt-3 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
+              <a href="meskla.html" class="font-bold text-pink-700 hover:underline">Abrir todas as 27 fotos do Meskla →</a>
+              <span>05</span>
+            </div>
+          </div>
+
+          <!-- VERSO (ESQUERDA): COBERTURA REAL TIME -->
+          <div class="page-face page-back flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">07 • Audiovisual</span>
+              <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Cobertura Real Time</h2>
+            </div>
+
+            <div class="space-y-4 my-auto">
+              <div class="rounded-2xl bg-white/55 border border-white p-3 space-y-2">
+                <h3 class="text-xs font-extrabold text-[#1a0c26]">I RELtratos — 50 anos do IREL/UnB (2026)</h3>
+                <div class="grid grid-cols-2 gap-2">
+                  <video src="assets/videos/reltratos-1.mp4" poster="assets/videos/posters/reltratos-1.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
+                  <video src="assets/videos/reltratos-2.mp4" poster="assets/videos/posters/reltratos-2.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-white/55 border border-white p-3 space-y-2">
+                <h3 class="text-xs font-extrabold text-[#1a0c26]">Ativação Frescatto — Super Sunshine Run (2026)</h3>
+                <div class="grid grid-cols-2 gap-2">
+                  <video src="assets/videos/frescatto-1.mp4" poster="assets/videos/posters/frescatto-1.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
+                  <video src="assets/videos/frescatto-2.mp4" poster="assets/videos/posters/frescatto-2.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-[#4a355e]">Captação, edição e publicação ao vivo</p>
+          </div>
+        </div>
+
+        <!-- ===== FOLHA 7: VÍDEOS REDES SOCIAIS (FRENTE) / CONTRACAPA CONTATO (VERSO) ===== -->
+        <div class="sheet" data-sheet="6">
+          <!-- FRENTE (DIREITA): REDES SOCIAIS & VINHETA -->
+          <div class="page-face page-front flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-serif-editorial text-2xl font-bold text-[#1a0c26]">Redes Sociais &amp; Vinheta</h2>
+              <a href="videos.html" class="text-xs font-bold text-pink-700 hover:underline">Ver todos →</a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div class="space-y-1">
+                <video src="assets/videos/vinheta-formatura.mp4" poster="assets/videos/posters/vinheta-formatura.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
+                <p class="text-[11px] font-bold text-[#1a0c26]">Vinheta Formatura</p>
+              </div>
+              <div class="space-y-1">
+                <video src="assets/videos/animacao-up.mp4" poster="assets/videos/posters/animacao-up.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
+                <p class="text-[11px] font-bold text-[#1a0c26]">Animação UP</p>
+              </div>
+              <div class="space-y-1">
+                <video src="assets/videos/natal-up.mp4" poster="assets/videos/posters/natal-up.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
+                <p class="text-[11px] font-bold text-[#1a0c26]">Vídeo de Natal UP</p>
+              </div>
+              <div class="space-y-1">
+                <video src="assets/videos/social-qse.mp4" poster="assets/videos/posters/social-qse.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
+                <p class="text-[11px] font-bold text-[#1a0c26]">QSE.exp</p>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-2 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
+              <a href="videos.html" class="font-bold text-purple-900 hover:underline">Abrir página completa de Vídeos →</a>
+              <span>06</span>
+            </div>
+          </div>
+
+          <!-- VERSO (ESQUERDA): CONTRACAPA CONTATO -->
+          <div class="page-face page-back page-cover flex flex-col justify-between text-center">
+            <div class="flex justify-center pt-2">
+              <img src="assets/img/favicon.svg" alt="GL" class="w-12 h-12 rounded-2xl shadow-lg">
+            </div>
+
+            <div class="space-y-5 my-auto">
+              <h2 class="font-serif-editorial text-4xl font-bold text-white">Vamos Conversar?</h2>
+              <p class="text-sm text-white/85 max-w-xs mx-auto leading-relaxed">
+                Disponível para casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos em Brasília e região.
+              </p>
+
+              <div class="flex flex-col gap-2.5 max-w-xs mx-auto">
+                <a href="https://wa.me/5561994088137" target="_blank"
+                   class="px-5 py-3 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 border border-white/50 shadow-lg hover:scale-[1.02] transition-transform">
+                  <i class="fa-brands fa-whatsapp mr-1.5"></i> +55 61 99408-8137
+                </a>
+                <a href="https://www.instagram.com/pictures_gl/" target="_blank"
+                   class="px-5 py-3 rounded-full text-xs font-bold text-white bg-white/20 border border-white/40 hover:bg-white/30 transition-colors">
+                  <i class="fa-brands fa-instagram mr-1.5"></i> @pictures_gl
+                </a>
+                <a href="mailto:giovannaloboav@gmail.com"
+                   class="px-5 py-3 rounded-full text-xs font-bold text-white bg-white/20 border border-white/40 hover:bg-white/30 transition-colors">
+                  <i class="fa-regular fa-envelope mr-1.5"></i> giovannaloboav@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/25 flex items-center justify-between">
+              <span class="text-[11px] text-white/75">© 2026 Giovanna Caridade</span>
+              <button id="close-book-btn" type="button"
+                      class="px-4 py-1.5 rounded-full text-xs font-bold text-white bg-white/20 border border-white/40 hover:bg-white/35 cursor-pointer">
+                Fechar Livro
+              </button>
+            </div>
+          </div>
+        </div>
+
       </div>
-    </div>
-    <div class="border-t border-white/10 pt-4 space-y-2">
-      <p class="font-garamond text-[12px] text-white/50">
-        <i class="fa-brands fa-whatsapp text-accent mr-2"></i>
-        <a href="https://wa.me/5561994088137" target="_blank" class="hover:text-accent">+55 61 99408-8137</a>
-      </p>
-      <p class="font-garamond text-[12px] text-white/50">
-        <i class="fa-regular fa-envelope text-accent mr-2"></i>giovannaloboav@gmail.com
-      </p>
-      <div class="flex gap-4 pt-2">
-        <a href="https://www.instagram.com/pictures_gl/" target="_blank" class="text-white/50 hover:text-accent transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/giovanna-caridade-8955123a4/" target="_blank" class="text-white/50 hover:text-accent transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
-  <main class="md:ml-72 min-h-screen pt-[61px] md:pt-0">
-
-    <!-- Frase de abertura -->
-    <div class="px-8 md:px-14 pt-14 md:pt-20 pb-10">
-      <h1 class="font-bodoni text-[2.5rem] md:text-[5rem] leading-tight text-white/90 opacity-0 animate-fade-in-up">
-        <span class="font-normal not-italic">Transformando visões</span><br>
-        <span class="font-greatvibes text-accent">em realidade.</span>
-      </h1>
-    </div>
-
-    <!-- Grade editorial assimétrica de galerias -->
-    <div class="px-8 md:px-14 pb-16 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
-
-      <!-- Casamento — coluna 7, alto (card principal) -->
-      <a href="casamento.html" id="card-casamento"
-         class="fade-on-scroll md:col-span-7 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
-         style="height: clamp(280px, 60vw, 580px);">
-        <img src="assets/img/casamento/sem título-2 (1).jpg" alt="Capa da galeria de Casamento"
-             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-             loading="eager" fetchpriority="high">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">CASAMENTO</span>
-        </div>
-        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Casamento</span>
-      </a>
-
-      <!-- Intervenção Cultural — coluna 5, alto -->
-      <a href="intervencao.html" id="card-intervencao"
-         class="fade-on-scroll md:col-span-5 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
-         style="height: clamp(280px, 60vw, 580px);">
-        <img src="assets/img/intervencao/sem título-2.jpg" alt="Capa da galeria Intervenção Cultural"
-             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-             loading="eager" fetchpriority="high">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-3 md:px-5 py-2 md:py-3 text-center leading-relaxed">INTERVENÇÃO<br>CULTURAL 2025</span>
-        </div>
-        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Intervenção Cultural</span>
-      </a>
-
-      <!-- Red Bull — coluna 5, baixo -->
-      <a href="redbull.html" id="card-redbull"
-         class="fade-on-scroll md:col-span-5 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
-         style="height: clamp(260px, 50vw, 380px);">
-        <img src="assets/img/redbull/Picsart_25-09-10_21-23-10-784.jpg" alt="Capa da galeria Evento Red Bull UnB"
-             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-             loading="lazy">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">EVENTO RED BULL UNB</span>
-        </div>
-        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Red Bull UnB</span>
-      </a>
-
-      <!-- Meskla 2026 — coluna 7, baixo -->
-      <a href="meskla.html" id="card-meskla"
-         class="fade-on-scroll md:col-span-7 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
-         style="height: clamp(260px, 50vw, 380px);">
-        <img src="assets/img/meskla/IMG_5774-1.jpg" alt="Capa da galeria Meskla 2026"
-             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-             loading="lazy">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">MESKLA 2026</span>
-        </div>
-        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Meskla 2026</span>
-      </a>
-
-      <!-- Retrato — coluna 6 -->
-      <a href="retrato.html" id="card-retrato"
-         class="fade-on-scroll md:col-span-6 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
-         style="height: clamp(260px, 50vw, 380px);">
-        <img src="assets/img/retrato/IMG_9002.jpg" alt="Capa da galeria Retrato"
-             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-             loading="lazy">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">RETRATO</span>
-        </div>
-        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Retrato</span>
-      </a>
-
-      <!-- Vídeos & Real Time — coluna 6 -->
-      <a href="videos.html" id="card-videos"
-         class="fade-on-scroll md:col-span-6 relative group overflow-hidden block rounded-2xl shadow-2xl hover:shadow-[0_0_40px_rgba(255,179,198,0.3)] transition-all duration-700"
-         style="height: clamp(260px, 50vw, 380px);">
-        <img src="assets/videos/posters/reltratos-1.jpg" alt="Capa da galeria Vídeos e Real Time"
-             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-             loading="lazy">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <span class="font-garamond text-white text-[12px] tracking-[0.3em] uppercase border border-white/60 px-4 md:px-7 py-2 md:py-3">VÍDEOS &amp; REAL TIME</span>
-        </div>
-        <span class="absolute bottom-5 left-6 font-bodoni text-2xl text-white/60 italic transition-opacity duration-300 group-hover:opacity-0">Vídeos &amp; Real Time</span>
-      </a>
-    </div>
-
-    <!-- Rodapé compacto -->
-    <div class="px-8 md:px-14 py-6 border-t border-white/10 text-center">
-      <p class="font-garamond text-[12px] text-white/30 tracking-[0.1em]">© 2026 Giovanna Caridade. Todos os direitos reservados.</p>
     </div>
   </main>
 
-  <!-- JS: menu mobile hambúrguer -->
-  <script>
-    (function () {
-      var toggle = document.getElementById('menu-toggle');
-      var menu   = document.getElementById('mobile-menu');
-      var icon   = document.getElementById('menu-icon');
-      if (!toggle) return;
-      toggle.addEventListener('click', function () {
-        var open = !menu.classList.contains('hidden');
-        menu.classList.toggle('hidden');
-        icon.className = open ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
-        toggle.setAttribute('aria-expanded', String(!open));
-      });
-      menu.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () {
-          menu.classList.add('hidden');
-          icon.className = 'fa-solid fa-bars text-lg';
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-    })();
-  </script>
-  
-  <!-- WhatsApp Button -->
+  <!-- ===== RODAPÉ DISCRETO ===== -->
+  <footer class="relative z-20 text-center text-xs text-white/75 mt-2">
+    Use as setas do teclado ou clique nos botões para folhear o portfólio.
+  </footer>
+
+  <!-- ===== LIGHTBOX PARA FOTOS DO LIVRO ===== -->
+  <div id="book-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xl">
+    <button id="lb-close" type="button" aria-label="Fechar foto"
+            class="fixed top-5 right-5 w-11 h-11 rounded-full bg-white/15 border border-white/40 text-white flex items-center justify-center hover:bg-pink-500 cursor-pointer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button id="lb-prev" type="button" aria-label="Foto anterior"
+            class="fixed left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 border border-white/40 text-white flex items-center justify-center hover:bg-purple-500 cursor-pointer">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="max-w-4xl max-h-[88vh] flex flex-col items-center gap-3">
+      <img id="lb-img" src="" alt="" class="max-h-[80vh] max-w-full rounded-2xl border border-white/50 shadow-2xl object-contain">
+      <p id="lb-caption" class="text-xs text-white/85 font-semibold tracking-wide"></p>
+    </div>
+    <button id="lb-next" type="button" aria-label="Próxima foto"
+            class="fixed right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 border border-white/40 text-white flex items-center justify-center hover:bg-purple-500 cursor-pointer">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
   <a href="https://wa.me/5561994088137" target="_blank" class="whatsapp-btn" aria-label="Fale comigo no WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <script src="assets/js/transitions.js"></script>
+  <script src="assets/js/book.js"></script>
 </body>
 </html>
