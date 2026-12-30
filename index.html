@@ -17,7 +17,7 @@
   <div class="bg-orb bg-orb-1"></div>
   <div class="bg-orb bg-orb-2"></div>
 
-  <!-- ===== BARRA SUPERIOR COM MARCADORES DE PÁGINA ===== -->
+  <!-- ===== BARRA SUPERIOR COM MARCADORES DE CAPÍTULO ===== -->
   <header class="relative z-40 max-w-6xl w-full mx-auto mb-4">
     <div class="glass-ui rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
@@ -25,14 +25,15 @@
         <span class="text-sm font-extrabold text-white tracking-tight">Giovanna Lobo</span>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-white/85">
+      <nav class="hidden md:flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/85">
         <button type="button" data-goto-sheet="0" class="bookmark-btn active px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Capa</button>
         <button type="button" data-goto-sheet="1" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Sobre</button>
         <button type="button" data-goto-sheet="2" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Casamento</button>
         <button type="button" data-goto-sheet="3" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Retrato</button>
-        <button type="button" data-goto-sheet="4" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Cultura &amp; Red Bull</button>
+        <button type="button" data-goto-sheet="4" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Cultura &amp; Esporte</button>
         <button type="button" data-goto-sheet="5" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Meskla 2026</button>
         <button type="button" data-goto-sheet="6" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Vídeos</button>
+        <button type="button" data-goto-sheet="7" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Contato</button>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -53,31 +54,43 @@
   <main class="relative z-20 flex-1 flex items-center justify-center my-2">
     <div class="book-stage">
       <div id="book-3d" class="book is-closed">
+        <div class="book-spine"></div>
 
-        <!-- ===== FOLHA 1: CAPA (FRENTE) / SOBRE MIM - FOTO (VERSO) ===== -->
+        <!-- ===== FOLHA 1: CAPA COM COLAGEM DA GIGI / SOBRE MIM (FOTO) ===== -->
         <div class="sheet" data-sheet="0">
           <!-- CAPA DO LIVRO -->
           <div class="page-face page-front page-cover flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-pink-200">Portfólio Criativo</span>
-              <img src="assets/img/favicon.svg" alt="GL" class="w-10 h-10 rounded-2xl shadow-lg">
+              <div class="flex items-center gap-2.5">
+                <img src="assets/img/favicon.svg" alt="GL" class="w-10 h-10 rounded-2xl shadow-lg">
+                <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-pink-200">GL • Portfólio</span>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75">Edição 2026</span>
             </div>
 
-            <div class="my-auto space-y-5 text-center">
-              <div class="w-44 h-56 mx-auto rounded-2xl overflow-hidden border-2 border-white/60 shadow-2xl">
-                <img src="assets/img/capa-portfolio.jpg" alt="Capa Giovanna Lobo" class="w-full h-full object-cover">
+            <!-- Colagem Editorial com fotos da Gigi na capa -->
+            <div class="my-auto flex flex-col items-center">
+              <div class="relative w-72 h-60 flex items-center justify-center mb-4">
+                <div class="absolute left-2 top-5 w-28 h-36 rounded-2xl overflow-hidden border border-white/60 shadow-xl -rotate-6">
+                  <img src="assets/img/retrato/IMG_9002.jpg" alt="Gigi Retrato" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute right-2 top-5 w-28 h-36 rounded-2xl overflow-hidden border border-white/60 shadow-xl rotate-6">
+                  <img src="assets/img/capa-portfolio.jpg" alt="Gigi Portfólio" class="w-full h-full object-cover">
+                </div>
+                <div class="relative z-10 w-36 h-48 rounded-2xl overflow-hidden border-2 border-white/85 shadow-2xl">
+                  <img src="assets/img/sobre_giovanna.jpg" alt="Giovanna Lobo" class="w-full h-full object-cover">
+                </div>
               </div>
-              <div>
-                <h1 class="font-serif-editorial text-4xl sm:text-5xl font-bold text-white leading-tight">Giovanna Lobo</h1>
-                <p class="font-serif-editorial italic text-xl text-pink-200 mt-1">Transformando visões em realidade.</p>
-              </div>
+
+              <h1 class="font-signature text-5xl sm:text-6xl text-white leading-none">Giovanna Lobo</h1>
+              <p class="font-serif-editorial italic text-lg sm:text-xl text-pink-200 mt-2">Transformando visões em realidade.</p>
             </div>
 
             <div class="flex items-center justify-between pt-4 border-t border-white/25">
-              <span class="text-xs text-white/75">Brasília • Fotografia &amp; Audiovisual</span>
+              <span class="text-xs text-white/80">Brasília • Fotografia &amp; Audiovisual</span>
               <button id="open-book-btn" type="button"
-                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 border border-white/50 shadow-lg hover:scale-105 transition-transform cursor-pointer">
-                <span>Abrir Livro</span>
+                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 border border-white/55 shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                <span>Abrir Portfólio</span>
                 <i class="fa-solid fa-book-open text-[11px]"></i>
               </button>
             </div>
@@ -86,12 +99,12 @@
           <!-- VERSO DA FOLHA 1 (ESQUERDA): SOBRE MIM - FOTO -->
           <div class="page-face page-back flex flex-col justify-between">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">01 • Apresentação</span>
-              <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26] mt-1">Sobre Mim</h2>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Capítulo 01</span>
+              <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26] mt-0.5">Sobre Mim</h2>
             </div>
 
             <div class="my-auto py-3">
-              <div class="book-photo aspect-[4/5] max-h-[410px] mx-auto">
+              <div class="book-photo aspect-[4/5] max-h-[420px] mx-auto">
                 <img src="assets/img/sobre_giovanna.jpg" alt="Giovanna Lobo" class="w-full h-full object-cover">
               </div>
             </div>
@@ -100,20 +113,19 @@
           </div>
         </div>
 
-        <!-- ===== FOLHA 2: SOBRE MIM - TEXTO (FRENTE) / CASAMENTO I (VERSO) ===== -->
+        <!-- ===== FOLHA 2: SOBRE MIM (TEXTO) / CASAMENTO I ===== -->
         <div class="sheet" data-sheet="1">
-          <!-- FRENTE (DIREITA): SOBRE MIM - BIO -->
           <div class="page-face page-front flex flex-col justify-between">
             <div class="space-y-4 my-auto">
               <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">Trajetória &amp; Olhar</span>
-              <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1a0c26] italic">
+              <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1a0c26] italic leading-snug">
                 "Cada clique é uma escolha intencional para contar uma história autêntica."
               </h3>
               <p class="text-sm text-[#4a355e] leading-relaxed">
                 Técnica em Áudio e Vídeo pelo Instituto Federal de Brasília (IFB) e graduanda em Comunicação Social – Audiovisual pela Universidade de Brasília (UnB).
               </p>
               <p class="text-sm text-[#4a355e] leading-relaxed">
-                Atualmente membro ativo da Pupila Audiovisual (Empresa Júnior da UnB), atuando em casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.
+                Atualmente membro ativo da Pupila Audiovisual (Empresa Júnior da UnB), conectando a teoria acadêmica à prática do mercado audiovisual em casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.
               </p>
 
               <div class="flex flex-wrap gap-2.5 pt-2">
@@ -123,26 +135,24 @@
                 <a href="https://www.instagram.com/pictures_gl/" target="_blank" class="px-4 py-2 rounded-full text-xs font-bold text-[#1a0c26] bg-white/60 border border-white">
                   <i class="fa-brands fa-instagram text-pink-600 mr-1"></i> @pictures_gl
                 </a>
-                <a href="sobre.html" class="px-4 py-2 rounded-full text-xs font-bold text-purple-900 bg-white/40 border border-white">
-                  Página completa →
-                </a>
               </div>
             </div>
 
             <div class="flex justify-between text-[11px] text-[#4a355e] pt-3 border-t border-purple-200/50">
-              <span>Use as setas ou clique para virar</span>
+              <span>Explore cada capítulo pelas setas ou marcadores</span>
               <span>01</span>
             </div>
           </div>
 
-          <!-- VERSO (ESQUERDA): CASAMENTO I -->
           <div class="page-face page-back flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">02 • Galeria</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Capítulo 02</span>
                 <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Casamento</h2>
               </div>
-              <a href="casamento.html" class="text-xs font-bold text-pink-700 hover:underline">Ver todas (21) →</a>
+              <button type="button" data-open-chapter="casamento" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
+                Ver todas (21)
+              </button>
             </div>
 
             <div class="grid grid-cols-2 gap-3 my-auto">
@@ -155,9 +165,8 @@
           </div>
         </div>
 
-        <!-- ===== FOLHA 3: CASAMENTO II (FRENTE) / RETRATO I (VERSO) ===== -->
+        <!-- ===== FOLHA 3: CASAMENTO II / RETRATO I ===== -->
         <div class="sheet" data-sheet="2">
-          <!-- FRENTE (DIREITA): CASAMENTO II -->
           <div class="page-face page-front flex flex-col justify-between">
             <div class="grid grid-cols-2 gap-3 my-auto">
               <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-6.jpg" alt="Casamento — Noivos" class="w-full h-full object-cover"></div>
@@ -167,19 +176,20 @@
             </div>
 
             <div class="flex justify-between items-center pt-3 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
-              <a href="casamento.html" class="font-bold text-purple-900 hover:underline">Abrir galeria completa de Casamento →</a>
+              <button type="button" data-open-chapter="casamento" class="font-bold text-pink-700 hover:underline cursor-pointer">Explorar todas as 21 fotos de Casamento →</button>
               <span>02</span>
             </div>
           </div>
 
-          <!-- VERSO (ESQUERDA): RETRATO I -->
           <div class="page-face page-back flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">03 • Galeria</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">Capítulo 03</span>
                 <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Retrato</h2>
               </div>
-              <a href="retrato.html" class="text-xs font-bold text-purple-800 hover:underline">Ver todas (7) →</a>
+              <button type="button" data-open-chapter="retrato" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
+                Ver todas (7)
+              </button>
             </div>
 
             <div class="grid grid-cols-2 gap-3 my-auto">
@@ -192,9 +202,8 @@
           </div>
         </div>
 
-        <!-- ===== FOLHA 4: RETRATO II (FRENTE) / INTERVENÇÃO CULTURAL (VERSO) ===== -->
+        <!-- ===== FOLHA 4: RETRATO II / INTERVENÇÃO CULTURAL ===== -->
         <div class="sheet" data-sheet="3">
-          <!-- FRENTE (DIREITA): RETRATO II -->
           <div class="page-face page-front flex flex-col justify-between">
             <div class="grid grid-cols-2 gap-3 my-auto">
               <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/retrato-destaque.jpg" alt="Retrato 4" class="w-full h-full object-cover"></div>
@@ -204,19 +213,20 @@
             </div>
 
             <div class="flex justify-between items-center pt-3 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
-              <a href="retrato.html" class="font-bold text-pink-700 hover:underline">Abrir galeria completa de Retratos →</a>
+              <button type="button" data-open-chapter="retrato" class="font-bold text-purple-900 hover:underline cursor-pointer">Explorar todas as 7 fotos de Retrato →</button>
               <span>03</span>
             </div>
           </div>
 
-          <!-- VERSO (ESQUERDA): INTERVENÇÃO CULTURAL -->
           <div class="page-face page-back flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">04 • Cultura</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Capítulo 04</span>
                 <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1a0c26]">Intervenção Cultural</h2>
               </div>
-              <a href="intervencao.html" class="text-xs font-bold text-pink-700 hover:underline">Ver todas (17) →</a>
+              <button type="button" data-open-chapter="intervencao" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
+                Ver todas (17)
+              </button>
             </div>
 
             <div class="grid grid-cols-2 gap-3 my-auto">
@@ -230,16 +240,17 @@
           </div>
         </div>
 
-        <!-- ===== FOLHA 5: RED BULL UNB (FRENTE) / MESKLA 2026 I (VERSO) ===== -->
+        <!-- ===== FOLHA 5: RED BULL UNB / MESKLA 2026 I ===== -->
         <div class="sheet" data-sheet="4">
-          <!-- FRENTE (DIREITA): RED BULL UNB -->
           <div class="page-face page-front flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">05 • Esportivo</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">Capítulo 05</span>
                 <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Red Bull UnB</h2>
               </div>
-              <a href="redbull.html" class="text-xs font-bold text-purple-800 hover:underline">Ver todas (6) →</a>
+              <button type="button" data-open-chapter="redbull" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
+                Ver todas (6)
+              </button>
             </div>
 
             <div class="grid grid-cols-2 gap-3 my-auto">
@@ -250,19 +261,20 @@
             </div>
 
             <div class="flex justify-between text-[11px] text-[#4a355e] pt-3 border-t border-purple-200/50">
-              <a href="redbull.html" class="font-bold text-purple-900 hover:underline">Abrir galeria Red Bull UnB →</a>
+              <button type="button" data-open-chapter="redbull" class="font-bold text-purple-900 hover:underline cursor-pointer">Explorar todas as 6 fotos →</button>
               <span>04</span>
             </div>
           </div>
 
-          <!-- VERSO (ESQUERDA): MESKLA 2026 I -->
           <div class="page-face page-back flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">06 • Festival</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Capítulo 06</span>
                 <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Meskla 2026</h2>
               </div>
-              <a href="meskla.html" class="text-xs font-bold text-pink-700 hover:underline">Ver todas (27) →</a>
+              <button type="button" data-open-chapter="meskla" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
+                Ver todas (27)
+              </button>
             </div>
 
             <div class="grid grid-cols-2 gap-3 my-auto">
@@ -275,9 +287,8 @@
           </div>
         </div>
 
-        <!-- ===== FOLHA 6: MESKLA II (FRENTE) / VÍDEOS REAL TIME (VERSO) ===== -->
+        <!-- ===== FOLHA 6: MESKLA II / COBERTURA REAL TIME ===== -->
         <div class="sheet" data-sheet="5">
-          <!-- FRENTE (DIREITA): MESKLA II -->
           <div class="page-face page-front flex flex-col justify-between">
             <div class="grid grid-cols-2 gap-3 my-auto">
               <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5912-14.jpg" alt="Meskla 2026 — 4" class="w-full h-full object-cover"></div>
@@ -287,15 +298,14 @@
             </div>
 
             <div class="flex justify-between items-center pt-3 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
-              <a href="meskla.html" class="font-bold text-pink-700 hover:underline">Abrir todas as 27 fotos do Meskla →</a>
+              <button type="button" data-open-chapter="meskla" class="font-bold text-pink-700 hover:underline cursor-pointer">Explorar todas as 27 fotos do Meskla →</button>
               <span>05</span>
             </div>
           </div>
 
-          <!-- VERSO (ESQUERDA): COBERTURA REAL TIME -->
           <div class="page-face page-back flex flex-col justify-between">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">07 • Audiovisual</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">Capítulo 07</span>
               <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Cobertura Real Time</h2>
             </div>
 
@@ -321,13 +331,12 @@
           </div>
         </div>
 
-        <!-- ===== FOLHA 7: VÍDEOS REDES SOCIAIS (FRENTE) / CONTRACAPA CONTATO (VERSO) ===== -->
+        <!-- ===== FOLHA 7: VÍDEOS REDES SOCIAIS / CONTRACAPA CONTATO ===== -->
         <div class="sheet" data-sheet="6">
-          <!-- FRENTE (DIREITA): REDES SOCIAIS & VINHETA -->
           <div class="page-face page-front flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-2">
+            <div class="mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Audiovisual</span>
               <h2 class="font-serif-editorial text-2xl font-bold text-[#1a0c26]">Redes Sociais &amp; Vinheta</h2>
-              <a href="videos.html" class="text-xs font-bold text-pink-700 hover:underline">Ver todos →</a>
             </div>
 
             <div class="grid grid-cols-2 gap-3 my-auto">
@@ -350,12 +359,12 @@
             </div>
 
             <div class="flex justify-between items-center pt-2 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
-              <a href="videos.html" class="font-bold text-purple-900 hover:underline">Abrir página completa de Vídeos →</a>
+              <span>Passe para o próximo capítulo para contato</span>
               <span>06</span>
             </div>
           </div>
 
-          <!-- VERSO (ESQUERDA): CONTRACAPA CONTATO -->
+          <!-- CONTRACAPA CONTATO -->
           <div class="page-face page-back page-cover flex flex-col justify-between text-center">
             <div class="flex justify-center pt-2">
               <img src="assets/img/favicon.svg" alt="GL" class="w-12 h-12 rounded-2xl shadow-lg">
@@ -397,13 +406,29 @@
     </div>
   </main>
 
-  <!-- ===== RODAPÉ DISCRETO ===== -->
   <footer class="relative z-20 text-center text-xs text-white/75 mt-2">
-    Use as setas do teclado ou clique nos botões para folhear o portfólio.
+    Use as setas do teclado, deslize ou clique nos marcadores para explorar o livro.
   </footer>
 
-  <!-- ===== LIGHTBOX PARA FOTOS DO LIVRO ===== -->
-  <div id="book-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xl">
+  <!-- ===== EXPLORADOR COMPLETO DO CAPÍTULO DENTRO DO LIVRO ===== -->
+  <div id="chapter-drawer" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-purple-950/75 backdrop-blur-xl">
+    <div class="glass-ui rounded-3xl max-w-5xl w-full max-h-[88vh] flex flex-col p-5 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/25">
+        <div>
+          <span id="drawer-sub" class="text-xs font-bold uppercase tracking-[0.18em] text-pink-200">Capítulo</span>
+          <h3 id="drawer-title" class="font-serif-editorial text-3xl font-bold text-white">Galeria</h3>
+        </div>
+        <button id="drawer-close" type="button" aria-label="Fechar capítulo"
+                class="w-10 h-10 rounded-full bg-white/20 border border-white/40 text-white flex items-center justify-center hover:bg-pink-500 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="drawer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 auto-rows-max overflow-y-auto pt-5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ===== LIGHTBOX PARA FOTOS ===== -->
+  <div id="book-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
     <button id="lb-close" type="button" aria-label="Fechar foto"
             class="fixed top-5 right-5 w-11 h-11 rounded-full bg-white/15 border border-white/40 text-white flex items-center justify-center hover:bg-pink-500 cursor-pointer">
       <i class="fa-solid fa-xmark"></i>
