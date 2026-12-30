@@ -1,456 +1,201 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GL | Giovanna Lobo — Portfólio 3D Interativo</title>
-  <meta name="description" content="Portfólio criativo em livro 3D interativo de Giovanna Lobo: fotografia, casamentos, retratos, eventos culturais e vídeos em Brasília.">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="alternate icon" href="assets/img/favicon.ico">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/book.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giovanna Lobo — Exposição Fotográfica 3D | Fotografia &amp; Audiovisual em Brasília</title>
+  <meta
+    name="description"
+    content="Exposição fotográfica 3D e portfólio audiovisual de Giovanna Lobo em Brasília-DF. Casamentos, retratos, cobertura real time, eventos culturais, esportivos e sociais."
+  />
+  <meta name="author" content="Giovanna Lobo Caridade" />
+  <meta name="theme-color" content="#180526" />
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Giovanna Lobo — Exposição Fotográfica 3D" />
+  <meta
+    property="og:description"
+    content="Transformando visões em realidade. Explore as salas de Casamento, Retrato, Intervenção Cultural, Red Bull UnB, Meskla 2026 e Cobertura Real Time."
+  />
+  <meta property="og:url" content="https://giovannaloboportfolio.netlify.app/" />
+  <meta property="og:image" content="https://giovannaloboportfolio.netlify.app/optimized/featured/capa-1024.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Giovanna Lobo — Exposição Fotográfica 3D" />
+  <meta
+    name="twitter:description"
+    content="Fotografia &amp; Audiovisual em Brasília-DF. Cada clique é uma escolha intencional para contar uma história autêntica."
+  />
+  <meta name="twitter:image" content="https://giovannaloboportfolio.netlify.app/optimized/featured/capa-1024.webp" />
+
+  <link rel="canonical" href="https://giovannaloboportfolio.netlify.app/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Giovanna Lobo — Fotografia & Audiovisual",
+      "description": "Fotografia de casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos em Brasília-DF.",
+      "url": "https://giovannaloboportfolio.netlify.app/",
+      "image": "https://giovannaloboportfolio.netlify.app/optimized/featured/capa-1024.webp",
+      "email": "mailto:giovannaloboav@gmail.com",
+      "telephone": "+55-61-99408-8137",
+      "areaServed": {
+        "@type": "City",
+        "name": "Brasília",
+        "addressRegion": "DF",
+        "addressCountry": "BR"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Giovanna Lobo Caridade",
+        "jobTitle": "Fotógrafa e Produtora Audiovisual",
+        "alumniOf": [
+          "Instituto Federal de Brasília (IFB)",
+          "Universidade de Brasília (UnB)"
+        ],
+        "sameAs": [
+          "https://www.instagram.com/pictures_gl/",
+          "https://www.linkedin.com/in/giovanna-caridade-8955123a4/"
+        ]
+      }
+    }
+  </script>
 </head>
-<body class="antialiased flex flex-col justify-between py-5 px-4 sm:px-8">
+<body>
+  <!-- Tela de carregamento real -->
+  <div id="loading-screen" role="status" aria-live="polite">
+    <p class="loading-brand">Giovanna Lobo</p>
+    <p class="loading-subtitle">Transformando visões em realidade.</p>
+    <div class="loading-bar-wrap" aria-hidden="true">
+      <div id="loading-bar-fill" class="loading-bar-fill"></div>
+    </div>
+    <p id="loading-status" class="loading-status">Preparando exposição • 0%</p>
+  </div>
 
-  <!-- Formas luminosas atrás do livro de vidro -->
-  <div class="bg-orb bg-orb-1"></div>
-  <div class="bg-orb bg-orb-2"></div>
+  <!-- Canvas WebGL -->
+  <canvas id="webgl-canvas" aria-label="Exposição fotográfica interativa em 3D de Giovanna Lobo"></canvas>
 
-  <!-- ===== BARRA SUPERIOR COM MARCADORES DE CAPÍTULO ===== -->
-  <header class="relative z-40 max-w-6xl w-full mx-auto mb-4">
-    <div class="glass-ui rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <img src="assets/img/favicon.svg" alt="GL" class="w-8 h-8 rounded-xl shadow">
-        <span class="text-sm font-extrabold text-white tracking-tight">Giovanna Lobo</span>
-      </div>
+  <!-- Barra superior -->
+  <header class="hud-topbar">
+    <a href="#capa" class="brand-link" aria-label="Voltar para a entrada da exposição">
+      <span class="brand-script">Giovanna</span>
+      <span class="brand-tag">Exposição 3D • Brasília</span>
+    </a>
 
-      <nav class="hidden md:flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/85">
-        <button type="button" data-goto-sheet="0" class="bookmark-btn active px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Capa</button>
-        <button type="button" data-goto-sheet="1" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Sobre</button>
-        <button type="button" data-goto-sheet="2" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Casamento</button>
-        <button type="button" data-goto-sheet="3" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Retrato</button>
-        <button type="button" data-goto-sheet="4" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Cultura &amp; Esporte</button>
-        <button type="button" data-goto-sheet="5" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Meskla 2026</button>
-        <button type="button" data-goto-sheet="6" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Vídeos</button>
-        <button type="button" data-goto-sheet="7" class="bookmark-btn px-3 py-1.5 rounded-full border border-transparent hover:bg-white/15 transition-all cursor-pointer">Contato</button>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <span id="page-indicator" class="text-xs font-bold text-white/90 px-3 py-1 rounded-full bg-white/15">Capa</span>
-        <button id="book-prev" type="button" aria-label="Página anterior"
-                class="w-9 h-9 rounded-full bg-white/20 text-white hover:bg-white/35 flex items-center justify-center transition-all cursor-pointer">
-          <i class="fa-solid fa-chevron-left text-xs"></i>
-        </button>
-        <button id="book-next" type="button" aria-label="Próxima página"
-                class="w-9 h-9 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow flex items-center justify-center hover:scale-105 transition-all cursor-pointer">
-          <i class="fa-solid fa-chevron-right text-xs"></i>
-        </button>
-      </div>
+    <div class="hud-actions">
+      <button id="toggle-low-mode" type="button" class="hud-btn" aria-pressed="false">
+        Modo Leve
+      </button>
+      <button id="toggle-view-mode" type="button" class="hud-btn">
+        Modo Lista 2D
+      </button>
+      <a href="/livro/" class="hud-btn hud-btn--accent">
+        Ver como livro
+      </a>
     </div>
   </header>
 
-  <!-- ===== PALCO DO LIVRO 3D GLASSMORPHISM ===== -->
-  <main class="relative z-20 flex-1 flex items-center justify-center my-2">
-    <div class="book-stage">
-      <div id="book-3d" class="book is-closed">
-        <div class="book-spine"></div>
+  <!-- Menu fixo de capítulos -->
+  <nav id="chapter-nav" class="chapter-nav" aria-label="Capítulos da exposição"></nav>
 
-        <!-- ===== FOLHA 1: CAPA COM COLAGEM DA GIGI / SOBRE MIM (FOTO) ===== -->
-        <div class="sheet" data-sheet="0">
-          <!-- CAPA DO LIVRO -->
-          <div class="page-face page-front page-cover flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <img src="assets/img/favicon.svg" alt="GL" class="w-10 h-10 rounded-2xl shadow-lg">
-                <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-pink-200">GL • Portfólio</span>
-              </div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75">Edição 2026</span>
-            </div>
-
-            <!-- Colagem Editorial com fotos da Gigi na capa -->
-            <div class="my-auto flex flex-col items-center">
-              <div class="relative w-72 h-60 flex items-center justify-center mb-4">
-                <div class="absolute left-2 top-5 w-28 h-36 rounded-2xl overflow-hidden border border-white/60 shadow-xl -rotate-6">
-                  <img src="assets/img/retrato/IMG_9002.jpg" alt="Gigi Retrato" class="w-full h-full object-cover">
-                </div>
-                <div class="absolute right-2 top-5 w-28 h-36 rounded-2xl overflow-hidden border border-white/60 shadow-xl rotate-6">
-                  <img src="assets/img/capa-portfolio.jpg" alt="Gigi Portfólio" class="w-full h-full object-cover">
-                </div>
-                <div class="relative z-10 w-36 h-48 rounded-2xl overflow-hidden border-2 border-white/85 shadow-2xl">
-                  <img src="assets/img/sobre_giovanna.jpg" alt="Giovanna Lobo" class="w-full h-full object-cover">
-                </div>
-              </div>
-
-              <h1 class="font-signature text-5xl sm:text-6xl text-white leading-none">Giovanna Lobo</h1>
-              <p class="font-serif-editorial italic text-lg sm:text-xl text-pink-200 mt-2">Transformando visões em realidade.</p>
-            </div>
-
-            <div class="flex items-center justify-between pt-4 border-t border-white/25">
-              <span class="text-xs text-white/80">Brasília • Fotografia &amp; Audiovisual</span>
-              <button id="open-book-btn" type="button"
-                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 border border-white/55 shadow-lg hover:scale-105 transition-transform cursor-pointer">
-                <span>Abrir Portfólio</span>
-                <i class="fa-solid fa-book-open text-[11px]"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- VERSO DA FOLHA 1 (ESQUERDA): SOBRE MIM - FOTO -->
-          <div class="page-face page-back flex flex-col justify-between">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Capítulo 01</span>
-              <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26] mt-0.5">Sobre Mim</h2>
-            </div>
-
-            <div class="my-auto py-3">
-              <div class="book-photo aspect-[4/5] max-h-[420px] mx-auto">
-                <img src="assets/img/sobre_giovanna.jpg" alt="Giovanna Lobo" class="w-full h-full object-cover">
-              </div>
-            </div>
-
-            <p class="text-xs text-[#4a355e] text-center">Giovanna Lobo Caridade • Brasília, DF</p>
-          </div>
-        </div>
-
-        <!-- ===== FOLHA 2: SOBRE MIM (TEXTO) / CASAMENTO I ===== -->
-        <div class="sheet" data-sheet="1">
-          <div class="page-face page-front flex flex-col justify-between">
-            <div class="space-y-4 my-auto">
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">Trajetória &amp; Olhar</span>
-              <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1a0c26] italic leading-snug">
-                "Cada clique é uma escolha intencional para contar uma história autêntica."
-              </h3>
-              <p class="text-sm text-[#4a355e] leading-relaxed">
-                Técnica em Áudio e Vídeo pelo Instituto Federal de Brasília (IFB) e graduanda em Comunicação Social – Audiovisual pela Universidade de Brasília (UnB).
-              </p>
-              <p class="text-sm text-[#4a355e] leading-relaxed">
-                Atualmente membro ativo da Pupila Audiovisual (Empresa Júnior da UnB), conectando a teoria acadêmica à prática do mercado audiovisual em casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.
-              </p>
-
-              <div class="flex flex-wrap gap-2.5 pt-2">
-                <a href="https://wa.me/5561994088137" target="_blank" class="px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow">
-                  <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp
-                </a>
-                <a href="https://www.instagram.com/pictures_gl/" target="_blank" class="px-4 py-2 rounded-full text-xs font-bold text-[#1a0c26] bg-white/60 border border-white">
-                  <i class="fa-brands fa-instagram text-pink-600 mr-1"></i> @pictures_gl
-                </a>
-              </div>
-            </div>
-
-            <div class="flex justify-between text-[11px] text-[#4a355e] pt-3 border-t border-purple-200/50">
-              <span>Explore cada capítulo pelas setas ou marcadores</span>
-              <span>01</span>
-            </div>
-          </div>
-
-          <div class="page-face page-back flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Capítulo 02</span>
-                <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Casamento</h2>
-              </div>
-              <button type="button" data-open-chapter="casamento" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
-                Ver todas (21)
-              </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 my-auto">
-              <div class="book-photo col-span-2 aspect-[16/10]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-2%20(1).jpg" alt="Casamento — Destaque" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-14.jpg" alt="Casamento — Cerimônia" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo%20(1).jpg" alt="Casamento — Emoção" class="w-full h-full object-cover"></div>
-            </div>
-
-            <p class="text-[11px] text-[#4a355e] pt-2">Clique em qualquer foto para ampliar</p>
-          </div>
-        </div>
-
-        <!-- ===== FOLHA 3: CASAMENTO II / RETRATO I ===== -->
-        <div class="sheet" data-sheet="2">
-          <div class="page-face page-front flex flex-col justify-between">
-            <div class="grid grid-cols-2 gap-3 my-auto">
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-6.jpg" alt="Casamento — Noivos" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-3.jpg" alt="Casamento — Detalhes" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-18.jpg" alt="Casamento — Luz Natural" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/casamento/sem%20t%C3%ADtulo-9.jpg" alt="Casamento — Celebração" class="w-full h-full object-cover"></div>
-            </div>
-
-            <div class="flex justify-between items-center pt-3 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
-              <button type="button" data-open-chapter="casamento" class="font-bold text-pink-700 hover:underline cursor-pointer">Explorar todas as 21 fotos de Casamento →</button>
-              <span>02</span>
-            </div>
-          </div>
-
-          <div class="page-face page-back flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">Capítulo 03</span>
-                <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Retrato</h2>
-              </div>
-              <button type="button" data-open-chapter="retrato" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
-                Ver todas (7)
-              </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 my-auto">
-              <div class="book-photo col-span-2 aspect-[16/10]"><img src="assets/img/retrato/IMG_9002.jpg" alt="Retrato 1" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9011.jpg" alt="Retrato 2" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9032.jpg" alt="Retrato 3" class="w-full h-full object-cover"></div>
-            </div>
-
-            <p class="text-[11px] text-[#4a355e] pt-2">Ensaios guiados pela luz natural</p>
-          </div>
-        </div>
-
-        <!-- ===== FOLHA 4: RETRATO II / INTERVENÇÃO CULTURAL ===== -->
-        <div class="sheet" data-sheet="3">
-          <div class="page-face page-front flex flex-col justify-between">
-            <div class="grid grid-cols-2 gap-3 my-auto">
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/retrato-destaque.jpg" alt="Retrato 4" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9159.jpg" alt="Retrato 5" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9162.jpg" alt="Retrato 6" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/retrato/IMG_9166.jpg" alt="Retrato 7" class="w-full h-full object-cover"></div>
-            </div>
-
-            <div class="flex justify-between items-center pt-3 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
-              <button type="button" data-open-chapter="retrato" class="font-bold text-purple-900 hover:underline cursor-pointer">Explorar todas as 7 fotos de Retrato →</button>
-              <span>03</span>
-            </div>
-          </div>
-
-          <div class="page-face page-back flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Capítulo 04</span>
-                <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1a0c26]">Intervenção Cultural</h2>
-              </div>
-              <button type="button" data-open-chapter="intervencao" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
-                Ver todas (17)
-              </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 my-auto">
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/intervencao/sem%20t%C3%ADtulo-2.jpg" alt="Intervenção Cultural 1" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/intervencao/IMG_8777.jpg" alt="Intervenção Cultural 2" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/intervencao/IMG_8748.jpg" alt="Intervenção Cultural 3" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/intervencao/IMG_8786.jpg" alt="Intervenção Cultural 4" class="w-full h-full object-cover"></div>
-            </div>
-
-            <p class="text-[11px] text-[#4a355e] pt-2">Cobertura documental • 2025</p>
-          </div>
-        </div>
-
-        <!-- ===== FOLHA 5: RED BULL UNB / MESKLA 2026 I ===== -->
-        <div class="sheet" data-sheet="4">
-          <div class="page-face page-front flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">Capítulo 05</span>
-                <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Red Bull UnB</h2>
-              </div>
-              <button type="button" data-open-chapter="redbull" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
-                Ver todas (6)
-              </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 my-auto">
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/redbull/Picsart_25-09-10_21-23-10-784.jpg" alt="Red Bull UnB 1" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/redbull/IMG_8366.jpg" alt="Red Bull UnB 2" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/redbull/Picsart_25-09-10_21-05-41-254.jpg" alt="Red Bull UnB 3" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/redbull/Picsart_25-09-10_21-30-30-973.jpg" alt="Red Bull UnB 4" class="w-full h-full object-cover"></div>
-            </div>
-
-            <div class="flex justify-between text-[11px] text-[#4a355e] pt-3 border-t border-purple-200/50">
-              <button type="button" data-open-chapter="redbull" class="font-bold text-purple-900 hover:underline cursor-pointer">Explorar todas as 6 fotos →</button>
-              <span>04</span>
-            </div>
-          </div>
-
-          <div class="page-face page-back flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Capítulo 06</span>
-                <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Meskla 2026</h2>
-              </div>
-              <button type="button" data-open-chapter="meskla" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow cursor-pointer">
-                Ver todas (27)
-              </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 my-auto">
-              <div class="book-photo col-span-2 aspect-[16/10]"><img src="assets/img/meskla/IMG_5774-1.jpg" alt="Meskla 2026 — 1" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5821-7.jpg" alt="Meskla 2026 — 2" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5905-13.jpg" alt="Meskla 2026 — 3" class="w-full h-full object-cover"></div>
-            </div>
-
-            <p class="text-[11px] text-[#4a355e] pt-2">Palco, público e bastidores • 2026</p>
-          </div>
-        </div>
-
-        <!-- ===== FOLHA 6: MESKLA II / COBERTURA REAL TIME ===== -->
-        <div class="sheet" data-sheet="5">
-          <div class="page-face page-front flex flex-col justify-between">
-            <div class="grid grid-cols-2 gap-3 my-auto">
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5912-14.jpg" alt="Meskla 2026 — 4" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5920-17.jpg" alt="Meskla 2026 — 5" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_5939-23.jpg" alt="Meskla 2026 — 6" class="w-full h-full object-cover"></div>
-              <div class="book-photo aspect-[4/5]"><img src="assets/img/meskla/IMG_6031-36.jpg" alt="Meskla 2026 — 7" class="w-full h-full object-cover"></div>
-            </div>
-
-            <div class="flex justify-between items-center pt-3 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
-              <button type="button" data-open-chapter="meskla" class="font-bold text-pink-700 hover:underline cursor-pointer">Explorar todas as 27 fotos do Meskla →</button>
-              <span>05</span>
-            </div>
-          </div>
-
-          <div class="page-face page-back flex flex-col justify-between">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-purple-800">Capítulo 07</span>
-              <h2 class="font-serif-editorial text-3xl font-bold text-[#1a0c26]">Cobertura Real Time</h2>
-            </div>
-
-            <div class="space-y-4 my-auto">
-              <div class="rounded-2xl bg-white/55 border border-white p-3 space-y-2">
-                <h3 class="text-xs font-extrabold text-[#1a0c26]">I RELtratos — 50 anos do IREL/UnB (2026)</h3>
-                <div class="grid grid-cols-2 gap-2">
-                  <video src="assets/videos/reltratos-1.mp4" poster="assets/videos/posters/reltratos-1.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
-                  <video src="assets/videos/reltratos-2.mp4" poster="assets/videos/posters/reltratos-2.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
-                </div>
-              </div>
-
-              <div class="rounded-2xl bg-white/55 border border-white p-3 space-y-2">
-                <h3 class="text-xs font-extrabold text-[#1a0c26]">Ativação Frescatto — Super Sunshine Run (2026)</h3>
-                <div class="grid grid-cols-2 gap-2">
-                  <video src="assets/videos/frescatto-1.mp4" poster="assets/videos/posters/frescatto-1.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
-                  <video src="assets/videos/frescatto-2.mp4" poster="assets/videos/posters/frescatto-2.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
-                </div>
-              </div>
-            </div>
-
-            <p class="text-[11px] text-[#4a355e]">Captação, edição e publicação ao vivo</p>
-          </div>
-        </div>
-
-        <!-- ===== FOLHA 7: VÍDEOS REDES SOCIAIS / CONTRACAPA CONTATO ===== -->
-        <div class="sheet" data-sheet="6">
-          <div class="page-face page-front flex flex-col justify-between">
-            <div class="mb-2">
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">Audiovisual</span>
-              <h2 class="font-serif-editorial text-2xl font-bold text-[#1a0c26]">Redes Sociais &amp; Vinheta</h2>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 my-auto">
-              <div class="space-y-1">
-                <video src="assets/videos/vinheta-formatura.mp4" poster="assets/videos/posters/vinheta-formatura.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
-                <p class="text-[11px] font-bold text-[#1a0c26]">Vinheta Formatura</p>
-              </div>
-              <div class="space-y-1">
-                <video src="assets/videos/animacao-up.mp4" poster="assets/videos/posters/animacao-up.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
-                <p class="text-[11px] font-bold text-[#1a0c26]">Animação UP</p>
-              </div>
-              <div class="space-y-1">
-                <video src="assets/videos/natal-up.mp4" poster="assets/videos/posters/natal-up.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
-                <p class="text-[11px] font-bold text-[#1a0c26]">Vídeo de Natal UP</p>
-              </div>
-              <div class="space-y-1">
-                <video src="assets/videos/social-qse.mp4" poster="assets/videos/posters/social-qse.jpg" controls playsinline class="w-full rounded-xl aspect-[9/14] object-cover bg-black"></video>
-                <p class="text-[11px] font-bold text-[#1a0c26]">QSE.exp</p>
-              </div>
-            </div>
-
-            <div class="flex justify-between items-center pt-2 border-t border-purple-200/50 text-[11px] text-[#4a355e]">
-              <span>Passe para o próximo capítulo para contato</span>
-              <span>06</span>
-            </div>
-          </div>
-
-          <!-- CONTRACAPA CONTATO -->
-          <div class="page-face page-back page-cover flex flex-col justify-between text-center">
-            <div class="flex justify-center pt-2">
-              <img src="assets/img/favicon.svg" alt="GL" class="w-12 h-12 rounded-2xl shadow-lg">
-            </div>
-
-            <div class="space-y-5 my-auto">
-              <h2 class="font-serif-editorial text-4xl font-bold text-white">Vamos Conversar?</h2>
-              <p class="text-sm text-white/85 max-w-xs mx-auto leading-relaxed">
-                Disponível para casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos em Brasília e região.
-              </p>
-
-              <div class="flex flex-col gap-2.5 max-w-xs mx-auto">
-                <a href="https://wa.me/5561994088137" target="_blank"
-                   class="px-5 py-3 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-purple-600 border border-white/50 shadow-lg hover:scale-[1.02] transition-transform">
-                  <i class="fa-brands fa-whatsapp mr-1.5"></i> +55 61 99408-8137
-                </a>
-                <a href="https://www.instagram.com/pictures_gl/" target="_blank"
-                   class="px-5 py-3 rounded-full text-xs font-bold text-white bg-white/20 border border-white/40 hover:bg-white/30 transition-colors">
-                  <i class="fa-brands fa-instagram mr-1.5"></i> @pictures_gl
-                </a>
-                <a href="mailto:giovannaloboav@gmail.com"
-                   class="px-5 py-3 rounded-full text-xs font-bold text-white bg-white/20 border border-white/40 hover:bg-white/30 transition-colors">
-                  <i class="fa-regular fa-envelope mr-1.5"></i> giovannaloboav@gmail.com
-                </a>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-white/25 flex items-center justify-between">
-              <span class="text-[11px] text-white/75">© 2026 Giovanna Caridade</span>
-              <button id="close-book-btn" type="button"
-                      class="px-4 py-1.5 rounded-full text-xs font-bold text-white bg-white/20 border border-white/40 hover:bg-white/35 cursor-pointer">
-                Fechar Livro
-              </button>
-            </div>
-          </div>
-        </div>
-
-      </div>
+  <!-- Painel da sala atual -->
+  <aside id="room-overlay" class="room-overlay" aria-live="polite">
+    <p id="room-kicker" class="room-kicker">01 • Transformando visões em realidade.</p>
+    <h1 id="room-title" class="room-title">Giovanna Lobo</h1>
+    <p id="room-desc" class="room-desc">
+      Uma exposição fotográfica e audiovisual interativa em Brasília-DF.
+    </p>
+    <div id="room-cta-row" class="room-cta-row"></div>
+    <div class="room-progress" aria-hidden="true">
+      <div id="room-progress-bar" class="room-progress-bar"></div>
     </div>
-  </main>
+  </aside>
 
-  <footer class="relative z-20 text-center text-xs text-white/75 mt-2">
-    Use as setas do teclado, deslize ou clique nos marcadores para explorar o livro.
-  </footer>
-
-  <!-- ===== EXPLORADOR COMPLETO DO CAPÍTULO DENTRO DO LIVRO ===== -->
-  <div id="chapter-drawer" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-purple-950/75 backdrop-blur-xl">
-    <div class="glass-ui rounded-3xl max-w-5xl w-full max-h-[88vh] flex flex-col p-5 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/25">
-        <div>
-          <span id="drawer-sub" class="text-xs font-bold uppercase tracking-[0.18em] text-pink-200">Capítulo</span>
-          <h3 id="drawer-title" class="font-serif-editorial text-3xl font-bold text-white">Galeria</h3>
-        </div>
-        <button id="drawer-close" type="button" aria-label="Fechar capítulo"
-                class="w-10 h-10 rounded-full bg-white/20 border border-white/40 text-white flex items-center justify-center hover:bg-pink-500 cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div id="drawer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 auto-rows-max overflow-y-auto pt-5 pr-1"></div>
-    </div>
-  </div>
-
-  <!-- ===== LIGHTBOX PARA FOTOS ===== -->
-  <div id="book-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
-    <button id="lb-close" type="button" aria-label="Fechar foto"
-            class="fixed top-5 right-5 w-11 h-11 rounded-full bg-white/15 border border-white/40 text-white flex items-center justify-center hover:bg-pink-500 cursor-pointer">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-    <button id="lb-prev" type="button" aria-label="Foto anterior"
-            class="fixed left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 border border-white/40 text-white flex items-center justify-center hover:bg-purple-500 cursor-pointer">
-      <i class="fa-solid fa-chevron-left"></i>
-    </button>
-    <div class="max-w-4xl max-h-[88vh] flex flex-col items-center gap-3">
-      <img id="lb-img" src="" alt="" class="max-h-[80vh] max-w-full rounded-2xl border border-white/50 shadow-2xl object-contain">
-      <p id="lb-caption" class="text-xs text-white/85 font-semibold tracking-wide"></p>
-    </div>
-    <button id="lb-next" type="button" aria-label="Próxima foto"
-            class="fixed right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 border border-white/40 text-white flex items-center justify-center hover:bg-purple-500 cursor-pointer">
-      <i class="fa-solid fa-chevron-right"></i>
-    </button>
-  </div>
-
-  <a href="https://wa.me/5561994088137" target="_blank" class="whatsapp-btn" aria-label="Fale comigo no WhatsApp">
-    <i class="fa-brands fa-whatsapp"></i>
+  <!-- Botão flutuante WhatsApp -->
+  <a
+    href="https://wa.me/5561994088137?text=Ol%C3%A1%20Giovanna!%20Visitei%20sua%20exposi%C3%A7%C3%A3o%203D%20e%20gostaria%20de%20conversar%20sobre%20um%20or%C3%A7amento."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-fab"
+    aria-label="Falar com Giovanna Lobo no WhatsApp"
+  >
+    <strong>WhatsApp</strong>
+    <span>Orçamento</span>
   </a>
 
-  <script src="assets/js/book.js"></script>
+  <!-- Lightbox de Fotos -->
+  <div id="photo-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Visualizador de fotografia" hidden>
+    <button id="lightbox-close" type="button" class="modal-close" aria-label="Fechar visualizador">&times;</button>
+    <button id="lightbox-prev" type="button" class="modal-nav modal-prev" aria-label="Foto anterior">&#8249;</button>
+    <div class="lightbox-shell">
+      <img id="lightbox-img" class="lightbox-img" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-next" type="button" class="modal-nav modal-next" aria-label="Próxima foto">&#8250;</button>
+  </div>
+
+  <!-- Modal de Vídeo -->
+  <div id="video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo" hidden>
+    <button id="video-modal-close" type="button" class="modal-close" aria-label="Fechar vídeo">&times;</button>
+    <div class="video-modal-card">
+      <h2 id="video-modal-title" class="room-title"></h2>
+      <p id="video-modal-desc" class="room-desc"></p>
+      <video id="video-modal-player" class="video-modal-player" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+
+  <!-- Conteúdo HTML semântico (SEO + Fallback sem WebGL/JS) -->
+  <main id="semantic-gallery" class="semantic-gallery">
+    <section id="sec-capa" class="fallback-banner">
+      <p class="room-kicker">Brasília - DF • Fotografia &amp; Audiovisual</p>
+      <h2 class="room-title">Giovanna Lobo Caridade — Transformando visões em realidade.</h2>
+      <p class="room-desc">
+        “Cada clique é uma escolha intencional para contar uma história autêntica.” Técnica em Áudio e Vídeo (IFB),
+        graduanda em Comunicação Social – Audiovisual (UnB) e membro da Pupila Audiovisual (Empresa Júnior da UnB).
+      </p>
+      <div class="room-cta-row">
+        <a href="/livro/" class="hud-btn hud-btn--accent">Abrir versão Livro 3D</a>
+        <a href="https://wa.me/5561994088137" target="_blank" rel="noopener noreferrer" class="hud-btn">WhatsApp: +55 61 99408-8137</a>
+        <a href="https://www.instagram.com/pictures_gl/" target="_blank" rel="noopener noreferrer" class="hud-btn">Instagram @pictures_gl</a>
+        <a href="mailto:giovannaloboav@gmail.com" class="hud-btn">giovannaloboav@gmail.com</a>
+      </div>
+    </section>
+
+    <div id="semantic-dynamic-sections"></div>
+
+    <section id="sec-contato" class="fallback-section">
+      <p class="room-kicker">09 • Contato</p>
+      <h2 class="room-title">Vamos Conversar?</h2>
+      <p class="room-desc">
+        Atendimento em Brasília-DF para casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.
+      </p>
+      <div class="room-cta-row">
+        <a href="https://wa.me/5561994088137" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn--accent">WhatsApp +55 61 99408-8137</a>
+        <a href="https://www.instagram.com/pictures_gl/" target="_blank" rel="noopener noreferrer" class="hud-btn">Instagram @pictures_gl</a>
+        <a href="https://www.linkedin.com/in/giovanna-caridade-8955123a4/" target="_blank" rel="noopener noreferrer" class="hud-btn">LinkedIn</a>
+        <a href="mailto:giovannaloboav@gmail.com" class="hud-btn">giovannaloboav@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <div style="padding: 1.5rem; background: #220a38; color: #fff; text-align: center;">
+      Este navegador está sem JavaScript. Você pode navegar pela lista de contatos acima ou acessar
+      <a href="/livro/" style="color: #ffb3c6;">a versão alternativa do portfólio</a>.
+    </div>
+  </noscript>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

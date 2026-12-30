@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ink-primary: #1a0c26;
+  --ink-secondary: #4a355e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #240a38;
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(236, 72, 153, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 86% 16%, rgba(168, 85, 247, 0.78) 0%, transparent 46%),
+    radial-gradient(circle at 80% 82%, rgba(244, 114, 182, 0.65) 0%, transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(139, 92, 246, 0.72) 0%, transparent 48%),
+    linear-gradient(135deg, #250b3d 0%, #56165e 52%, #852063 100%);
+  background-attachment: fixed;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-signature {
+  font-family: 'Great Vibes', cursive;
+}
+
+/* Orbs vívidos atrás do livro de vidro */
+.bg-orb {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(44px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+}
+
+.bg-orb-1 {
+  width: 420px;
+  height: 420px;
+  top: -70px;
+  left: -50px;
+  background: linear-gradient(135deg, #ff4da6, #c084fc);
+}
+
+.bg-orb-2 {
+  width: 480px;
+  height: 480px;
+  bottom: -90px;
+  right: -70px;
+  background: linear-gradient(135deg, #a855f7, #f472b6);
+}
+
+/* Glass UI geral */
+.glass-ui {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 14px 36px rgba(15, 4, 28, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.58);
+}
+
+/* ===== PALCO 3D DO LIVRO ===== */
+.book-stage {
+  perspective: 2500px;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 640px;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fechado na capa: centraliza a capa com leve inclinação 3D elegante */
+.book.is-closed {
+  transform: translateX(-25%) rotateY(-6deg) rotateX(2deg);
+}
+
+.book.is-closed:hover {
+  transform: translateX(-25%) rotateY(-2deg) rotateX(0deg);
+}
+
+/* Lombada 3D visível quando aberto */
+.book-spine {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%) translateZ(-2px);
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.4), rgba(255, 255, 255, 0.75), rgba(236, 72, 153, 0.4));
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.book:not(.is-closed) .book-spine {
+  opacity: 1;
+}
+
+.sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.sheet.flipped {
+  transform: rotateY(-180deg);
+}
+
+.page-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 28px 32px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(250, 232, 255, 0.68));
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.page-front {
+  border-radius: 6px 28px 28px 6px;
+  box-shadow:
+    inset 20px 0 30px -18px rgba(76, 18, 110, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    6px 6px 0 -2px rgba(255, 255, 255, 0.35),
+    12px 12px 0 -4px rgba(244, 114, 182, 0.22),
+    0 26px 60px rgba(20, 5, 36, 0.32);
+}
+
+.page-back {
+  transform: rotateY(180deg);
+  border-radius: 28px 6px 6px 28px;
+  box-shadow:
+    inset -20px 0 30px -18px rgba(76, 18, 110, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    -6px 6px 0 -2px rgba(255, 255, 255, 0.35),
+    -12px 12px 0 -4px rgba(168, 85, 247, 0.22),
+    0 26px 60px rgba(20, 5, 36, 0.32);
+}
+
+.page-cover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.26), rgba(244, 114, 182, 0.22), rgba(147, 51, 234, 0.3));
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  color: #ffffff;
+}
+
+.page-face::-webkit-scrollbar {
+  width: 5px;
+}
+.page-face::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border-radius: 10px;
+}
+
+.bookmark-btn.active {
+  background: linear-gradient(135deg, #ec4899, #9333ea);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+.book-photo {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 24px rgba(76, 18, 110, 0.14);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.book-photo:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(236, 72, 153, 0.24);
+}
+
+@media (max-width: 900px) {
+  .book {
+    height: auto;
+    min-height: 580px;
+  }
+  .book.is-closed,
+  .book.is-closed:hover {
+    transform: none;
+  }
+  .book-spine {
+    display: none;
+  }
+  .sheet {
+    left: 0;
+    width: 100%;
+  }
+  .page-front,
+  .page-back {
+    border-radius: 24px;
+    padding: 22px 18px;
+    box-shadow: 0 22px 50px rgba(20, 5, 36, 0.32);
+  }
+}
+
+.whatsapp-btn {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  right: 20px;
+  width: 54px;
+  height: 54px;
+  background: linear-gradient(135deg, #ec4899, #9333ea);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 14px 32px rgba(15, 4, 28, 0.35);
+  z-index: 90;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+.whatsapp-btn:hover {
+  transform: scale(1.08);
+}

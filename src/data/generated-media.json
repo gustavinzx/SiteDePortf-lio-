@@ -1,0 +1,733 @@
+{
+  "generatedAt": "2026-12-30T22:55:35.159Z",
+  "featured": {
+    "capa": {
+      "aspect": 1.7778,
+      "w512": "/optimized/featured/capa-512.webp",
+      "w1024": "/optimized/featured/capa-1024.webp",
+      "w1920": "/optimized/featured/capa-1920.webp"
+    },
+    "sobre": {
+      "aspect": 1.5015,
+      "w512": "/optimized/featured/sobre-512.webp",
+      "w1024": "/optimized/featured/sobre-1024.webp",
+      "w1920": "/optimized/featured/sobre-1920.webp"
+    }
+  },
+  "galleries": {
+    "casamento": [
+      {
+        "id": "casamento-01",
+        "sourceName": "Primeiro export.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/01-512.webp",
+        "w1024": "/optimized/casamento/01-1024.webp",
+        "w1920": "/optimized/casamento/01-1920.webp"
+      },
+      {
+        "id": "casamento-02",
+        "sourceName": "profissional.jpg",
+        "aspect": 1.5,
+        "w512": "/optimized/casamento/02-512.webp",
+        "w1024": "/optimized/casamento/02-1024.webp",
+        "w1920": "/optimized/casamento/02-1920.webp"
+      },
+      {
+        "id": "casamento-03",
+        "sourceName": "sem título.jpg",
+        "aspect": 1.3333,
+        "w512": "/optimized/casamento/03-512.webp",
+        "w1024": "/optimized/casamento/03-1024.webp",
+        "w1920": "/optimized/casamento/03-1920.webp"
+      },
+      {
+        "id": "casamento-04",
+        "sourceName": "sem título (1).jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/04-512.webp",
+        "w1024": "/optimized/casamento/04-1024.webp",
+        "w1920": "/optimized/casamento/04-1920.webp"
+      },
+      {
+        "id": "casamento-05",
+        "sourceName": "sem título-2.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/05-512.webp",
+        "w1024": "/optimized/casamento/05-1024.webp",
+        "w1920": "/optimized/casamento/05-1920.webp"
+      },
+      {
+        "id": "casamento-06",
+        "sourceName": "sem título-2 (1).jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/06-512.webp",
+        "w1024": "/optimized/casamento/06-1024.webp",
+        "w1920": "/optimized/casamento/06-1920.webp"
+      },
+      {
+        "id": "casamento-07",
+        "sourceName": "sem título-3.jpg",
+        "aspect": 1.3333,
+        "w512": "/optimized/casamento/07-512.webp",
+        "w1024": "/optimized/casamento/07-1024.webp",
+        "w1920": "/optimized/casamento/07-1920.webp"
+      },
+      {
+        "id": "casamento-08",
+        "sourceName": "sem título-4.jpg",
+        "aspect": 1.3333,
+        "w512": "/optimized/casamento/08-512.webp",
+        "w1024": "/optimized/casamento/08-1024.webp",
+        "w1920": "/optimized/casamento/08-1920.webp"
+      },
+      {
+        "id": "casamento-09",
+        "sourceName": "sem título-5.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/09-512.webp",
+        "w1024": "/optimized/casamento/09-1024.webp",
+        "w1920": "/optimized/casamento/09-1920.webp"
+      },
+      {
+        "id": "casamento-10",
+        "sourceName": "sem título-6.jpg",
+        "aspect": 1.3333,
+        "w512": "/optimized/casamento/10-512.webp",
+        "w1024": "/optimized/casamento/10-1024.webp",
+        "w1920": "/optimized/casamento/10-1920.webp"
+      },
+      {
+        "id": "casamento-11",
+        "sourceName": "sem título-7.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/11-512.webp",
+        "w1024": "/optimized/casamento/11-1024.webp",
+        "w1920": "/optimized/casamento/11-1920.webp"
+      },
+      {
+        "id": "casamento-12",
+        "sourceName": "sem título-8.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/12-512.webp",
+        "w1024": "/optimized/casamento/12-1024.webp",
+        "w1920": "/optimized/casamento/12-1920.webp"
+      },
+      {
+        "id": "casamento-13",
+        "sourceName": "sem título-9.jpg",
+        "aspect": 1.3333,
+        "w512": "/optimized/casamento/13-512.webp",
+        "w1024": "/optimized/casamento/13-1024.webp",
+        "w1920": "/optimized/casamento/13-1920.webp"
+      },
+      {
+        "id": "casamento-14",
+        "sourceName": "sem título-10.jpg",
+        "aspect": 1.3333,
+        "w512": "/optimized/casamento/14-512.webp",
+        "w1024": "/optimized/casamento/14-1024.webp",
+        "w1920": "/optimized/casamento/14-1920.webp"
+      },
+      {
+        "id": "casamento-15",
+        "sourceName": "sem título-11.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/15-512.webp",
+        "w1024": "/optimized/casamento/15-1024.webp",
+        "w1920": "/optimized/casamento/15-1920.webp"
+      },
+      {
+        "id": "casamento-16",
+        "sourceName": "sem título-12.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/16-512.webp",
+        "w1024": "/optimized/casamento/16-1024.webp",
+        "w1920": "/optimized/casamento/16-1920.webp"
+      },
+      {
+        "id": "casamento-17",
+        "sourceName": "sem título-13.jpg",
+        "aspect": 1.3333,
+        "w512": "/optimized/casamento/17-512.webp",
+        "w1024": "/optimized/casamento/17-1024.webp",
+        "w1920": "/optimized/casamento/17-1920.webp"
+      },
+      {
+        "id": "casamento-18",
+        "sourceName": "sem título-14.jpg",
+        "aspect": 1.3333,
+        "w512": "/optimized/casamento/18-512.webp",
+        "w1024": "/optimized/casamento/18-1024.webp",
+        "w1920": "/optimized/casamento/18-1920.webp"
+      },
+      {
+        "id": "casamento-19",
+        "sourceName": "sem título-15.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/19-512.webp",
+        "w1024": "/optimized/casamento/19-1024.webp",
+        "w1920": "/optimized/casamento/19-1920.webp"
+      },
+      {
+        "id": "casamento-20",
+        "sourceName": "sem título-17.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/20-512.webp",
+        "w1024": "/optimized/casamento/20-1024.webp",
+        "w1920": "/optimized/casamento/20-1920.webp"
+      },
+      {
+        "id": "casamento-21",
+        "sourceName": "sem título-18.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/21-512.webp",
+        "w1024": "/optimized/casamento/21-1024.webp",
+        "w1920": "/optimized/casamento/21-1920.webp"
+      },
+      {
+        "id": "casamento-22",
+        "sourceName": "sem título-19.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/casamento/22-512.webp",
+        "w1024": "/optimized/casamento/22-1024.webp",
+        "w1920": "/optimized/casamento/22-1920.webp"
+      }
+    ],
+    "retrato": [
+      {
+        "id": "retrato-01",
+        "sourceName": "IMG_9002.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/retrato/01-512.webp",
+        "w1024": "/optimized/retrato/01-1024.webp",
+        "w1920": "/optimized/retrato/01-1920.webp"
+      },
+      {
+        "id": "retrato-02",
+        "sourceName": "IMG_9011.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/retrato/02-512.webp",
+        "w1024": "/optimized/retrato/02-1024.webp",
+        "w1920": "/optimized/retrato/02-1920.webp"
+      },
+      {
+        "id": "retrato-03",
+        "sourceName": "IMG_9032.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/retrato/03-512.webp",
+        "w1024": "/optimized/retrato/03-1024.webp",
+        "w1920": "/optimized/retrato/03-1920.webp"
+      },
+      {
+        "id": "retrato-04",
+        "sourceName": "IMG_9159.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/retrato/04-512.webp",
+        "w1024": "/optimized/retrato/04-1024.webp",
+        "w1920": "/optimized/retrato/04-1920.webp"
+      },
+      {
+        "id": "retrato-05",
+        "sourceName": "IMG_9162.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/retrato/05-512.webp",
+        "w1024": "/optimized/retrato/05-1024.webp",
+        "w1920": "/optimized/retrato/05-1920.webp"
+      },
+      {
+        "id": "retrato-06",
+        "sourceName": "IMG_9166.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/retrato/06-512.webp",
+        "w1024": "/optimized/retrato/06-1024.webp",
+        "w1920": "/optimized/retrato/06-1920.webp"
+      },
+      {
+        "id": "retrato-07",
+        "sourceName": "retrato-destaque.jpg",
+        "aspect": 0.75,
+        "w512": "/optimized/retrato/07-512.webp",
+        "w1024": "/optimized/retrato/07-1024.webp",
+        "w1920": "/optimized/retrato/07-1920.webp"
+      }
+    ],
+    "intervencao": [
+      {
+        "id": "intervencao-01",
+        "sourceName": "IMG_8748.jpg",
+        "aspect": 1.4981,
+        "w512": "/optimized/intervencao/01-512.webp",
+        "w1024": "/optimized/intervencao/01-1024.webp",
+        "w1920": "/optimized/intervencao/01-1920.webp"
+      },
+      {
+        "id": "intervencao-02",
+        "sourceName": "IMG_8777.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/02-512.webp",
+        "w1024": "/optimized/intervencao/02-1024.webp",
+        "w1920": "/optimized/intervencao/02-1920.webp"
+      },
+      {
+        "id": "intervencao-03",
+        "sourceName": "IMG_8786.jpg",
+        "aspect": 1.5,
+        "w512": "/optimized/intervencao/03-512.webp",
+        "w1024": "/optimized/intervencao/03-1024.webp",
+        "w1920": "/optimized/intervencao/03-1920.webp"
+      },
+      {
+        "id": "intervencao-04",
+        "sourceName": "IMG_8795.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/04-512.webp",
+        "w1024": "/optimized/intervencao/04-1024.webp",
+        "w1920": "/optimized/intervencao/04-1920.webp"
+      },
+      {
+        "id": "intervencao-05",
+        "sourceName": "IMG_8809.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/05-512.webp",
+        "w1024": "/optimized/intervencao/05-1024.webp",
+        "w1920": "/optimized/intervencao/05-1920.webp"
+      },
+      {
+        "id": "intervencao-06",
+        "sourceName": "IMG_8823.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/06-512.webp",
+        "w1024": "/optimized/intervencao/06-1024.webp",
+        "w1920": "/optimized/intervencao/06-1920.webp"
+      },
+      {
+        "id": "intervencao-07",
+        "sourceName": "IMG_8830.jpg",
+        "aspect": 1.5,
+        "w512": "/optimized/intervencao/07-512.webp",
+        "w1024": "/optimized/intervencao/07-1024.webp",
+        "w1920": "/optimized/intervencao/07-1920.webp"
+      },
+      {
+        "id": "intervencao-08",
+        "sourceName": "IMG_9013.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/08-512.webp",
+        "w1024": "/optimized/intervencao/08-1024.webp",
+        "w1920": "/optimized/intervencao/08-1920.webp"
+      },
+      {
+        "id": "intervencao-09",
+        "sourceName": "IMG_9032.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/09-512.webp",
+        "w1024": "/optimized/intervencao/09-1024.webp",
+        "w1920": "/optimized/intervencao/09-1920.webp"
+      },
+      {
+        "id": "intervencao-10",
+        "sourceName": "sem título.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/10-512.webp",
+        "w1024": "/optimized/intervencao/10-1024.webp",
+        "w1920": "/optimized/intervencao/10-1920.webp"
+      },
+      {
+        "id": "intervencao-11",
+        "sourceName": "sem título-2.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/11-512.webp",
+        "w1024": "/optimized/intervencao/11-1024.webp",
+        "w1920": "/optimized/intervencao/11-1920.webp"
+      },
+      {
+        "id": "intervencao-12",
+        "sourceName": "sem título-3.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/12-512.webp",
+        "w1024": "/optimized/intervencao/12-1024.webp",
+        "w1920": "/optimized/intervencao/12-1920.webp"
+      },
+      {
+        "id": "intervencao-13",
+        "sourceName": "sem título-4.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/13-512.webp",
+        "w1024": "/optimized/intervencao/13-1024.webp",
+        "w1920": "/optimized/intervencao/13-1920.webp"
+      },
+      {
+        "id": "intervencao-14",
+        "sourceName": "sem título-5.jpg",
+        "aspect": 1.5,
+        "w512": "/optimized/intervencao/14-512.webp",
+        "w1024": "/optimized/intervencao/14-1024.webp",
+        "w1920": "/optimized/intervencao/14-1920.webp"
+      },
+      {
+        "id": "intervencao-15",
+        "sourceName": "sem título-6.jpg",
+        "aspect": 1.5,
+        "w512": "/optimized/intervencao/15-512.webp",
+        "w1024": "/optimized/intervencao/15-1024.webp",
+        "w1920": "/optimized/intervencao/15-1920.webp"
+      },
+      {
+        "id": "intervencao-16",
+        "sourceName": "sem título-7.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/16-512.webp",
+        "w1024": "/optimized/intervencao/16-1024.webp",
+        "w1920": "/optimized/intervencao/16-1920.webp"
+      },
+      {
+        "id": "intervencao-17",
+        "sourceName": "sem título-8.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/intervencao/17-512.webp",
+        "w1024": "/optimized/intervencao/17-1024.webp",
+        "w1920": "/optimized/intervencao/17-1920.webp"
+      }
+    ],
+    "redbull": [
+      {
+        "id": "redbull-01",
+        "sourceName": "IMG_8366.jpg",
+        "aspect": 1.5,
+        "w512": "/optimized/redbull/01-512.webp",
+        "w1024": "/optimized/redbull/01-1024.webp",
+        "w1920": "/optimized/redbull/01-1920.webp"
+      },
+      {
+        "id": "redbull-02",
+        "sourceName": "Picsart_25-09-10_21-03-06-969.jpg",
+        "aspect": 1.5,
+        "w512": "/optimized/redbull/02-512.webp",
+        "w1024": "/optimized/redbull/02-1024.webp",
+        "w1920": "/optimized/redbull/02-1920.webp"
+      },
+      {
+        "id": "redbull-03",
+        "sourceName": "Picsart_25-09-10_21-05-41-254.jpg",
+        "aspect": 1.5,
+        "w512": "/optimized/redbull/03-512.webp",
+        "w1024": "/optimized/redbull/03-1024.webp",
+        "w1920": "/optimized/redbull/03-1920.webp"
+      },
+      {
+        "id": "redbull-04",
+        "sourceName": "Picsart_25-09-10_21-06-41-855.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/redbull/04-512.webp",
+        "w1024": "/optimized/redbull/04-1024.webp",
+        "w1920": "/optimized/redbull/04-1920.webp"
+      },
+      {
+        "id": "redbull-05",
+        "sourceName": "Picsart_25-09-10_21-23-10-784.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/redbull/05-512.webp",
+        "w1024": "/optimized/redbull/05-1024.webp",
+        "w1920": "/optimized/redbull/05-1920.webp"
+      },
+      {
+        "id": "redbull-06",
+        "sourceName": "Picsart_25-09-10_21-30-30-973.jpg",
+        "aspect": 1.5,
+        "w512": "/optimized/redbull/06-512.webp",
+        "w1024": "/optimized/redbull/06-1024.webp",
+        "w1920": "/optimized/redbull/06-1920.webp"
+      },
+      {
+        "id": "redbull-07",
+        "sourceName": "Picsart_25-09-10_22-03-46-168.jpg",
+        "aspect": 0.6667,
+        "w512": "/optimized/redbull/07-512.webp",
+        "w1024": "/optimized/redbull/07-1024.webp",
+        "w1920": "/optimized/redbull/07-1920.webp"
+      }
+    ],
+    "meskla": [
+      {
+        "id": "meskla-01",
+        "sourceName": "IMG_5774-1.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/01-512.webp",
+        "w1024": "/optimized/meskla/01-1024.webp",
+        "w1920": "/optimized/meskla/01-1920.webp"
+      },
+      {
+        "id": "meskla-02",
+        "sourceName": "IMG_5775-2.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/02-512.webp",
+        "w1024": "/optimized/meskla/02-1024.webp",
+        "w1920": "/optimized/meskla/02-1920.webp"
+      },
+      {
+        "id": "meskla-03",
+        "sourceName": "IMG_5821-7.jpg",
+        "aspect": 1.7787,
+        "w512": "/optimized/meskla/03-512.webp",
+        "w1024": "/optimized/meskla/03-1024.webp",
+        "w1920": "/optimized/meskla/03-1920.webp"
+      },
+      {
+        "id": "meskla-04",
+        "sourceName": "IMG_5856-8.jpg",
+        "aspect": 1.7787,
+        "w512": "/optimized/meskla/04-512.webp",
+        "w1024": "/optimized/meskla/04-1024.webp",
+        "w1920": "/optimized/meskla/04-1920.webp"
+      },
+      {
+        "id": "meskla-05",
+        "sourceName": "IMG_5905-13.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/05-512.webp",
+        "w1024": "/optimized/meskla/05-1024.webp",
+        "w1920": "/optimized/meskla/05-1920.webp"
+      },
+      {
+        "id": "meskla-06",
+        "sourceName": "IMG_5912-14.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/06-512.webp",
+        "w1024": "/optimized/meskla/06-1024.webp",
+        "w1920": "/optimized/meskla/06-1920.webp"
+      },
+      {
+        "id": "meskla-07",
+        "sourceName": "IMG_5915-15.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/07-512.webp",
+        "w1024": "/optimized/meskla/07-1024.webp",
+        "w1920": "/optimized/meskla/07-1920.webp"
+      },
+      {
+        "id": "meskla-08",
+        "sourceName": "IMG_5916-16.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/08-512.webp",
+        "w1024": "/optimized/meskla/08-1024.webp",
+        "w1920": "/optimized/meskla/08-1920.webp"
+      },
+      {
+        "id": "meskla-09",
+        "sourceName": "IMG_5920-17.jpg",
+        "aspect": 0.5625,
+        "w512": "/optimized/meskla/09-512.webp",
+        "w1024": "/optimized/meskla/09-1024.webp",
+        "w1920": "/optimized/meskla/09-1920.webp"
+      },
+      {
+        "id": "meskla-10",
+        "sourceName": "IMG_5921-18.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/10-512.webp",
+        "w1024": "/optimized/meskla/10-1024.webp",
+        "w1920": "/optimized/meskla/10-1920.webp"
+      },
+      {
+        "id": "meskla-11",
+        "sourceName": "IMG_5922-19.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/11-512.webp",
+        "w1024": "/optimized/meskla/11-1024.webp",
+        "w1920": "/optimized/meskla/11-1920.webp"
+      },
+      {
+        "id": "meskla-12",
+        "sourceName": "IMG_5923-20.jpg",
+        "aspect": 0.5625,
+        "w512": "/optimized/meskla/12-512.webp",
+        "w1024": "/optimized/meskla/12-1024.webp",
+        "w1920": "/optimized/meskla/12-1920.webp"
+      },
+      {
+        "id": "meskla-13",
+        "sourceName": "IMG_5924-21.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/13-512.webp",
+        "w1024": "/optimized/meskla/13-1024.webp",
+        "w1920": "/optimized/meskla/13-1920.webp"
+      },
+      {
+        "id": "meskla-14",
+        "sourceName": "IMG_5933-22.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/14-512.webp",
+        "w1024": "/optimized/meskla/14-1024.webp",
+        "w1920": "/optimized/meskla/14-1920.webp"
+      },
+      {
+        "id": "meskla-15",
+        "sourceName": "IMG_5939-23.jpg",
+        "aspect": 1.7787,
+        "w512": "/optimized/meskla/15-512.webp",
+        "w1024": "/optimized/meskla/15-1024.webp",
+        "w1920": "/optimized/meskla/15-1920.webp"
+      },
+      {
+        "id": "meskla-16",
+        "sourceName": "IMG_5965-24.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/16-512.webp",
+        "w1024": "/optimized/meskla/16-1024.webp",
+        "w1920": "/optimized/meskla/16-1920.webp"
+      },
+      {
+        "id": "meskla-17",
+        "sourceName": "IMG_6011-31.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/17-512.webp",
+        "w1024": "/optimized/meskla/17-1024.webp",
+        "w1920": "/optimized/meskla/17-1920.webp"
+      },
+      {
+        "id": "meskla-18",
+        "sourceName": "IMG_6015-35.webp",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/18-512.webp",
+        "w1024": "/optimized/meskla/18-1024.webp",
+        "w1920": "/optimized/meskla/18-1920.webp"
+      },
+      {
+        "id": "meskla-19",
+        "sourceName": "IMG_6031-36.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/19-512.webp",
+        "w1024": "/optimized/meskla/19-1024.webp",
+        "w1920": "/optimized/meskla/19-1920.webp"
+      },
+      {
+        "id": "meskla-20",
+        "sourceName": "IMG_6033-37.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/20-512.webp",
+        "w1024": "/optimized/meskla/20-1024.webp",
+        "w1920": "/optimized/meskla/20-1920.webp"
+      },
+      {
+        "id": "meskla-21",
+        "sourceName": "IMG_6065-38.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/21-512.webp",
+        "w1024": "/optimized/meskla/21-1024.webp",
+        "w1920": "/optimized/meskla/21-1920.webp"
+      },
+      {
+        "id": "meskla-22",
+        "sourceName": "IMG_6098-39.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/22-512.webp",
+        "w1024": "/optimized/meskla/22-1024.webp",
+        "w1920": "/optimized/meskla/22-1920.webp"
+      },
+      {
+        "id": "meskla-23",
+        "sourceName": "IMG_6102-40.jpg",
+        "aspect": 0.5628,
+        "w512": "/optimized/meskla/23-512.webp",
+        "w1024": "/optimized/meskla/23-1024.webp",
+        "w1920": "/optimized/meskla/23-1920.webp"
+      },
+      {
+        "id": "meskla-24",
+        "sourceName": "IMG_6118-41.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/24-512.webp",
+        "w1024": "/optimized/meskla/24-1024.webp",
+        "w1920": "/optimized/meskla/24-1920.webp"
+      },
+      {
+        "id": "meskla-25",
+        "sourceName": "IMG_6119-42.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/25-512.webp",
+        "w1024": "/optimized/meskla/25-1024.webp",
+        "w1920": "/optimized/meskla/25-1920.webp"
+      },
+      {
+        "id": "meskla-26",
+        "sourceName": "IMG_6121-43.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/26-512.webp",
+        "w1024": "/optimized/meskla/26-1024.webp",
+        "w1920": "/optimized/meskla/26-1920.webp"
+      },
+      {
+        "id": "meskla-27",
+        "sourceName": "IMG_6122-44.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/27-512.webp",
+        "w1024": "/optimized/meskla/27-1024.webp",
+        "w1920": "/optimized/meskla/27-1920.webp"
+      },
+      {
+        "id": "meskla-28",
+        "sourceName": "IMG_6123-45.jpg",
+        "aspect": 1.7778,
+        "w512": "/optimized/meskla/28-512.webp",
+        "w1024": "/optimized/meskla/28-1024.webp",
+        "w1920": "/optimized/meskla/28-1920.webp"
+      }
+    ]
+  },
+  "posters": {
+    "animacao-up": {
+      "aspect": 0.5625,
+      "w512": "/optimized/posters/animacao-up-512.webp",
+      "w1024": "/optimized/posters/animacao-up-1024.webp",
+      "w1920": "/optimized/posters/animacao-up-1920.webp"
+    },
+    "frescatto-1": {
+      "aspect": 0.5625,
+      "w512": "/optimized/posters/frescatto-1-512.webp",
+      "w1024": "/optimized/posters/frescatto-1-1024.webp",
+      "w1920": "/optimized/posters/frescatto-1-1920.webp"
+    },
+    "frescatto-2": {
+      "aspect": 0.45,
+      "w512": "/optimized/posters/frescatto-2-512.webp",
+      "w1024": "/optimized/posters/frescatto-2-1024.webp",
+      "w1920": "/optimized/posters/frescatto-2-1920.webp"
+    },
+    "natal-up": {
+      "aspect": 0.5625,
+      "w512": "/optimized/posters/natal-up-512.webp",
+      "w1024": "/optimized/posters/natal-up-1024.webp",
+      "w1920": "/optimized/posters/natal-up-1920.webp"
+    },
+    "reltratos-1": {
+      "aspect": 0.5625,
+      "w512": "/optimized/posters/reltratos-1-512.webp",
+      "w1024": "/optimized/posters/reltratos-1-1024.webp",
+      "w1920": "/optimized/posters/reltratos-1-1920.webp"
+    },
+    "reltratos-2": {
+      "aspect": 0.5625,
+      "w512": "/optimized/posters/reltratos-2-512.webp",
+      "w1024": "/optimized/posters/reltratos-2-1024.webp",
+      "w1920": "/optimized/posters/reltratos-2-1920.webp"
+    },
+    "social-0729": {
+      "aspect": 0.5625,
+      "w512": "/optimized/posters/social-0729-512.webp",
+      "w1024": "/optimized/posters/social-0729-1024.webp",
+      "w1920": "/optimized/posters/social-0729-1920.webp"
+    },
+    "social-qse": {
+      "aspect": 0.5625,
+      "w512": "/optimized/posters/social-qse-512.webp",
+      "w1024": "/optimized/posters/social-qse-1024.webp",
+      "w1920": "/optimized/posters/social-qse-1920.webp"
+    },
+    "vinheta-formatura": {
+      "aspect": 1.7763,
+      "w512": "/optimized/posters/vinheta-formatura-512.webp",
+      "w1024": "/optimized/posters/vinheta-formatura-1024.webp",
+      "w1920": "/optimized/posters/vinheta-formatura-1920.webp"
+    }
+  }
+}

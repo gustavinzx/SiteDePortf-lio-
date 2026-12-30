@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="glBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="glRing" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="32" fill="url(#glBg)"/>
+  <circle cx="60" cy="60" r="44" stroke="url(#glRing)" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="60" cy="60" r="37" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <!-- Monograma GL entrelaçado estilo joia/editorial -->
+  <path d="M54 39C43 39 35 47.5 35 59.5C35 71.5 43 80 54 80C61.5 80 66.5 76 68 71V60H53" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 38V80H86" stroke="#fdf2f8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Estrela de luz -->
+  <path d="M84 34L85.8 38.2L90 40L85.8 41.8L84 46L82.2 41.8L78 40L82.2 38.2L84 34Z" fill="#ffffff"/>
+</svg>

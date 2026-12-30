@@ -1,2 +1,6 @@
 node_modules/
+dist/
+public/optimized/
+public/assets/
+public/livro/assets/videos/
 .DS_Store
