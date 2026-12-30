@@ -21,7 +21,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Modal Player de Vídeo com Próximo / Anterior
+  // 2. Filtros de Vídeos (Todos / Real Time / Redes Sociais)
+  const vfilterBtns = document.querySelectorAll('.vfilter-btn');
+  const vItems = document.querySelectorAll('[data-vcat]');
+
+  vfilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-video-filter');
+      vfilterBtns.forEach((b) => {
+        b.classList.remove('active', 'bg-gradient-to-r', 'from-pink-500', 'to-purple-600', 'text-white');
+        b.classList.add('text-[#4a355e]');
+      });
+      btn.classList.add('active', 'bg-gradient-to-r', 'from-pink-500', 'to-purple-600', 'text-white');
+      btn.classList.remove('text-[#4a355e]');
+
+      vItems.forEach((item) => {
+        const cat = item.getAttribute('data-vcat');
+        if (target === 'all' || cat === target) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Inicializa botão ativo
+  const initialActive = document.querySelector('.vfilter-btn.active');
+  if (initialActive) {
+    initialActive.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-purple-600', 'text-white');
+  }
+
+  // 3. Modal Player de Vídeo com Próximo / Anterior
   const videoModal = document.getElementById('video-modal');
   const modalPlayer = document.getElementById('modal-video-player');
   const modalTitle = document.getElementById('modal-video-title');
@@ -78,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowLeft') loadVideoByIndex(currentVideoIdx - 1);
   });
 
-  // 3. Preview mudo ao passar o mouse nos cards de vídeo
+  // 4. Preview mudo ao passar o mouse nos cards de vídeo
   document.querySelectorAll('.video-hover-preview').forEach((video) => {
     const parent = video.closest('[data-video-src]');
     if (!parent) return;
