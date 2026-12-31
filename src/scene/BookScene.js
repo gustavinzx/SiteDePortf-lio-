@@ -1,14 +1,9 @@
 import * as THREE from 'three';
 
-const PAPER = '#f3ede4';
-const INK = '#1d1621';
-const MUTED = '#6e6373';
-const ACCENT = '#9e5368';
-const RULE = 'rgba(29, 22, 33, 0.14)';
-
+const PAPER = '#faf6ef';
 const W = 1200;
 const H = 1640;
-const TEX_SCALE = 1.5; // 1800 x 2460 px por página
+const TEX_SCALE = 1.5; // 1800 x 2460 px por página para nitidez máxima
 
 function createCanvas() {
   const c = document.createElement('canvas');
@@ -31,15 +26,31 @@ function makeTexture(canvas, maxAniso = 8) {
   return t;
 }
 
+function makeBokehTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64;
+  c.height = 64;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+  gr.addColorStop(0, 'rgba(255, 225, 240, 1)');
+  gr.addColorStop(0.35, 'rgba(255, 179, 198, 0.65)');
+  gr.addColorStop(1, 'rgba(255, 179, 198, 0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function makeShadowTexture() {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 256;
   const g = c.getContext('2d');
-  const gr = g.createRadialGradient(128, 128, 12, 128, 128, 122);
-  gr.addColorStop(0, 'rgba(8, 5, 11, 0.62)');
-  gr.addColorStop(0.55, 'rgba(8, 5, 11, 0.22)');
-  gr.addColorStop(1, 'rgba(8, 5, 11, 0)');
+  const gr = g.createRadialGradient(128, 128, 10, 128, 128, 122);
+  gr.addColorStop(0, 'rgba(10, 2, 18, 0.68)');
+  gr.addColorStop(0.55, 'rgba(10, 2, 18, 0.25)');
+  gr.addColorStop(1, 'rgba(10, 2, 18, 0)');
   g.fillStyle = gr;
   g.fillRect(0, 0, 256, 256);
   return new THREE.CanvasTexture(c);
@@ -50,17 +61,17 @@ function makePageEdgesTexture() {
   c.width = 256;
   c.height = 512;
   const g = c.getContext('2d');
-  g.fillStyle = '#eae2d6';
+  g.fillStyle = '#efe4d6';
   g.fillRect(0, 0, 256, 512);
   for (let x = 0; x < 256; x += 3) {
-    const shade = 216 + Math.floor(Math.sin(x * 0.7) * 12);
-    g.fillStyle = `rgb(${shade}, ${shade - 10}, ${shade - 20})`;
-    g.fillRect(x, 0, 1.4, 512);
+    const shade = 212 + Math.floor(Math.sin(x * 0.7) * 16);
+    g.fillStyle = `rgb(${shade}, ${shade - 14}, ${shade - 26})`;
+    g.fillRect(x, 0, 1.5, 512);
   }
   const gr = g.createLinearGradient(0, 0, 256, 0);
-  gr.addColorStop(0, 'rgba(25, 16, 30, 0.22)');
+  gr.addColorStop(0, 'rgba(60, 25, 45, 0.25)');
   gr.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
-  gr.addColorStop(1, 'rgba(25, 16, 30, 0.16)');
+  gr.addColorStop(1, 'rgba(60, 25, 45, 0.2)');
   g.fillStyle = gr;
   g.fillRect(0, 0, 256, 512);
   const t = new THREE.CanvasTexture(c);
@@ -72,60 +83,74 @@ function easeInOutCubic(x) {
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 }
 
-// Diagramação editorial impressa (sem cantoneiras decorativas nem molduras rococó)
-function drawEditorialSheet(g, folio = '', sectionTag = 'PORTFÓLIO') {
+function drawPaper(g, pageNum = '', header = 'GIOVANNA LOBO • PORTFÓLIO') {
   g.fillStyle = PAPER;
   g.fillRect(0, 0, W, H);
 
-  // Sombra física da dobra central da lombada
+  // Textura sutil de papel + sombra da lombada
   const gr = g.createLinearGradient(0, 0, W, 0);
-  gr.addColorStop(0, 'rgba(28, 18, 34, 0.18)');
-  gr.addColorStop(0.05, 'rgba(28, 18, 34, 0.05)');
-  gr.addColorStop(0.14, 'rgba(28, 18, 34, 0)');
-  gr.addColorStop(0.94, 'rgba(28, 18, 34, 0)');
-  gr.addColorStop(1, 'rgba(28, 18, 34, 0.06)');
+  gr.addColorStop(0, 'rgba(65, 30, 55, 0.2)');
+  gr.addColorStop(0.05, 'rgba(65, 30, 55, 0.06)');
+  gr.addColorStop(0.14, 'rgba(65, 30, 55, 0)');
+  gr.addColorStop(0.92, 'rgba(65, 30, 55, 0)');
+  gr.addColorStop(1, 'rgba(65, 30, 55, 0.08)');
   g.fillStyle = gr;
   g.fillRect(0, 0, W, H);
 
-  const margin = 84;
+  // Moldura editorial dupla
+  g.strokeStyle = 'rgba(181, 108, 145, 0.26)';
+  g.lineWidth = 2;
+  g.strokeRect(38, 38, W - 76, H - 76);
 
-  // Cabeçalho corrente assimétrico + fio 1px
-  g.fillStyle = MUTED;
-  g.font = '500 17px "Plus Jakarta Sans", sans-serif';
-  g.textAlign = 'left';
-  g.fillText('GIOVANNA LOBO', margin, 82);
-
-  g.textAlign = 'right';
-  g.fillText(sectionTag, W - margin, 82);
-
-  g.strokeStyle = RULE;
-  g.lineWidth = 1.5;
-  g.beginPath();
-  g.moveTo(margin, 102);
-  g.lineTo(W - margin, 102);
-  g.stroke();
-
-  if (folio) {
+  const cLen = 28;
+  g.strokeStyle = 'rgba(201, 106, 147, 0.74)';
+  g.lineWidth = 3;
+  [
+    [38, 38, 1, 1],
+    [W - 38, 38, -1, 1],
+    [38, H - 38, 1, -1],
+    [W - 38, H - 38, -1, -1],
+  ].forEach(([cx, cy, dx, dy]) => {
     g.beginPath();
-    g.moveTo(margin, H - 96);
-    g.lineTo(W - margin, H - 96);
+    g.moveTo(cx, cy + dy * cLen);
+    g.lineTo(cx, cy);
+    g.lineTo(cx + dx * cLen, cy);
     g.stroke();
+  });
 
-    g.fillStyle = MUTED;
-    g.font = '500 18px "Plus Jakarta Sans", sans-serif';
-    g.textAlign = 'left';
-    g.fillText('BRASÍLIA, DF', margin, H - 62);
+  g.fillStyle = 'rgba(92, 68, 108, 0.72)';
+  g.textAlign = 'center';
+  g.font = '600 18px "Plus Jakarta Sans", sans-serif';
+  g.fillText(header, W / 2, 76);
 
-    g.textAlign = 'right';
-    g.font = 'italic 24px "Cormorant Garamond", Georgia, serif';
-    g.fillText(folio, W - margin, H - 62);
+  if (pageNum) {
+    g.fillStyle = 'rgba(92, 68, 108, 0.7)';
+    g.font = 'italic 26px "Lora", Georgia, serif';
+    g.fillText(`— ${pageNum} —`, W / 2, H - 54);
   }
 }
 
-function wrapTextLeft(g, text, x, y, maxWidth, lineHeight) {
+function drawOrnamentDivider(g, y) {
+  g.save();
+  g.strokeStyle = 'rgba(201, 106, 147, 0.68)';
+  g.lineWidth = 2.5;
+  g.beginPath();
+  g.moveTo(W / 2 - 140, y);
+  g.lineTo(W / 2 - 22, y);
+  g.moveTo(W / 2 + 22, y);
+  g.lineTo(W / 2 + 140, y);
+  g.stroke();
+
+  g.fillStyle = '#d46a98';
+  g.translate(W / 2, y);
+  g.rotate(Math.PI / 4);
+  g.fillRect(-7, -7, 14, 14);
+  g.restore();
+}
+
+function wrapText(g, text, x, y, maxWidth, lineHeight) {
   const words = text.split(' ');
   let line = '';
-  g.textAlign = 'left';
   for (const w of words) {
     const next = line ? `${line} ${w}` : w;
     if (g.measureText(next).width > maxWidth && line) {
@@ -140,14 +165,81 @@ function wrapTextLeft(g, text, x, y, maxWidth, lineHeight) {
   return y;
 }
 
-// Prancha fotográfica limpa sobre o papel (sem Polaroid inclinada nem barra escura pesada)
-function drawPhotoPlate(g, img, x, y, w, h, { caption = '', grayscale = false, playBadge = false } = {}) {
+function drawTitle(g, text, y, size = 84) {
+  g.fillStyle = '#2a1538';
+  g.textAlign = 'center';
+  g.font = `italic 400 ${size}px "Instrument Serif", Georgia, serif`;
+  g.fillText(text, W / 2, y);
+}
+
+function drawCaption(g, text, y) {
+  g.fillStyle = '#6b5878';
+  g.textAlign = 'center';
+  g.font = 'italic 30px "Lora", Georgia, serif';
+  g.fillText(text, W / 2, y);
+}
+
+function drawPill(g, text, cx, cy, w = null) {
+  g.save();
+  g.font = '500 21px "Plus Jakarta Sans", sans-serif';
+  const tw = g.measureText(text).width;
+  const pw = w || tw + 44;
+  const ph = 48;
+  g.strokeStyle = 'rgba(181, 108, 145, 0.42)';
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.moveTo(cx - pw / 2, cy + ph / 2);
+  g.lineTo(cx + pw / 2, cy + ph / 2);
+  g.stroke();
+  g.fillStyle = '#3a1f4a';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(text, cx, cy);
+  g.restore();
+}
+
+function drawImageCard(
+  g,
+  img,
+  x,
+  y,
+  w,
+  h,
+  { label = '', grayscale = false, polaroid = false, playBadge = false, darkMat = false, tilt = 0 } = {}
+) {
+  g.save();
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  if (tilt !== 0) {
+    g.translate(cx, cy);
+    g.rotate(tilt);
+    g.translate(-cx, -cy);
+  }
+
+  g.save();
+  g.shadowColor = 'rgba(30, 12, 42, 0.26)';
+  g.shadowBlur = 26;
+  g.shadowOffsetX = 0;
+  g.shadowOffsetY = 11;
+
+  if (polaroid) {
+    g.fillStyle = '#ffffff';
+    g.fillRect(x - 14, y - 14, w + 28, h + 64);
+  } else if (darkMat) {
+    g.fillStyle = '#231033';
+    g.fillRect(x - 10, y - 10, w + 20, h + 20);
+  } else {
+    g.fillStyle = '#ffffff';
+    g.fillRect(x - 8, y - 8, w + 16, h + 16);
+  }
+  g.restore();
+
   g.save();
   g.beginPath();
   g.rect(x, y, w, h);
   g.clip();
 
-  if (grayscale) g.filter = 'grayscale(92%) contrast(1.05)';
+  if (grayscale) g.filter = 'grayscale(88%) contrast(1.06)';
 
   if (img && img.naturalWidth > 0) {
     const iw = img.naturalWidth;
@@ -157,41 +249,54 @@ function drawPhotoPlate(g, img, x, y, w, h, { caption = '', grayscale = false, p
     const dh = ih * scale;
     g.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
   } else {
-    g.fillStyle = '#261d2b';
+    const gr = g.createLinearGradient(x, y, x + w, y + h);
+    gr.addColorStop(0, '#3b1d52');
+    gr.addColorStop(1, '#e56b9d');
+    g.fillStyle = gr;
     g.fillRect(x, y, w, h);
   }
   g.filter = 'none';
 
   if (playBadge) {
-    g.fillStyle = 'rgba(21, 17, 24, 0.68)';
+    g.fillStyle = 'rgba(20, 11, 28, 0.5)';
     g.beginPath();
-    g.arc(x + w / 2, y + h / 2, 38, 0, Math.PI * 2);
+    g.arc(x + w / 2, y + h / 2, 48, 0, Math.PI * 2);
     g.fill();
-    g.strokeStyle = 'rgba(243, 237, 228, 0.85)';
-    g.lineWidth = 2;
+    g.strokeStyle = 'rgba(255, 179, 198, 0.95)';
+    g.lineWidth = 3.5;
     g.stroke();
 
-    g.fillStyle = '#f3ede4';
+    g.fillStyle = '#fff';
     g.beginPath();
-    g.moveTo(x + w / 2 - 10, y + h / 2 - 15);
-    g.lineTo(x + w / 2 + 18, y + h / 2);
-    g.lineTo(x + w / 2 - 10, y + h / 2 + 15);
+    g.moveTo(x + w / 2 - 13, y + h / 2 - 20);
+    g.lineTo(x + w / 2 + 24, y + h / 2);
+    g.lineTo(x + w / 2 - 13, y + h / 2 + 20);
     g.closePath();
     g.fill();
   }
+
+  if (label && !polaroid) {
+    const bar = g.createLinearGradient(0, y + h - 84, 0, y + h);
+    bar.addColorStop(0, 'rgba(20, 11, 28, 0)');
+    bar.addColorStop(1, 'rgba(20, 11, 28, 0.86)');
+    g.fillStyle = bar;
+    g.fillRect(x, y + h - 84, w, 84);
+
+    g.fillStyle = 'rgba(255, 255, 255, 0.97)';
+    g.font = 'italic 30px "Lora", Georgia, serif';
+    g.textAlign = 'center';
+    g.fillText(label, x + w / 2, y + h - 22);
+  }
   g.restore();
 
-  // Fio sutil de acabamento 1px
-  g.strokeStyle = 'rgba(29, 22, 33, 0.12)';
-  g.lineWidth = 1;
-  g.strokeRect(x, y, w, h);
-
-  if (caption) {
-    g.fillStyle = MUTED;
-    g.textAlign = 'left';
-    g.font = 'italic 25px "Cormorant Garamond", Georgia, serif';
-    g.fillText(caption, x, y + h + 30);
+  if (label && polaroid) {
+    g.fillStyle = '#3a2a48';
+    g.font = 'italic 29px "Lora", Georgia, serif';
+    g.textAlign = 'center';
+    g.fillText(label, x + w / 2, y + h + 34);
   }
+
+  g.restore();
 }
 
 function loadImage(src) {
@@ -243,7 +348,7 @@ export class BookScene {
     this.isMobile = Boolean(capacidade.isMobile);
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 60);
+    this.camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 60);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
@@ -256,17 +361,21 @@ export class BookScene {
     this.renderer.setSize(window.innerWidth, window.innerHeight, false);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.02;
+    this.renderer.toneMappingExposure = 1.04;
     this.maxAniso = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
 
-    // Iluminação física natural de mesa editorial (sem luzes neon magenta/roxa)
-    this.scene.add(new THREE.AmbientLight(0xf2ece4, 0.86));
-    const key = new THREE.DirectionalLight(0xfffaf2, 1.05);
-    key.position.set(-2.6, 4.8, 6.2);
+    // Iluminação de estúdio com brilho quente e recorte rosé
+    this.scene.add(new THREE.AmbientLight(0xe4d4ef, 0.88));
+    const key = new THREE.DirectionalLight(0xfff8f2, 0.96);
+    key.position.set(-2.5, 4.8, 6.2);
     this.scene.add(key);
 
-    const fill = new THREE.DirectionalLight(0xe6dfea, 0.42);
-    fill.position.set(3.5, -1.5, 3.5);
+    const rim = new THREE.PointLight(0xe56b9d, 1.7, 16);
+    rim.position.set(3.6, -0.8, 3.6);
+    this.scene.add(rim);
+
+    const fill = new THREE.PointLight(0xb58cf0, 1.05, 15);
+    fill.position.set(-3.6, -1.8, 2.8);
     this.scene.add(fill);
 
     this.totalSpreads = 6;
@@ -275,7 +384,8 @@ export class BookScene {
     this.my = 0;
     this.coverProg = 0;
     this.sheetProgs = [0, 0, 0, 0, 0, 0];
-    this.cur = { z: 9, x: -1.1, ry: -0.52, rx: 0.1 };
+    this.hoverSide = 0; // -1 = esquerda, +1 = direita, 0 = centro
+    this.cur = { z: 9, x: -1.1, ry: -0.6, rx: 0.12 };
     this.disposed = false;
     this.textures = [];
     this.sheets = [];
@@ -283,10 +393,37 @@ export class BookScene {
     this.hotspots = [];
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
+    this.particles = null;
     this.lastTime = performance.now();
 
+    this._buildParticles();
     this._initBook();
     this._bindEvents();
+  }
+
+  _buildParticles() {
+    if (this.modoLeve) return;
+    const count = 95;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 11;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 7;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 4 - 1.5;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const bokehTex = makeBokehTexture();
+    this.textures.push(bokehTex);
+    const mat = new THREE.PointsMaterial({
+      map: bokehTex,
+      size: 0.16,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    this.particles = new THREE.Points(geo, mat);
+    this.scene.add(this.particles);
   }
 
   _registerHotspot(pageKey, x, y, w, h, action) {
@@ -305,9 +442,10 @@ export class BookScene {
       await Promise.race([
         Promise.all([
           document.fonts.load('64px "Great Vibes"'),
-          document.fonts.load('500 64px "Cormorant Garamond"'),
-          document.fonts.load('italic 32px "Cormorant Garamond"'),
-          document.fonts.load('500 20px "Plus Jakarta Sans"'),
+          document.fonts.load('italic 400 64px "Instrument Serif"'),
+          document.fonts.load('600 24px "Plus Jakarta Sans"'),
+          document.fonts.load('400 30px "Lora"'),
+          document.fonts.load('500 20px "IBM Plex Mono"'),
         ]),
         new Promise((r) => setTimeout(r, 1400)),
       ]);
@@ -324,9 +462,11 @@ export class BookScene {
     const rb = findCap('redbull').fotos || [];
     const mes = findCap('meskla').fotos || [];
 
+    // Usando w1920/w1024 para máxima nitidez nas páginas do livro 3D!
     const srcs = {
       capa: this.perfil.capa?.w1920 || this.perfil.capa?.w1024,
       sobre: this.perfil.sobreFoto?.w1920 || this.perfil.sobreFoto?.w1024,
+      cameraGlass: '/livro/assets/img/camera-glass.png',
       cas0: cas[0]?.w1920 || cas[0]?.w1024,
       cas1: cas[1]?.w1024,
       cas2: cas[2]?.w1024,
@@ -367,574 +507,516 @@ export class BookScene {
       keys.map(async (k) => {
         imgs[k] = await loadImage(srcs[k]);
         loadedCount += 1;
-        this.onProgress?.(12 + Math.round((loadedCount / keys.length) * 84));
+        this.onProgress?.(12 + Math.round((loadedCount / keys.length) * 82));
       })
     );
 
     const tex = {};
-    const M = 84;
 
-    // CAPA EM TECIDO EDITORIAL FOSCO (sem clipart 3D, só tipografia, baixo-relevo e janela do vídeo real)
+    // CAPA EXTERNA EDITORIAL DE LUXO
     {
       const [c, g] = createCanvas();
-      g.fillStyle = '#1d1522';
+      const gr = g.createRadialGradient(W * 0.5, H * 0.4, 40, W * 0.5, H * 0.5, H * 0.76);
+      gr.addColorStop(0, '#3a1654');
+      gr.addColorStop(0.55, '#210b33');
+      gr.addColorStop(1, '#11041c');
+      g.fillStyle = gr;
       g.fillRect(0, 0, W, H);
 
-      // Trama sutil de tecido encadernado
-      g.strokeStyle = 'rgba(255, 255, 255, 0.016)';
+      // Textura finíssima de linho na capa dura
+      g.strokeStyle = 'rgba(255, 255, 255, 0.018)';
       g.lineWidth = 1;
-      for (let ly = 0; ly < H; ly += 5) {
+      for (let ly = 0; ly < H; ly += 6) {
         g.beginPath();
         g.moveTo(0, ly);
         g.lineTo(W, ly);
         g.stroke();
       }
 
-      // Fio de baixo-relevo sóbrio
-      g.strokeStyle = 'rgba(243, 237, 228, 0.22)';
+      // Moldura dupla foil rosé-champagne
+      g.strokeStyle = 'rgba(245, 208, 197, 0.68)';
+      g.lineWidth = 3;
+      g.strokeRect(54, 54, W - 108, H - 108);
+      g.strokeStyle = 'rgba(244, 114, 182, 0.32)';
       g.lineWidth = 1.5;
-      g.strokeRect(56, 56, W - 112, H - 112);
+      g.strokeRect(72, 72, W - 144, H - 144);
 
-      g.fillStyle = 'rgba(243, 237, 228, 0.62)';
+      g.strokeStyle = '#f5d0c5';
+      g.lineWidth = 4;
+      [
+        [54, 54, 1, 1],
+        [W - 54, 54, -1, 1],
+        [54, H - 54, 1, -1],
+        [W - 54, H - 54, -1, -1],
+      ].forEach(([cx, cy, dx, dy]) => {
+        g.beginPath();
+        g.moveTo(cx, cy + dy * 46);
+        g.lineTo(cx, cy);
+        g.lineTo(cx + dx * 46, cy);
+        g.stroke();
+      });
+
+      g.fillStyle = 'rgba(245, 208, 197, 0.85)';
       g.textAlign = 'center';
-      g.font = '500 18px "Plus Jakarta Sans", sans-serif';
-      g.fillText('MONOGRAFIA FOTOGRÁFICA & AUDIOVISUAL', W / 2, 148);
+      g.font = '500 20px "IBM Plex Mono", monospace';
+      g.fillText('FOTOGRAFIA & AUDIOVISUAL  ·  BRASÍLIA, DF', W / 2, 152);
 
-      g.fillStyle = '#f5efe8';
-      g.font = '172px "Great Vibes", cursive';
-      g.fillText('Giovanna Lobo', W / 2, 336);
+      g.save();
+      g.shadowColor = 'rgba(244, 114, 182, 0.38)';
+      g.shadowBlur = 24;
+      g.fillStyle = '#fdf0f6';
+      g.font = '178px "Great Vibes", cursive';
+      g.fillText('Giovanna Lobo', W / 2, 342);
+      g.restore();
 
-      // Janela da imagem/vídeo real da capa
-      drawPhotoPlate(g, imgs.capa, 175, 415, W - 350, 570);
-      g.strokeStyle = 'rgba(243, 237, 228, 0.28)';
-      g.lineWidth = 1.5;
-      g.strokeRect(175, 415, W - 350, 570);
+      drawImageCard(g, imgs.capa, 175, 415, W - 350, 570, { darkMat: true });
+      // Fio dourado ao redor da janela do vídeo da capa
+      g.strokeStyle = 'rgba(245, 208, 197, 0.52)';
+      g.lineWidth = 2;
+      g.strokeRect(171, 411, W - 342, 578);
 
-      g.fillStyle = '#e8dfd5';
-      g.textAlign = 'center';
-      g.font = 'italic 36px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Casamentos, retratos, documentário cultural e cobertura em tempo real.', W / 2, 1155);
-
-      g.strokeStyle = 'rgba(243, 237, 228, 0.18)';
+      // Emblema minimalista de obturador em fio rosé-ouro (sem clipart 3D)
+      g.save();
+      g.strokeStyle = 'rgba(245, 208, 197, 0.55)';
+      g.lineWidth = 2;
       g.beginPath();
-      g.moveTo(W / 2 - 80, 1265);
-      g.lineTo(W / 2 + 80, 1265);
+      g.arc(W / 2, 1135, 36, 0, Math.PI * 2);
       g.stroke();
+      g.beginPath();
+      g.arc(W / 2, 1135, 14, 0, Math.PI * 2);
+      g.stroke();
+      g.restore();
 
-      g.fillStyle = 'rgba(243, 237, 228, 0.58)';
-      g.font = '500 18px "Plus Jakarta Sans", sans-serif';
-      g.fillText('BRASÍLIA, DISTRITO FEDERAL', W / 2, 1340);
+      g.fillStyle = '#f5e8fa';
+      g.font = 'italic 35px "Lora", Georgia, serif';
+      g.fillText('“Transformando visões em realidade.”', W / 2, 1285);
+
+      g.fillStyle = 'rgba(245, 208, 197, 0.72)';
+      g.font = '500 20px "IBM Plex Mono", monospace';
+      g.fillText('EDIÇÃO MONOGRÁFICA  ·  2026', W / 2, 1445);
       tex.cover = makeTexture(c, this.maxAniso);
     }
 
-    // GUARDA INTERNA ESQUERDA (SUMÁRIO EDITORIAL LIMPO)
+    // GUARDA DA CAPA (SUMÁRIO MONOGRÁFICO EDITORIAL)
     {
       const [c, g] = createCanvas();
-      g.fillStyle = '#19131e';
+      const gr = g.createRadialGradient(W * 0.5, H * 0.5, 40, W * 0.5, H * 0.5, H * 0.75);
+      gr.addColorStop(0, '#2a113e');
+      gr.addColorStop(1, '#160724');
+      g.fillStyle = gr;
       g.fillRect(0, 0, W, H);
 
-      g.fillStyle = 'rgba(243, 237, 228, 0.5)';
-      g.textAlign = 'left';
-      g.font = '500 17px "Plus Jakarta Sans", sans-serif';
-      g.fillText('SUMÁRIO DO ACERVO', 110, 160);
+      g.strokeStyle = 'rgba(245, 208, 197, 0.36)';
+      g.lineWidth = 2;
+      g.strokeRect(58, 58, W - 116, H - 116);
 
-      g.fillStyle = '#f3ede4';
-      g.font = '500 72px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Capítulos', 110, 250);
+      g.fillStyle = '#fde6f0';
+      g.textAlign = 'center';
+      g.font = 'italic 400 104px "Instrument Serif", Georgia, serif';
+      g.fillText('Índice', W / 2, 225);
+
+      g.fillStyle = 'rgba(245, 208, 197, 0.78)';
+      g.font = '500 19px "IBM Plex Mono", monospace';
+      g.fillText('ACERVO FOTOGRÁFICO & AUDIOVISUAL', W / 2, 282);
+
+      drawOrnamentDivider(g, 330);
 
       const sumario = [
-        ['01', 'Trajetória & Formação', 'Perfil'],
-        ['02', 'Casamento', `${cas.length} fotografias`],
-        ['03', 'Retrato', `${ret.length} fotografias`],
-        ['04', 'Intervenção Cultural (2025)', `${intv.length} fotografias`],
-        ['05', 'Red Bull UnB', `${rb.length} fotografias`],
-        ['06', 'Festival Meskla (2026)', `${mes.length} fotografias`],
-        ['07', 'Cobertura Real Time & Vídeos', `${this.videos.length} produções`],
-        ['08', 'Contato & Agendamento', 'Brasília, DF'],
+        ['01', 'Sobre Mim & Trajetória', 'Perfil'],
+        ['02', 'Casamento', '20 obras'],
+        ['03', 'Retrato', '07 obras'],
+        ['04', 'Intervenção Cultural', '17 obras'],
+        ['05', 'Red Bull UnB', '07 obras'],
+        ['06', 'Meskla 2026', '28 obras'],
+        ['07', 'Real Time & Vídeos', '09 filmes'],
+        ['08', 'Vamos Conversar?', 'Contato'],
       ];
-
       sumario.forEach(([num, tit, meta], idx) => {
-        const rowY = 390 + idx * 96;
-        g.strokeStyle = 'rgba(243, 237, 228, 0.12)';
-        g.lineWidth = 1;
-        g.beginPath();
-        g.moveTo(110, rowY - 52);
-        g.lineTo(W - 110, rowY - 52);
-        g.stroke();
-
+        const rowY = 440 + idx * 84;
         g.textAlign = 'left';
-        g.fillStyle = '#d48c9e';
-        g.font = '500 20px "Plus Jakarta Sans", sans-serif';
-        g.fillText(num, 110, rowY);
+        g.fillStyle = '#f472b6';
+        g.font = '500 24px "IBM Plex Mono", monospace';
+        g.fillText(num, 130, rowY);
 
-        g.fillStyle = '#f3ede4';
-        g.font = '400 36px "Cormorant Garamond", Georgia, serif';
-        g.fillText(tit, 178, rowY);
+        g.fillStyle = '#faf5fb';
+        g.font = '400 34px "Lora", Georgia, serif';
+        g.fillText(tit, 200, rowY);
 
         g.textAlign = 'right';
-        g.fillStyle = 'rgba(243, 237, 228, 0.55)';
-        g.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
-        g.fillText(meta, W - 110, rowY);
+        g.fillStyle = 'rgba(245, 208, 197, 0.72)';
+        g.font = 'italic 26px "Lora", Georgia, serif';
+        g.fillText(meta, W - 130, rowY);
+
+        g.strokeStyle = 'rgba(245, 208, 197, 0.12)';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(130, rowY + 24);
+        g.lineTo(W - 130, rowY + 24);
+        g.stroke();
       });
 
-      g.textAlign = 'left';
-      g.fillStyle = 'rgba(243, 237, 228, 0.52)';
-      g.font = '400 20px "Plus Jakarta Sans", sans-serif';
-      g.fillText('Clique sobre uma fotografia para ampliá-la ou na folha para abrir o capítulo.', 110, 1450);
+      g.textAlign = 'center';
+      g.fillStyle = 'rgba(245, 208, 197, 0.75)';
+      g.font = 'italic 28px "Lora", Georgia, serif';
+      g.fillText('Toque em qualquer obra para ampliar ou na página para ler', W / 2, 1345);
       tex.insideCover = makeTexture(c, this.maxAniso);
     }
 
-    // s0f: Página 01 — Sobre Mim (Assimétrico, linhas divisórias reais, sem pílulas nem selo REC falso)
+    // s0f: Sobre Mim
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '01', 'PERFIL & FORMAÇÃO');
+      drawPaper(g, '01', 'TRAJETÓRIA & OLHAR');
+      drawTitle(g, 'Sobre mim', 165, 86);
+      drawOrnamentDivider(g, 205);
 
-      drawPhotoPlate(g, imgs.sobre, M, 148, 460, 560, { caption: 'Giovanna Lobo Caridade — Brasília, DF' });
+      drawImageCard(g, imgs.sobre, 285, 250, 630, 415, { polaroid: true });
 
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '500 68px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Trajetória', 590, 210);
-      g.font = 'italic 54px "Cormorant Garamond", Georgia, serif';
-      g.fillStyle = ACCENT;
-      g.fillText('& Olhar', 590, 268);
-
-      g.fillStyle = INK;
-      g.font = '400 31px "Cormorant Garamond", Georgia, serif';
-      let y = wrapTextLeft(
-        g,
-        'Fotógrafa e técnica em audiovisual baseada em Brasília-DF. Atua na documentação de casamentos, ensaios de retrato, eventos culturais, esportivos e entregas em tempo real para marcas e instituições.',
-        590,
-        345,
-        W - 590 - M,
-        44
-      );
-
-      g.fillStyle = MUTED;
-      g.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
-      wrapTextLeft(
-        g,
-        '“Cada clique é uma escolha intencional para contar uma história autêntica.”',
-        590,
-        y + 56,
-        W - 590 - M,
-        42
-      );
-
-      // Tabela estruturada de formação (1px solid, zero badges/cards)
-      const rows = [
-        ['FORMAÇÃO TÉCNICA', 'Áudio e Vídeo — Instituto Federal de Brasília (IFB)'],
-        ['GRADUAÇÃO', 'Comunicação Social · Audiovisual — Universidade de Brasília (UnB)'],
-        ['ATUAÇÃO', 'Pupila Audiovisual — Empresa Júnior de Audiovisual da UnB'],
-        ['DISPONIBILIDADE', 'Brasília-DF e deslocamento sob consulta'],
-      ];
-      let ty = 850;
-      rows.forEach(([k, v]) => {
-        g.strokeStyle = RULE;
-        g.lineWidth = 1.5;
-        g.beginPath();
-        g.moveTo(M, ty);
-        g.lineTo(W - M, ty);
-        g.stroke();
-
-        g.fillStyle = MUTED;
-        g.textAlign = 'left';
-        g.font = '600 17px "Plus Jakarta Sans", sans-serif';
-        g.fillText(k, M, ty + 48);
-
-        g.fillStyle = INK;
-        g.textAlign = 'right';
-        g.font = '400 30px "Cormorant Garamond", Georgia, serif';
-        g.fillText(v, W - M, ty + 50);
-        ty += 92;
-      });
-
-      g.strokeStyle = RULE;
+      // Selo ● REC no retrato (referência audiovisual)
+      g.save();
+      g.fillStyle = 'rgba(20, 11, 28, 0.85)';
       g.beginPath();
-      g.moveTo(M, ty);
-      g.lineTo(W - M, ty);
-      g.stroke();
+      g.roundRect(304, 268, 96, 36, 18);
+      g.fill();
+      g.fillStyle = '#ff3b5c';
+      g.beginPath();
+      g.arc(325, 286, 7, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#ffffff';
+      g.font = '500 17px "IBM Plex Mono", monospace';
+      g.textAlign = 'left';
+      g.fillText('REC', 340, 292);
+      g.restore();
 
-      g.fillStyle = INK;
-      g.textAlign = 'right';
-      g.font = '86px "Great Vibes", cursive';
-      g.fillText('Giovanna Lobo', W - M, 1455);
+      g.fillStyle = '#3a2a48';
+      g.textAlign = 'center';
+      g.font = '32px "Lora", Georgia, serif';
+      let y = wrapText(
+        g,
+        'Giovanna Lobo Caridade, fotógrafa e produtora audiovisual em Brasília-DF. Técnica em Áudio e Vídeo pelo IFB, graduanda em Comunicação Social – Audiovisual pela UnB e membro da Pupila Audiovisual (Empresa Júnior da UnB).',
+        W / 2,
+        780,
+        960,
+        48
+      );
+
+      y = wrapText(
+        g,
+        'Atua em casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.',
+        W / 2,
+        y + 68,
+        940,
+        48
+      );
+
+      drawPill(g, 'IFB • Áudio e Vídeo', 265, y + 98);
+      drawPill(g, 'UnB • Audiovisual', 605, y + 98);
+      drawPill(g, 'Pupila Audiovisual', 940, y + 98);
+
+      g.fillStyle = '#b8467a';
+      g.font = 'italic 35px "Lora", Georgia, serif';
+      wrapText(g, '“Cada clique é uma escolha intencional para contar uma história autêntica.”', W / 2, y + 188, 940, 50);
+
+      g.fillStyle = '#2a1538';
+      g.font = '104px "Great Vibes", cursive';
+      g.fillText('Giovanna', W / 2, 1500);
       tex.s0f = makeTexture(c, this.maxAniso);
     }
 
-    // s0b: Página 02 — Casamento (Abertura de capítulo)
+    // s0b: Casamento (Capa)
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '02', '01 · CASAMENTO');
-
-      drawPhotoPlate(g, imgs.cas0, M, 145, W - M * 2, 1060, {
-        caption: `Cerimônia e celebração — Acervo completo com ${cas.length} fotografias`,
-      });
-      this._registerHotspot('s0b', M, 145, W - M * 2, 1060, { type: 'gallery', capId: 'casamento', index: 0 });
-
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '500 78px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Casamento', M, 1345);
-
-      g.fillStyle = MUTED;
-      g.font = '400 28px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Registro documental de cerimônias civis, religiosas e celebrações ao ar livre.', M, 1398);
+      drawPaper(g, '02', 'CAPÍTULO I • CASAMENTO');
+      drawImageCard(g, imgs.cas0, 108, 132, W - 216, 1010, { polaroid: true, label: `Toque para abrir as ${cas.length} fotos` });
+      this._registerHotspot('s0b', 108, 132, W - 216, 1010, { type: 'gallery', capId: 'casamento', index: 0 });
+      drawTitle(g, 'Casamento', 1315, 84);
+      drawCaption(g, `Cerimônia, emoção e luz afetiva • ${cas.length} fotografias`, 1385);
+      drawOrnamentDivider(g, 1440);
       tex.s0b = makeTexture(c, this.maxAniso);
     }
 
-    // s1f: Página 03 — Casamento (Pranchas assimétricas)
+    // s1f: Casamento (Colagem 4 fotos)
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '03', '01 · CASAMENTO');
-
-      drawPhotoPlate(g, imgs.cas1, M, 145, 496, 610, { caption: '01 — Preparação e ambiente' });
-      drawPhotoPlate(g, imgs.cas2, 620, 145, 496, 610, { caption: '02 — Espaço da cerimônia' });
-      drawPhotoPlate(g, imgs.cas3, M, 825, 496, 560, { caption: '03 — Detalhes e altar' });
-      drawPhotoPlate(g, imgs.cas4, 620, 825, 496, 560, { caption: `04 — Ver todas as ${cas.length} fotos ↗` });
-
-      this._registerHotspot('s1f', M, 145, 496, 610, { type: 'gallery', capId: 'casamento', index: 1 });
-      this._registerHotspot('s1f', 620, 145, 496, 610, { type: 'gallery', capId: 'casamento', index: 2 });
-      this._registerHotspot('s1f', M, 825, 496, 560, { type: 'gallery', capId: 'casamento', index: 3 });
-      this._registerHotspot('s1f', 620, 825, 496, 560, { type: 'gallery', capId: 'casamento', index: 4 });
+      drawPaper(g, '03', 'CAPÍTULO I • CASAMENTO');
+      drawImageCard(g, imgs.cas1, 94, 126, 486, 600, { polaroid: true, label: 'Cerimônia', tilt: -0.02 });
+      drawImageCard(g, imgs.cas2, 620, 126, 486, 600, { polaroid: true, label: 'Noivos', tilt: 0.02 });
+      drawImageCard(g, imgs.cas3, 94, 820, 486, 565, { polaroid: true, label: 'Detalhes', tilt: 0.015 });
+      drawImageCard(g, imgs.cas4, 620, 820, 486, 565, { polaroid: true, label: `+${cas.length} fotos`, tilt: -0.015 });
+      this._registerHotspot('s1f', 94, 126, 486, 600, { type: 'gallery', capId: 'casamento', index: 1 });
+      this._registerHotspot('s1f', 620, 126, 486, 600, { type: 'gallery', capId: 'casamento', index: 2 });
+      this._registerHotspot('s1f', 94, 820, 486, 565, { type: 'gallery', capId: 'casamento', index: 3 });
+      this._registerHotspot('s1f', 620, 820, 486, 565, { type: 'gallery', capId: 'casamento', index: 5 });
+      drawCaption(g, 'Toque em qualquer foto para ampliar a galeria completa', 1515);
       tex.s1f = makeTexture(c, this.maxAniso);
     }
 
-    // s1b: Página 04 — Retrato (Composição 60/40)
+    // s1b: Retrato
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '04', '02 · RETRATO');
+      drawPaper(g, '04', 'CAPÍTULO II • RETRATO');
+      drawTitle(g, 'Retrato', 155, 80);
+      drawCaption(g, `Ensaios guiados pela luz natural • ${ret.length} fotografias`, 210);
+      drawOrnamentDivider(g, 245);
 
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '500 72px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Retrato', M, 195);
+      drawImageCard(g, imgs.ret0, 96, 285, 585, 730, { polaroid: true, label: 'Luz Natural' });
+      drawImageCard(g, imgs.ret1, 720, 285, 384, 335, { polaroid: true });
+      drawImageCard(g, imgs.ret2, 720, 680, 384, 335, { polaroid: true });
+      drawImageCard(g, imgs.ret3, 96, 1105, 486, 375, { polaroid: true, label: 'Expressão' });
+      drawImageCard(g, imgs.ret4, 618, 1105, 486, 375, { polaroid: true, label: `Ver os ${ret.length} retratos` });
 
-      g.fillStyle = MUTED;
-      g.textAlign = 'right';
-      g.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
-      g.fillText(`Direção e luz natural · ${ret.length} obras`, W - M, 190);
-
-      drawPhotoPlate(g, imgs.ret0, M, 240, 610, 770, { caption: 'Ensaio externo em luz natural' });
-      drawPhotoPlate(g, imgs.ret1, 726, 240, 390, 370);
-      drawPhotoPlate(g, imgs.ret2, 726, 640, 390, 370);
-      drawPhotoPlate(g, imgs.ret3, M, 1080, 496, 360, { caption: 'Retrato editorial' });
-      drawPhotoPlate(g, imgs.ret4, 620, 1080, 496, 360, { caption: `Abrir série completa (${ret.length}) ↗` });
-
-      this._registerHotspot('s1b', M, 240, 610, 770, { type: 'gallery', capId: 'retrato', index: 0 });
-      this._registerHotspot('s1b', 726, 240, 390, 370, { type: 'gallery', capId: 'retrato', index: 1 });
-      this._registerHotspot('s1b', 726, 640, 390, 370, { type: 'gallery', capId: 'retrato', index: 2 });
-      this._registerHotspot('s1b', M, 1080, 496, 360, { type: 'gallery', capId: 'retrato', index: 3 });
-      this._registerHotspot('s1b', 620, 1080, 496, 360, { type: 'gallery', capId: 'retrato', index: 4 });
+      this._registerHotspot('s1b', 96, 285, 585, 730, { type: 'gallery', capId: 'retrato', index: 0 });
+      this._registerHotspot('s1b', 720, 285, 384, 335, { type: 'gallery', capId: 'retrato', index: 1 });
+      this._registerHotspot('s1b', 720, 680, 384, 335, { type: 'gallery', capId: 'retrato', index: 2 });
+      this._registerHotspot('s1b', 96, 1105, 486, 375, { type: 'gallery', capId: 'retrato', index: 3 });
+      this._registerHotspot('s1b', 618, 1105, 486, 375, { type: 'gallery', capId: 'retrato', index: 4 });
       tex.s1b = makeTexture(c, this.maxAniso);
     }
 
-    // s2f: Página 05 — Intervenção Cultural
+    // s2f: Intervenção Cultural
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '05', '03 · DOCUMENTÁRIO CULTURAL');
+      drawPaper(g, '05', 'CAPÍTULO III • DOCUMENTAL');
+      drawTitle(g, 'Intervenção Cultural', 155, 72);
+      drawCaption(g, `Cobertura documental • 2025 (${intv.length} fotos)`, 210);
+      drawOrnamentDivider(g, 245);
 
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '500 68px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Intervenção Cultural', M, 195);
+      drawImageCard(g, imgs.int0, 96, 285, W - 192, 540, { grayscale: true, darkMat: true, label: 'Registro Documental' });
+      drawImageCard(g, imgs.int1, 96, 875, 316, 490, { grayscale: true, darkMat: true });
+      drawImageCard(g, imgs.int2, 442, 875, 316, 490, { grayscale: true, darkMat: true });
+      drawImageCard(g, imgs.int3, 788, 875, 316, 490, { grayscale: true, darkMat: true, label: `+${intv.length} fotos` });
 
-      g.fillStyle = MUTED;
-      g.textAlign = 'right';
-      g.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
-      g.fillText(`Cobertura documental · 2025 (${intv.length} fotos)`, W - M, 190);
-
-      drawPhotoPlate(g, imgs.int0, M, 240, W - M * 2, 575, {
-        grayscale: true,
-        caption: 'Prancha em P&B — clique para visualizar o registro original em cores',
-      });
-      drawPhotoPlate(g, imgs.int1, M, 885, 324, 520, { grayscale: true });
-      drawPhotoPlate(g, imgs.int2, 438, 885, 324, 520, { grayscale: true });
-      drawPhotoPlate(g, imgs.int3, 792, 885, 324, 520, { grayscale: true, caption: `Série completa (${intv.length}) ↗` });
-
-      this._registerHotspot('s2f', M, 240, W - M * 2, 575, { type: 'gallery', capId: 'intervencao', index: 0 });
-      this._registerHotspot('s2f', M, 885, 324, 520, { type: 'gallery', capId: 'intervencao', index: 1 });
-      this._registerHotspot('s2f', 438, 885, 324, 520, { type: 'gallery', capId: 'intervencao', index: 2 });
-      this._registerHotspot('s2f', 792, 885, 324, 520, { type: 'gallery', capId: 'intervencao', index: 3 });
+      this._registerHotspot('s2f', 96, 285, W - 192, 540, { type: 'gallery', capId: 'intervencao', index: 0 });
+      this._registerHotspot('s2f', 96, 875, 316, 490, { type: 'gallery', capId: 'intervencao', index: 1 });
+      this._registerHotspot('s2f', 442, 875, 316, 490, { type: 'gallery', capId: 'intervencao', index: 2 });
+      this._registerHotspot('s2f', 788, 875, 316, 490, { type: 'gallery', capId: 'intervencao', index: 3 });
+      drawCaption(g, 'Toque nas fotografias para ver em cores e alta resolução', 1485);
       tex.s2f = makeTexture(c, this.maxAniso);
     }
 
-    // s2b: Página 06 — Red Bull UnB
+    // s2b: Red Bull UnB
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '06', '04 · ESPORTE & EVENTO');
+      drawPaper(g, '06', 'CAPÍTULO IV • ESPORTE & ENERGIA');
+      drawTitle(g, 'Red Bull UnB', 155, 76);
+      drawCaption(g, `Energia, movimento e esporte universitário • ${rb.length} fotos`, 210);
+      drawOrnamentDivider(g, 245);
 
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '500 68px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Red Bull UnB', M, 195);
+      drawImageCard(g, imgs.rb0, 96, 290, 486, 530, { darkMat: true, label: 'Ação', tilt: -0.02 });
+      drawImageCard(g, imgs.rb1, 618, 290, 486, 530, { darkMat: true, label: 'Competição', tilt: 0.02 });
+      drawImageCard(g, imgs.rb2, 96, 860, 486, 530, { darkMat: true, label: 'Público', tilt: 0.015 });
+      drawImageCard(g, imgs.rb3, 618, 860, 486, 530, { darkMat: true, label: `Ver todas (${rb.length})`, tilt: -0.015 });
 
-      g.fillStyle = MUTED;
-      g.textAlign = 'right';
-      g.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
-      g.fillText(`Ação e atmosfera universitária · ${rb.length} fotos`, W - M, 190);
-
-      drawPhotoPlate(g, imgs.rb0, M, 245, 496, 545, { caption: '01 — Movimento' });
-      drawPhotoPlate(g, imgs.rb1, 620, 245, 496, 545, { caption: '02 — Competição' });
-      drawPhotoPlate(g, imgs.rb2, M, 860, 496, 545, { caption: '03 — Público no campus' });
-      drawPhotoPlate(g, imgs.rb3, 620, 860, 496, 545, { caption: `04 — Abrir cobertura (${rb.length}) ↗` });
-
-      this._registerHotspot('s2b', M, 245, 496, 545, { type: 'gallery', capId: 'redbull', index: 0 });
-      this._registerHotspot('s2b', 620, 245, 496, 545, { type: 'gallery', capId: 'redbull', index: 1 });
-      this._registerHotspot('s2b', M, 860, 496, 545, { type: 'gallery', capId: 'redbull', index: 2 });
-      this._registerHotspot('s2b', 620, 860, 496, 545, { type: 'gallery', capId: 'redbull', index: 3 });
+      this._registerHotspot('s2b', 96, 290, 486, 530, { type: 'gallery', capId: 'redbull', index: 0 });
+      this._registerHotspot('s2b', 618, 290, 486, 530, { type: 'gallery', capId: 'redbull', index: 1 });
+      this._registerHotspot('s2b', 96, 860, 486, 530, { type: 'gallery', capId: 'redbull', index: 2 });
+      this._registerHotspot('s2b', 618, 860, 486, 530, { type: 'gallery', capId: 'redbull', index: 3 });
+      drawCaption(g, 'Toque em qualquer foto para abrir a cobertura completa', 1495);
       tex.s2b = makeTexture(c, this.maxAniso);
     }
 
-    // s3f: Página 07 — Meskla 2026
+    // s3f: Meskla 2026
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '07', '05 · PALCO & FESTIVAL');
-
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '500 68px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Meskla 2026', M, 195);
-
-      g.fillStyle = MUTED;
-      g.textAlign = 'right';
-      g.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
-      g.fillText(`Palco, público e bastidores · ${mes.length} fotos`, W - M, 190);
+      drawPaper(g, '07', 'CAPÍTULO V • FESTIVAL');
+      drawTitle(g, 'Meskla 2026', 155, 76);
+      drawCaption(g, `Palco, público e bastidores • 2026 (${mes.length} fotos)`, 210);
+      drawOrnamentDivider(g, 245);
 
       const mImgs = [imgs.mes0, imgs.mes1, imgs.mes2, imgs.mes3, imgs.mes4, imgs.mes5];
-      const mCaps = ['Palco principal', 'Plateia', 'Bastidores', 'Iluminação de show', 'Performance', `Ver todas (${mes.length}) ↗`];
+      const mLabs = ['Palco', 'Público', 'Bastidores', 'Luzes', 'Show', `+${mes.length} fotos`];
       mImgs.forEach((img, idx) => {
         const col = idx % 2;
         const row = Math.floor(idx / 2);
-        const px = M + col * 536;
-        const py = 245 + row * 410;
-        drawPhotoPlate(g, img, px, py, 496, 350, { caption: mCaps[idx] });
-        this._registerHotspot('s3f', px, py, 496, 350, { type: 'gallery', capId: 'meskla', index: idx });
+        const px = 98 + col * 518;
+        const py = 290 + row * 395;
+        drawImageCard(g, img, px, py, 486, 360, { darkMat: true, label: mLabs[idx] });
+        this._registerHotspot('s3f', px, py, 486, 360, { type: 'gallery', capId: 'meskla', index: idx });
       });
       tex.s3f = makeTexture(c, this.maxAniso);
     }
 
-    // s3b: Página 08 — Cobertura Real Time
+    // s3b: Cobertura Real Time
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '08', '06 · COBERTURA REAL TIME');
+      drawPaper(g, '08', 'CAPÍTULO VI • COBERTURA REAL TIME');
+      drawTitle(g, 'Cobertura Real Time', 155, 72);
+      drawCaption(g, 'Captação, edição e publicação em tempo real para Stories', 210);
+      drawOrnamentDivider(g, 245);
 
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '500 68px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Cobertura Real Time', M, 195);
+      drawImageCard(g, imgs.vid0, 108, 290, 456, 680, { darkMat: true, playBadge: true, label: 'I RELtratos • UnB' });
+      drawImageCard(g, imgs.vid1, 636, 290, 456, 680, { darkMat: true, playBadge: true, label: 'Frescatto • Run' });
 
-      g.fillStyle = MUTED;
-      g.textAlign = 'right';
-      g.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Captação, edição e entrega imediata', W - M, 190);
+      this._registerHotspot('s3b', 108, 290, 456, 680, { type: 'video', index: 0 });
+      this._registerHotspot('s3b', 636, 290, 456, 680, { type: 'video', index: 2 });
 
-      drawPhotoPlate(g, imgs.vid0, M, 245, 486, 720, {
-        playBadge: true,
-        caption: 'I RELtratos — 50 anos do IREL/UnB (2026)',
-      });
-      drawPhotoPlate(g, imgs.vid1, 630, 245, 486, 720, {
-        playBadge: true,
-        caption: 'Ativação Frescatto — Super Sunshine Run (2026)',
-      });
-
-      this._registerHotspot('s3b', M, 245, 486, 720, { type: 'video', index: 0 });
-      this._registerHotspot('s3b', 630, 245, 486, 720, { type: 'video', index: 2 });
-
-      g.strokeStyle = RULE;
-      g.beginPath();
-      g.moveTo(M, 1055);
-      g.lineTo(W - M, 1055);
-      g.stroke();
-
-      g.fillStyle = INK;
-      g.font = '400 30px "Cormorant Garamond", Georgia, serif';
-      let y = wrapTextLeft(
+      g.fillStyle = '#3a2a48';
+      g.textAlign = 'center';
+      g.font = '29px "Lora", Georgia, serif';
+      wrapText(
         g,
-        'Operação completa durante o evento: captação vertical 9:16, seleção, montagem rápida e publicação nos canais oficiais enquanto a programação acontece.',
-        M,
-        1115,
-        W - M * 2,
-        42
+        '• I RELtratos — 50 anos do IREL/UnB (2026): cobertura real time oficial do evento acadêmico.',
+        W / 2,
+        1085,
+        960,
+        44
       );
-      g.fillStyle = ACCENT;
-      g.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Clique sobre qualquer quadro acima para assistir ao vídeo com áudio.', M, y + 65);
+      wrapText(
+        g,
+        '• Ativação Frescatto — Super Sunshine Run, Super Adega Atacadista (2026): ativações e público em tempo real.',
+        W / 2,
+        1225,
+        960,
+        44
+      );
+      drawCaption(g, 'Toque nos vídeos acima para reproduzir', 1455);
       tex.s3b = makeTexture(c, this.maxAniso);
     }
 
-    // s4f: Página 09 — Redes Sociais, Vinhetas & Acadêmicos
+    // s4f: Redes Sociais & Vinhetas
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '09', '07 · AUDIOVISUAL & REDES');
+      drawPaper(g, '09', 'CAPÍTULO VII • REDES SOCIAIS & VINHETAS');
+      drawTitle(g, 'Vídeos & Vinhetas', 155, 72);
+      drawCaption(g, 'Produções para marcas, eventos e redes sociais', 210);
+      drawOrnamentDivider(g, 245);
 
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '500 68px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Redes & Vinhetas', M, 195);
+      drawImageCard(g, imgs.vid2, 96, 290, 486, 365, { darkMat: true, playBadge: true, label: 'Vinheta Formatura' });
+      drawImageCard(g, imgs.vid3, 618, 290, 486, 365, { darkMat: true, playBadge: true, label: 'Animação UP' });
+      drawImageCard(g, imgs.vid4, 96, 700, 316, 490, { darkMat: true, playBadge: true, label: 'Natal UP' });
+      drawImageCard(g, imgs.vid5, 442, 700, 316, 490, { darkMat: true, playBadge: true, label: 'QSE.exp' });
+      drawImageCard(g, imgs.vid6, 788, 700, 316, 490, { darkMat: true, playBadge: true, label: '0729' });
 
-      drawPhotoPlate(g, imgs.vid2, M, 245, 496, 360, { playBadge: true, caption: 'Vinheta de Formatura' });
-      drawPhotoPlate(g, imgs.vid3, 620, 245, 496, 360, { playBadge: true, caption: 'Animação UP' });
-      drawPhotoPlate(g, imgs.vid4, M, 680, 324, 485, { playBadge: true, caption: 'Campanha Natal UP' });
-      drawPhotoPlate(g, imgs.vid5, 438, 680, 324, 485, { playBadge: true, caption: 'QSE.exp' });
-      drawPhotoPlate(g, imgs.vid6, 792, 680, 324, 485, { playBadge: true, caption: 'Projeto 0729' });
+      this._registerHotspot('s4f', 96, 290, 486, 365, { type: 'video', index: 4 });
+      this._registerHotspot('s4f', 618, 290, 486, 365, { type: 'video', index: 5 });
+      this._registerHotspot('s4f', 96, 700, 316, 490, { type: 'video', index: 6 });
+      this._registerHotspot('s4f', 442, 700, 316, 490, { type: 'video', index: 7 });
+      this._registerHotspot('s4f', 788, 700, 316, 490, { type: 'video', index: 8 });
 
-      this._registerHotspot('s4f', M, 245, 496, 360, { type: 'video', index: 4 });
-      this._registerHotspot('s4f', 620, 245, 496, 360, { type: 'video', index: 5 });
-      this._registerHotspot('s4f', M, 680, 324, 485, { type: 'video', index: 6 });
-      this._registerHotspot('s4f', 438, 680, 324, 485, { type: 'video', index: 7 });
-      this._registerHotspot('s4f', 792, 680, 324, 485, { type: 'video', index: 8 });
-
-      g.strokeStyle = RULE;
-      g.beginPath();
-      g.moveTo(M, 1255);
-      g.lineTo(W - M, 1255);
-      g.stroke();
-
-      g.fillStyle = MUTED;
-      g.font = '600 17px "Plus Jakarta Sans", sans-serif';
-      g.textAlign = 'left';
-      g.fillText('PRODUÇÕES ACADÊMICAS (UNB / IFB)', M, 1300);
-
-      g.fillStyle = INK;
-      g.font = '400 29px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Curta-metragem “Fico porque te amo”  ·  Videoclipe autoral  ·  Curta-ensaio documental', M, 1348);
+      drawCaption(g, 'Toque em qualquer vídeo para assistir com áudio', 1315);
+      g.fillStyle = '#4a245c';
+      g.textAlign = 'center';
+      g.font = 'italic 25px "Lora", Georgia, serif';
+      wrapText(
+        g,
+        'Trabalhos Acadêmicos: Vinhetas de Formatura • Vídeoclipe • Curta Metragem “Fico porque te amo” • Curta Ensaio',
+        W / 2,
+        1395,
+        960,
+        36
+      );
       tex.s4f = makeTexture(c, this.maxAniso);
     }
 
-    // s4b: Página 10 — Contato & Agendamento (Tabela editorial limpa, sem botões falsos desenhados)
+    // s4b: Contato
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '10', '08 · CONTATO');
+      drawPaper(g, '10', 'CONTATO');
+      drawTitle(g, 'Vamos conversar?', 265, 88);
+      drawOrnamentDivider(g, 312);
 
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '500 82px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Vamos conversar?', M, 245);
-
-      g.fillStyle = MUTED;
-      g.font = '400 34px "Cormorant Garamond", Georgia, serif';
-      wrapTextLeft(
+      g.fillStyle = '#3a2a48';
+      g.textAlign = 'center';
+      g.font = '34px "Lora", Georgia, serif';
+      wrapText(
         g,
-        'Para consultar disponibilidade de datas, solicitar orçamento de cobertura fotográfica, ensaio ou real time em Brasília-DF e região, escolha um canal direto abaixo:',
-        M,
-        320,
-        W - M * 2,
-        46
+        'Disponível para casamentos, ensaios, cobertura real time, eventos culturais, corporativos e esportivos em Brasília e região.',
+        W / 2,
+        430,
+        860,
+        52
       );
 
-      const canais = [
-        ['WHATSAPP DIRETO', '+55 61 99408-8137 ↗', this.perfil.contatos.whatsappUrl],
-        ['INSTAGRAM', '@pictures_gl ↗', this.perfil.contatos.instagramUrl],
-        ['LINKEDIN', 'Giovanna Caridade ↗', this.perfil.contatos.linkedinUrl],
-        ['E-MAIL', 'giovannaloboav@gmail.com', `mailto:${this.perfil.contatos.email}`],
-      ];
+      drawPill(g, 'WhatsApp • +55 61 99408-8137', W / 2, 660, 660);
+      drawPill(g, 'Instagram • @pictures_gl', W / 2, 745, 660);
+      drawPill(g, 'LinkedIn • Giovanna Caridade', W / 2, 830, 660);
+      drawPill(g, 'giovannaloboav@gmail.com', W / 2, 915, 660);
 
-      let cy = 530;
-      canais.forEach(([rotulo, valor, url]) => {
-        g.strokeStyle = RULE;
-        g.lineWidth = 1.5;
-        g.beginPath();
-        g.moveTo(M, cy);
-        g.lineTo(W - M, cy);
-        g.stroke();
+      this._registerHotspot('s4b', 270, 632, 660, 56, { type: 'link', url: this.perfil.contatos.whatsappUrl });
+      this._registerHotspot('s4b', 270, 717, 660, 56, { type: 'link', url: this.perfil.contatos.instagramUrl });
+      this._registerHotspot('s4b', 270, 802, 660, 56, { type: 'link', url: this.perfil.contatos.linkedinUrl });
+      this._registerHotspot('s4b', 270, 887, 660, 56, { type: 'link', url: `mailto:${this.perfil.contatos.email}` });
 
-        g.fillStyle = MUTED;
-        g.textAlign = 'left';
-        g.font = '600 18px "Plus Jakarta Sans", sans-serif';
-        g.fillText(rotulo, M, cy + 68);
-
-        g.fillStyle = INK;
-        g.textAlign = 'right';
-        g.font = '500 40px "Cormorant Garamond", Georgia, serif';
-        g.fillText(valor, W - M, cy + 72);
-
-        this._registerHotspot('s4b', M, cy, W - M * 2, 118, { type: 'link', url });
-        cy += 120;
-      });
-
-      g.strokeStyle = RULE;
-      g.beginPath();
-      g.moveTo(M, cy);
-      g.lineTo(W - M, cy);
-      g.stroke();
-
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = '104px "Great Vibes", cursive';
-      g.fillText('Giovanna Lobo', M, 1320);
-
-      g.fillStyle = MUTED;
-      g.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
-      g.fillText('Clique diretamente sobre qualquer linha da tabela acima para abrir o contato.', M, 1395);
+      g.fillStyle = '#d45a8f';
+      g.font = '118px "Great Vibes", cursive';
+      g.fillText('Giovanna Lobo', W / 2, 1200);
+      drawCaption(g, 'Toque em qualquer canal acima para falar comigo.', 1315);
       tex.s4b = makeTexture(c, this.maxAniso);
     }
 
-    // s5f / s5b: Colofão final
+    // s5f / s5b: Guarda final
     {
       const [c, g] = createCanvas();
-      drawEditorialSheet(g, '', 'COLOFÃO');
-      g.fillStyle = INK;
-      g.textAlign = 'left';
-      g.font = 'italic 44px "Cormorant Garamond", Georgia, serif';
-      wrapTextLeft(
-        g,
-        '“Cada clique é uma escolha intencional para contar uma história autêntica.”',
-        M,
-        740,
-        W - M * 2,
-        60
-      );
-      g.fillStyle = MUTED;
-      g.font = '500 18px "Plus Jakarta Sans", sans-serif';
-      g.fillText('GIOVANNA LOBO CARIDADE  ·  FOTOGRAFIA & AUDIOVISUAL  ·  BRASÍLIA, DF', M, 910);
+      drawPaper(g);
+      drawOrnamentDivider(g, H / 2 - 165);
+      g.fillStyle = '#3a2a48';
+      g.textAlign = 'center';
+      g.font = 'italic 44px "Instrument Serif", Georgia, serif';
+      wrapText(g, '“Cada clique é uma escolha intencional para contar uma história autêntica.”', W / 2, H / 2 - 45, 800, 62);
+      g.fillStyle = '#d45a8f';
+      g.font = '122px "Great Vibes", cursive';
+      g.fillText('GL', W / 2, H / 2 + 230);
       tex.s5f = makeTexture(c, this.maxAniso);
     }
     {
       const [c, g] = createCanvas();
-      g.fillStyle = PAPER;
-      g.fillRect(0, 0, W, H);
+      drawPaper(g);
+      g.fillStyle = 'rgba(42, 21, 56, 0.25)';
+      g.textAlign = 'center';
+      g.font = '110px "Great Vibes", cursive';
+      g.fillText('GL', W / 2, H / 2);
       tex.s5b = makeTexture(c, this.maxAniso);
     }
 
     this.textures.push(...Object.values(tex));
 
-    // Monta Livro Físico 3D (sem partículas de brilho flutuando)
+    // Monta Livro 3D
     this.book = new THREE.Group();
     this.scene.add(this.book);
 
+    // Sombra suave abaixo do livro para profundidade 3D
     const shadowTex = makeShadowTexture();
     this.textures.push(shadowTex);
     const shadowPlane = new THREE.Mesh(
       new THREE.PlaneGeometry(5.6, 4.4),
-      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.65, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.72, depthWrite: false })
     );
     shadowPlane.position.set(0.3, -1.75, -0.35);
     shadowPlane.rotation.x = -Math.PI / 2.2;
     this.book.add(shadowPlane);
 
-    const clothMat = new THREE.MeshStandardMaterial({ color: 0x1d1522, roughness: 0.78, metalness: 0.04 });
-    const brassMat = new THREE.MeshStandardMaterial({ color: 0xc996a3, roughness: 0.42, metalness: 0.62 });
-    const papMat = new THREE.MeshStandardMaterial({ color: 0xf1ebe2, roughness: 0.92 });
+    const lea = new THREE.MeshStandardMaterial({ color: 0x261136, roughness: 0.5, metalness: 0.14 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xe8a8c5, roughness: 0.3, metalness: 0.8 });
+    const pap = new THREE.MeshStandardMaterial({ color: 0xf4ece2, roughness: 0.9 });
 
+    // Capa com verso ilustrado (tex.insideCover) em vez de papel branco vazio!
     const cov = new THREE.Mesh(
       new THREE.BoxGeometry(2.3, 3.1, 0.065),
       [
-        clothMat,
-        clothMat,
-        clothMat,
-        clothMat,
-        new THREE.MeshStandardMaterial({ map: tex.cover, roughness: 0.72 }),
+        lea,
+        lea,
+        lea,
+        lea,
+        new THREE.MeshStandardMaterial({ map: tex.cover, roughness: 0.44 }),
         new THREE.MeshStandardMaterial({
           map: tex.insideCover,
-          roughness: 0.82,
+          roughness: 0.7,
           emissive: 0xffffff,
           emissiveMap: tex.insideCover,
-          emissiveIntensity: 0.1,
+          emissiveIntensity: 0.15,
         }),
       ]
     );
     cov.position.set(1.12, 0, 0.04);
+
+    const cornerGeo = new THREE.BoxGeometry(0.15, 0.15, 0.072);
+    [
+      [2.21, 1.49, 0.04],
+      [2.21, -1.49, 0.04],
+    ].forEach(([cx, cy, cz]) => {
+      const corner = new THREE.Mesh(cornerGeo, gold);
+      corner.position.set(cx, cy, cz);
+      cov.add(corner);
+    });
 
     // Vídeo real do olho piscando na capa (capa-loop.mp4)
     {
@@ -981,44 +1063,39 @@ export class BookScene {
     this.coverG.add(cov);
     this.book.add(this.coverG);
 
-    const bk = new THREE.Mesh(new THREE.BoxGeometry(2.3, 3.1, 0.065), [
-      clothMat,
-      clothMat,
-      clothMat,
-      clothMat,
-      papMat,
-      clothMat,
-    ]);
+    const bk = new THREE.Mesh(new THREE.BoxGeometry(2.3, 3.1, 0.065), [lea, lea, lea, lea, pap, lea]);
     bk.position.set(1.12, 0, -0.24);
     this.book.add(bk);
 
+    // Bloco de páginas com textura realista de folhas empilhadas
     const edgeTex = makePageEdgesTexture();
     this.textures.push(edgeTex);
     const edgeMat = new THREE.MeshStandardMaterial({
       map: edgeTex,
-      roughness: 0.9,
-      metalness: 0.02,
+      roughness: 0.88,
+      metalness: 0.04,
     });
     const blk = new THREE.Mesh(new THREE.BoxGeometry(2.18, 2.98, 0.18), [
       edgeMat,
-      papMat,
+      pap,
       edgeMat,
       edgeMat,
-      papMat,
-      papMat,
+      pap,
+      pap,
     ]);
     blk.position.set(1.1, 0, -0.115);
     this.book.add(blk);
 
+    // Lombada arredondada realista com nervuras clássicas
     const spine = new THREE.Mesh(
       new THREE.CylinderGeometry(0.24, 0.24, 3.1, 20, 1, false, Math.PI / 2, Math.PI),
-      clothMat
+      lea
     );
     spine.position.set(-0.02, 0, -0.03);
     this.book.add(spine);
 
-    [-0.95, 0.95].forEach((ry) => {
-      const band = new THREE.Mesh(new THREE.TorusGeometry(0.241, 0.008, 8, 20, Math.PI), brassMat);
+    [-0.95, -0.32, 0.32, 0.95].forEach((ry) => {
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.242, 0.012, 8, 20, Math.PI), gold);
       band.position.set(-0.02, ry, -0.03);
       band.rotation.x = Math.PI / 2;
       band.rotation.z = Math.PI / 2;
@@ -1026,11 +1103,11 @@ export class BookScene {
     });
 
     const ribbon = new THREE.Mesh(
-      new THREE.BoxGeometry(0.045, 0.38, 0.008),
-      new THREE.MeshStandardMaterial({ color: 0x9e5368, roughness: 0.72 })
+      new THREE.BoxGeometry(0.06, 0.44, 0.01),
+      new THREE.MeshStandardMaterial({ color: 0xe56b9d, roughness: 0.55 })
     );
-    ribbon.position.set(1.52, -1.64, -0.06);
-    ribbon.rotation.z = 0.05;
+    ribbon.position.set(1.55, -1.66, -0.06);
+    ribbon.rotation.z = 0.08;
     this.book.add(ribbon);
 
     const pairs = [
@@ -1049,10 +1126,10 @@ export class BookScene {
       const mat = (t) =>
         new THREE.MeshStandardMaterial({
           map: tex[t],
-          roughness: 0.88,
+          roughness: 0.85,
           emissive: 0xffffff,
           emissiveMap: tex[t],
-          emissiveIntensity: 0.12,
+          emissiveIntensity: 0.18,
         });
 
       const frontGeo = new THREE.PlaneGeometry(2.1, 2.95, SEGS, 1);
@@ -1089,9 +1166,9 @@ export class BookScene {
         const bx = base[i * 3];
         const by = base[i * 3 + 1];
         const u = Math.max(0, Math.min(1, (bx - 0.05) / 2.1));
-        const arch = Math.sin(u * Math.PI) * 0.22 * bend;
-        const tipCurl = Math.pow(u, 2.2) * 0.12 * bend;
-        const restingCurve = Math.sin(u * Math.PI) * 0.02 * (1 - bend);
+        const arch = Math.sin(u * Math.PI) * 0.24 * bend;
+        const tipCurl = Math.pow(u, 2.2) * 0.14 * bend;
+        const restingCurve = Math.sin(u * Math.PI) * 0.025 * (1 - bend);
         pos.setZ(i, base[i * 3 + 2] + sign * (arch + tipCurl + restingCurve));
         pos.setY(i, by);
       }
@@ -1153,6 +1230,7 @@ export class BookScene {
       }
     }
 
+    // Se clicou em cima de uma página aberta (lado esquerdo ou direito), abre essa página grande na tela!
     this.pointer.x = (clientX / window.innerWidth) * 2 - 1;
     this.pointer.y = -(clientY / window.innerHeight) * 2 + 1;
     this.raycaster.setFromCamera(this.pointer, this.camera);
@@ -1184,7 +1262,7 @@ export class BookScene {
   _fit(w, h) {
     const t = Math.tan((this.camera.fov * Math.PI) / 360);
     const base = Math.max(w / 2 / (t * this.camera.aspect), h / 2 / t);
-    return base * (this.camera.aspect < 0.85 ? 1.24 : 1.15);
+    return base * (this.camera.aspect < 0.85 ? 1.24 : 1.14);
   }
 
   _bindEvents() {
@@ -1210,7 +1288,7 @@ export class BookScene {
     const dt = Math.min(0.05, (now - this.lastTime) / 1000);
     this.lastTime = now;
 
-    const speed = this.reduced || this.modoLeve ? 10 : 1.6;
+    const speed = this.reduced || this.modoLeve ? 10 : 1.55;
     const targetCover = this.spread >= 1 ? 1 : 0;
     const cDiff = targetCover - this.coverProg;
     if (Math.abs(cDiff) > 0.001) {
@@ -1235,17 +1313,16 @@ export class BookScene {
       const p = easeInOutCubic(this.sheetProgs[i]);
       sObj.group.rotation.y = -p * (Math.PI * 0.985 - i * 0.008);
       sObj.group.position.z = THREE.MathUtils.lerp(0.14 - i * 0.025, -0.025 + i * 0.025, p);
-      sObj.group.position.y = Math.sin(p * Math.PI) * 0.022;
+      sObj.group.position.y = Math.sin(p * Math.PI) * 0.025;
       this._deformSheet(sObj, p);
     });
 
-    const k = this.reduced || this.modoLeve ? 0.25 : 0.085;
+    const k = this.reduced || this.modoLeve ? 0.25 : 0.08;
     const o = this.spread >= 1;
     const tz = o ? this._fit(4.7, 3.5) : this._fit(2.9, 3.6);
     const tx = o ? 0 : -1.1;
-    // Livro estável (sem flutuação infinita artificial), respondendo apenas à postura física e ao cursor
-    const try_ = o ? 0 : -0.46;
-    const trx = o ? 0.03 : 0.08;
+    const try_ = o ? 0 : -0.6 + Math.sin(now / 1800) * 0.12;
+    const trx = o ? 0.04 : 0.12;
 
     this.cur.z += (tz - this.cur.z) * k * 0.85;
     this.cur.x += (tx - this.cur.x) * k;
@@ -1253,9 +1330,13 @@ export class BookScene {
     this.cur.rx += (trx - this.cur.rx) * k;
 
     this.book.position.x = this.cur.x;
-    this.book.rotation.y = this.cur.ry + (this.reduced ? 0 : this.mx * 0.11);
-    this.book.rotation.x = this.cur.rx + (this.reduced ? 0 : this.my * 0.06);
-    this.book.position.y = 0.04;
+    this.book.rotation.y = this.cur.ry + this.mx * 0.15;
+    this.book.rotation.x = this.cur.rx + this.my * 0.08;
+    this.book.position.y = (this.reduced ? 0 : Math.sin(now / 1300) * 0.028) + 0.1;
+
+    if (this.particles && !this.reduced) {
+      this.particles.rotation.y = now * 0.00003;
+    }
 
     this.camera.position.set(0, 0, this.cur.z);
     this.camera.lookAt(0, 0, 0);
