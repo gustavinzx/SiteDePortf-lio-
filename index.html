@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Great+Vibes&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Italiana&family=Mrs+Saint+Delafield&display=swap"
     rel="stylesheet"
   />
 
@@ -58,6 +58,8 @@
   </script>
 </head>
 <body>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+
   <div id="loading-screen" role="status" aria-live="polite">
     <p class="loading-brand">Giovanna Lobo</p>
     <p class="loading-subtitle">Transformando visões em realidade.</p>
@@ -74,16 +76,10 @@
     <span>Fotografia &amp; Audiovisual</span>
   </header>
 
-  <div class="ui top-actions">
-    <button id="toggle-low-mode" type="button" class="book-btn ghost book-btn--sm" aria-pressed="false">Modo Leve</button>
-    <button id="toggle-view-mode" type="button" class="book-btn ghost book-btn--sm">Modo Lista 2D</button>
-    <a href="/livro/" class="book-btn ghost book-btn--sm">Versão Clássica</a>
-  </div>
-
   <div class="ui" id="bar">
     <a
       id="wa-cta"
-      class="book-btn"
+      class="book-btn book-btn--glow"
       href="https://wa.me/5561994088137?text=Ol%C3%A1%20Giovanna!%20Vi%20seu%20portf%C3%B3lio%203D%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
       target="_blank"
       rel="noopener noreferrer"
@@ -93,8 +89,8 @@
     </a>
     <div class="row">
       <button id="prev-page" class="book-btn ghost" type="button" disabled hidden>‹ Anterior</button>
-      <button id="open-book" class="book-btn" type="button">Abrir portfólio</button>
-      <button id="next-page" class="book-btn" type="button" hidden>Próxima ›</button>
+      <button id="open-book" class="book-btn book-btn--glow" type="button">Abrir portfólio</button>
+      <button id="next-page" class="book-btn book-btn--glow" type="button" hidden>Próxima ›</button>
     </div>
   </div>
 
@@ -122,7 +118,7 @@
     </div>
   </div>
 
-  <!-- Fallback Semântico / Modo Lista 2D / SEO -->
+  <!-- Fallback Semântico / SEO (invisível no modo 3D) -->
   <main id="semantic-gallery" class="semantic-gallery">
     <section id="sec-capa" class="fallback-banner">
       <p>Brasília - DF • Fotografia &amp; Audiovisual</p>
@@ -130,11 +126,6 @@
       <p>
         Técnica em Áudio e Vídeo (IFB), graduanda em Comunicação Social – Audiovisual (UnB) e membro da Pupila Audiovisual.
       </p>
-      <div class="row" style="justify-content: flex-start;">
-        <a href="/livro/" class="book-btn">Versão Clássica</a>
-        <a href="https://wa.me/5561994088137" target="_blank" rel="noopener noreferrer" class="book-btn ghost">WhatsApp</a>
-        <a href="https://www.instagram.com/pictures_gl/" target="_blank" rel="noopener noreferrer" class="book-btn ghost">@pictures_gl</a>
-      </div>
     </section>
 
     <div id="semantic-dynamic-sections"></div>

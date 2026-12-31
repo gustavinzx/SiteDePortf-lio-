@@ -188,17 +188,17 @@ function wrapText(g, text, x, y, maxWidth, lineHeight) {
   return y;
 }
 
-function drawTitle(g, text, y, size = 76) {
+function drawTitle(g, text, y, size = 78) {
   g.fillStyle = '#2a1538';
   g.textAlign = 'center';
-  g.font = `500 ${size}px "Bodoni Moda", Georgia, serif`;
+  g.font = `400 ${size}px "Italiana", Georgia, serif`;
   g.fillText(text, W / 2, y);
 }
 
 function drawCaption(g, text, y) {
   g.fillStyle = '#6b5878';
   g.textAlign = 'center';
-  g.font = 'italic 36px "EB Garamond", Georgia, serif';
+  g.font = 'italic 38px "Cormorant Garamond", Georgia, serif';
   g.fillText(text, W / 2, y);
 }
 
@@ -464,8 +464,8 @@ export class BookScene {
       await Promise.race([
         Promise.all([
           document.fonts.load('64px "Great Vibes"'),
-          document.fonts.load('500 40px "Bodoni Moda"'),
-          document.fonts.load('26px "EB Garamond"'),
+          document.fonts.load('400 56px "Italiana"'),
+          document.fonts.load('500 32px "Cormorant Garamond"'),
         ]),
         new Promise((r) => setTimeout(r, 1400)),
       ]);
