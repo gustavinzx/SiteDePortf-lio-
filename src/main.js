@@ -1,21 +1,19 @@
 import './styles/main.css';
 import { CAPITULOS, PERFIL, VIDEOS } from './data/conteudo.js';
-import { detectarCapacidadeWebGL, GalleryScene } from './scene/GalleryScene.js';
+import { BookScene, detectarCapacidadeWebGL } from './scene/BookScene.js';
 import { GalleryUI } from './ui/GalleryUI.js';
 
 function hideLoadingScreen() {
   const loader = document.getElementById('loading-screen');
   if (!loader) return;
-  setTimeout(() => {
-    loader.classList.add('is-hidden');
-  }, 350);
+  setTimeout(() => loader.classList.add('is-hidden'), 250);
 }
 
 function updateLoadingProgress(pct) {
   const fill = document.getElementById('loading-bar-fill');
   const status = document.getElementById('loading-status');
   if (fill) fill.style.width = `${pct}%`;
-  if (status) status.textContent = pct >= 100 ? 'Exposição pronta' : `Preparando exposição • ${pct}%`;
+  if (status) status.textContent = pct >= 100 ? 'Livro pronto' : `Preparando páginas • ${pct}%`;
   if (pct >= 100) hideLoadingScreen();
 }
 
@@ -28,23 +26,15 @@ function bootstrap() {
 
   if (capacidade.suportado && canvas) {
     document.body.classList.add('mode-3d');
-    scene = new GalleryScene({
+    scene = new BookScene({
       canvas,
       capitulos: CAPITULOS,
       perfil: PERFIL,
+      videos: VIDEOS,
       capacidade,
       onProgress: (pct) => updateLoadingProgress(pct),
-      onSelectItem: (data) => ui?.handleSceneSelection(data),
-      onRoomChange: (cap, index, progressT) => ui?.updateRoomOverlay(cap, index, progressT),
+      onSpreadChange: (s) => ui?.updateSpreadUI(s),
     });
-
-    if (capacidade.modoLeve) {
-      const lowBtn = document.getElementById('toggle-low-mode');
-      if (lowBtn) {
-        lowBtn.textContent = 'Modo Leve: Ativo';
-        lowBtn.setAttribute('aria-pressed', 'true');
-      }
-    }
   } else {
     document.body.classList.add('mode-fallback');
     updateLoadingProgress(100);
@@ -61,7 +51,6 @@ function bootstrap() {
     ui.setFallbackMode(true);
   }
 
-  // Fallback de segurança para garantir que o loader nunca trave
   setTimeout(hideLoadingScreen, 4500);
 }
 

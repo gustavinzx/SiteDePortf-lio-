@@ -2,32 +2,25 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giovanna Lobo — Exposição Fotográfica 3D | Fotografia &amp; Audiovisual em Brasília</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Giovanna Lobo — Portfólio 3D | Fotografia &amp; Audiovisual em Brasília</title>
   <meta
     name="description"
-    content="Exposição fotográfica 3D e portfólio audiovisual de Giovanna Lobo em Brasília-DF. Casamentos, retratos, cobertura real time, eventos culturais, esportivos e sociais."
+    content="Portfólio em livro 3D interativo de Giovanna Lobo em Brasília-DF. Casamentos, retratos, cobertura real time, eventos culturais, esportivos e sociais."
   />
   <meta name="author" content="Giovanna Lobo Caridade" />
-  <meta name="theme-color" content="#180526" />
+  <meta name="theme-color" content="#140b1c" />
 
-  <!-- Open Graph & Twitter Card -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:title" content="Giovanna Lobo — Exposição Fotográfica 3D" />
+  <meta property="og:title" content="Giovanna Lobo — Portfólio 3D" />
   <meta
     property="og:description"
-    content="Transformando visões em realidade. Explore as salas de Casamento, Retrato, Intervenção Cultural, Red Bull UnB, Meskla 2026 e Cobertura Real Time."
+    content="Transformando visões em realidade. Abra o livro e folheie Casamento, Retrato, Intervenção Cultural, Red Bull UnB, Meskla 2026 e Vídeos Real Time."
   />
   <meta property="og:url" content="https://giovannaloboportfolio.netlify.app/" />
   <meta property="og:image" content="https://giovannaloboportfolio.netlify.app/optimized/featured/capa-1024.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Giovanna Lobo — Exposição Fotográfica 3D" />
-  <meta
-    name="twitter:description"
-    content="Fotografia &amp; Audiovisual em Brasília-DF. Cada clique é uma escolha intencional para contar uma história autêntica."
-  />
-  <meta name="twitter:image" content="https://giovannaloboportfolio.netlify.app/optimized/featured/capa-1024.webp" />
 
   <link rel="canonical" href="https://giovannaloboportfolio.netlify.app/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -36,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Great+Vibes&display=swap"
     rel="stylesheet"
   />
 
@@ -59,80 +52,56 @@
       "founder": {
         "@type": "Person",
         "name": "Giovanna Lobo Caridade",
-        "jobTitle": "Fotógrafa e Produtora Audiovisual",
-        "alumniOf": [
-          "Instituto Federal de Brasília (IFB)",
-          "Universidade de Brasília (UnB)"
-        ],
-        "sameAs": [
-          "https://www.instagram.com/pictures_gl/",
-          "https://www.linkedin.com/in/giovanna-caridade-8955123a4/"
-        ]
+        "jobTitle": "Fotógrafa e Produtora Audiovisual"
       }
     }
   </script>
 </head>
 <body>
-  <!-- Tela de carregamento real -->
   <div id="loading-screen" role="status" aria-live="polite">
     <p class="loading-brand">Giovanna Lobo</p>
     <p class="loading-subtitle">Transformando visões em realidade.</p>
     <div class="loading-bar-wrap" aria-hidden="true">
       <div id="loading-bar-fill" class="loading-bar-fill"></div>
     </div>
-    <p id="loading-status" class="loading-status">Preparando exposição • 0%</p>
+    <p id="loading-status" class="loading-status">Preparando páginas • 0%</p>
   </div>
 
-  <!-- Canvas WebGL -->
-  <canvas id="webgl-canvas" aria-label="Exposição fotográfica interativa em 3D de Giovanna Lobo"></canvas>
+  <canvas id="webgl-canvas" aria-label="Portfólio em formato de livro 3D"></canvas>
 
-  <!-- Barra superior -->
-  <header class="hud-topbar">
-    <a href="#capa" class="brand-link" aria-label="Voltar para a entrada da exposição">
-      <span class="brand-script">Giovanna</span>
-      <span class="brand-tag">Exposição 3D • Brasília</span>
-    </a>
-
-    <div class="hud-actions">
-      <button id="toggle-low-mode" type="button" class="hud-btn" aria-pressed="false">
-        Modo Leve
-      </button>
-      <button id="toggle-view-mode" type="button" class="hud-btn">
-        Modo Lista 2D
-      </button>
-      <a href="/livro/" class="hud-btn hud-btn--accent">
-        Ver como livro
-      </a>
-    </div>
+  <header class="ui" id="brand">
+    <b>Giovanna Lobo</b>
+    <span>Fotografia &amp; Audiovisual</span>
   </header>
 
-  <!-- Menu fixo de capítulos -->
-  <nav id="chapter-nav" class="chapter-nav" aria-label="Capítulos da exposição"></nav>
+  <div class="ui top-actions">
+    <button id="toggle-low-mode" type="button" class="book-btn ghost book-btn--sm" aria-pressed="false">Modo Leve</button>
+    <button id="toggle-view-mode" type="button" class="book-btn ghost book-btn--sm">Modo Lista 2D</button>
+    <a href="/livro/" class="book-btn ghost book-btn--sm">Versão Clássica</a>
+  </div>
 
-  <!-- Painel da sala atual -->
-  <aside id="room-overlay" class="room-overlay" aria-live="polite">
-    <p id="room-kicker" class="room-kicker">01 • Transformando visões em realidade.</p>
-    <h1 id="room-title" class="room-title">Giovanna Lobo</h1>
-    <p id="room-desc" class="room-desc">
-      Uma exposição fotográfica e audiovisual interativa em Brasília-DF.
-    </p>
-    <div id="room-cta-row" class="room-cta-row"></div>
-    <div class="room-progress" aria-hidden="true">
-      <div id="room-progress-bar" class="room-progress-bar"></div>
+  <div class="ui" id="bar">
+    <div id="lab"></div>
+    <div id="spread-actions" class="row"></div>
+    <div id="chapter-dots" class="chapter-dots" aria-label="Navegação por capítulos"></div>
+    <a
+      id="wa-cta"
+      class="book-btn"
+      href="https://wa.me/5561994088137?text=Ol%C3%A1%20Giovanna!%20Vi%20seu%20portf%C3%B3lio%203D%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+      target="_blank"
+      rel="noopener noreferrer"
+      hidden
+    >
+      Falar no WhatsApp
+    </a>
+    <div class="row">
+      <button id="prev-page" class="book-btn ghost" type="button" disabled hidden>‹ Anterior</button>
+      <button id="open-book" class="book-btn" type="button">Abrir portfólio</button>
+      <button id="next-page" class="book-btn" type="button" hidden>Próxima ›</button>
     </div>
-  </aside>
+  </div>
 
-  <!-- Botão flutuante WhatsApp -->
-  <a
-    href="https://wa.me/5561994088137?text=Ol%C3%A1%20Giovanna!%20Visitei%20sua%20exposi%C3%A7%C3%A3o%203D%20e%20gostaria%20de%20conversar%20sobre%20um%20or%C3%A7amento."
-    target="_blank"
-    rel="noopener noreferrer"
-    class="whatsapp-fab"
-    aria-label="Falar com Giovanna Lobo no WhatsApp"
-  >
-    <strong>WhatsApp</strong>
-    <span>Orçamento</span>
-  </a>
+  <div id="flash" aria-hidden="true"></div>
 
   <!-- Lightbox de Fotos -->
   <div id="photo-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Visualizador de fotografia" hidden>
@@ -149,52 +118,40 @@
   <div id="video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo" hidden>
     <button id="video-modal-close" type="button" class="modal-close" aria-label="Fechar vídeo">&times;</button>
     <div class="video-modal-card">
-      <h2 id="video-modal-title" class="room-title"></h2>
-      <p id="video-modal-desc" class="room-desc"></p>
+      <h2 id="video-modal-title"></h2>
+      <p id="video-modal-desc"></p>
       <video id="video-modal-player" class="video-modal-player" controls playsinline preload="metadata"></video>
+      <div id="video-pills" class="video-pills"></div>
     </div>
   </div>
 
-  <!-- Conteúdo HTML semântico (SEO + Fallback sem WebGL/JS) -->
+  <!-- Fallback Semântico / Modo Lista 2D / SEO -->
   <main id="semantic-gallery" class="semantic-gallery">
     <section id="sec-capa" class="fallback-banner">
-      <p class="room-kicker">Brasília - DF • Fotografia &amp; Audiovisual</p>
-      <h2 class="room-title">Giovanna Lobo Caridade — Transformando visões em realidade.</h2>
-      <p class="room-desc">
-        “Cada clique é uma escolha intencional para contar uma história autêntica.” Técnica em Áudio e Vídeo (IFB),
-        graduanda em Comunicação Social – Audiovisual (UnB) e membro da Pupila Audiovisual (Empresa Júnior da UnB).
+      <p>Brasília - DF • Fotografia &amp; Audiovisual</p>
+      <h1>Giovanna Lobo Caridade — Transformando visões em realidade.</h1>
+      <p>
+        Técnica em Áudio e Vídeo (IFB), graduanda em Comunicação Social – Audiovisual (UnB) e membro da Pupila Audiovisual.
       </p>
-      <div class="room-cta-row">
-        <a href="/livro/" class="hud-btn hud-btn--accent">Abrir versão Livro 3D</a>
-        <a href="https://wa.me/5561994088137" target="_blank" rel="noopener noreferrer" class="hud-btn">WhatsApp: +55 61 99408-8137</a>
-        <a href="https://www.instagram.com/pictures_gl/" target="_blank" rel="noopener noreferrer" class="hud-btn">Instagram @pictures_gl</a>
-        <a href="mailto:giovannaloboav@gmail.com" class="hud-btn">giovannaloboav@gmail.com</a>
+      <div class="row" style="justify-content: flex-start;">
+        <a href="/livro/" class="book-btn">Versão Clássica</a>
+        <a href="https://wa.me/5561994088137" target="_blank" rel="noopener noreferrer" class="book-btn ghost">WhatsApp</a>
+        <a href="https://www.instagram.com/pictures_gl/" target="_blank" rel="noopener noreferrer" class="book-btn ghost">@pictures_gl</a>
       </div>
     </section>
 
     <div id="semantic-dynamic-sections"></div>
 
     <section id="sec-contato" class="fallback-section">
-      <p class="room-kicker">09 • Contato</p>
-      <h2 class="room-title">Vamos Conversar?</h2>
-      <p class="room-desc">
-        Atendimento em Brasília-DF para casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.
-      </p>
-      <div class="room-cta-row">
-        <a href="https://wa.me/5561994088137" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn--accent">WhatsApp +55 61 99408-8137</a>
-        <a href="https://www.instagram.com/pictures_gl/" target="_blank" rel="noopener noreferrer" class="hud-btn">Instagram @pictures_gl</a>
-        <a href="https://www.linkedin.com/in/giovanna-caridade-8955123a4/" target="_blank" rel="noopener noreferrer" class="hud-btn">LinkedIn</a>
-        <a href="mailto:giovannaloboav@gmail.com" class="hud-btn">giovannaloboav@gmail.com</a>
+      <h2>Vamos Conversar?</h2>
+      <p>Atendimento em Brasília-DF para casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.</p>
+      <div class="row" style="justify-content: flex-start;">
+        <a href="https://wa.me/5561994088137" target="_blank" rel="noopener noreferrer" class="book-btn">WhatsApp +55 61 99408-8137</a>
+        <a href="https://www.instagram.com/pictures_gl/" target="_blank" rel="noopener noreferrer" class="book-btn ghost">Instagram @pictures_gl</a>
+        <a href="mailto:giovannaloboav@gmail.com" class="book-btn ghost">giovannaloboav@gmail.com</a>
       </div>
     </section>
   </main>
-
-  <noscript>
-    <div style="padding: 1.5rem; background: #220a38; color: #fff; text-align: center;">
-      Este navegador está sem JavaScript. Você pode navegar pela lista de contatos acima ou acessar
-      <a href="/livro/" style="color: #ffb3c6;">a versão alternativa do portfólio</a>.
-    </div>
-  </noscript>
 
   <script type="module" src="/src/main.js"></script>
 </body>
