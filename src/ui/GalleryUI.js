@@ -1,13 +1,13 @@
 const TOTAL_SPREADS = 6;
 
-const SPREAD_HUD_LABELS = [
-  'CAPA · EDIÇÃO 2026',
-  '01 · ÍNDICE & SOBRE MIM',
-  '02 · CASAMENTO',
-  '03 · RETRATO & DOCUMENTAL',
-  '04 · RED BULL & MESKLA 2026',
-  '05 · REAL TIME & VÍDEOS',
-  '06 · CONTATO',
+const SPREAD_FOLIO_LABELS = [
+  'Capa',
+  '01 / 06 — Índice & Trajetória',
+  '02 / 06 — Casamento',
+  '03 / 06 — Retrato & Documentário',
+  '04 / 06 — Red Bull & Meskla 2026',
+  '05 / 06 — Cobertura Real Time & Vídeos',
+  '06 / 06 — Contato',
 ];
 
 const HASH_TO_SPREAD = {
@@ -54,8 +54,9 @@ export class GalleryUI {
     this.zoomBtn = document.getElementById('zoom-page');
     this.prevBtn = document.getElementById('prev-page');
     this.nextBtn = document.getElementById('next-page');
-    this.waBtn = document.getElementById('wa-cta');
     this.flashEl = document.getElementById('flash');
+
+    this.soundBtn = document.getElementById('sound-toggle');
 
     this.readerEl = document.getElementById('page-reader');
     this.readerKicker = document.getElementById('reader-kicker');
@@ -88,7 +89,6 @@ export class GalleryUI {
     this.isFallbackMode = !this.scene;
     this.lastFocusedEl = null;
 
-    this.soundBtn = document.getElementById('sound-toggle');
     this.soundBtn?.addEventListener('click', () => {
       this.music?.toggle();
     });
@@ -97,7 +97,7 @@ export class GalleryUI {
     this._bindBookEvents();
     this._bindModalEvents();
     this._bindHashRouting();
-    this.updateSpreadUI(0, false);
+    this.updateSpreadUI(0, false, 0);
   }
 
   triggerFlash() {
@@ -107,21 +107,35 @@ export class GalleryUI {
     this.flashEl.classList.add('go');
   }
 
-  goToSpread(n) {
-    const prev = this.currentSpread;
-    const next = Math.max(0, Math.min(TOTAL_SPREADS, n));
-    if (prev === 0 && next > 0) this.triggerFlash();
-    this.currentSpread = next;
-    this.scene?.setSpread(next, false);
-    this.updateSpreadUI(next, false);
+  _playFoleyForTransition(prev, next) {
+    if (prev === next) return;
+    if ((prev === 0 && next > 0) || (prev > 0 && next === 0)) {
+      this.music?.playBookOpen();
+    } else {
+      this.music?.playPageTurn();
+    }
   }
 
-  updateSpreadUI(s, shouldFlash = false) {
-    if (shouldFlash) this.triggerFlash();
+  goToSpread(n, silent = false) {
+    const next = Math.max(0, Math.min(TOTAL_SPREADS, n));
+    if (this.currentSpread === next) return;
+    if (this.scene) {
+      this.scene.setSpread(next, false, silent);
+    } else {
+      this.updateSpreadUI(next, this.currentSpread === 0 && next > 0, silent);
+    }
+  }
+
+  updateSpreadUI(s, shouldFlash = false, silent = false) {
+    const prev = this.currentSpread;
+    if (prev !== s && !silent) {
+      this._playFoleyForTransition(prev, s);
+    }
+    if (shouldFlash || (prev === 0 && s > 0)) this.triggerFlash();
     this.currentSpread = s;
 
     if (this.hudChapterEl) {
-      this.hudChapterEl.textContent = SPREAD_HUD_LABELS[s] || SPREAD_HUD_LABELS[0];
+      this.hudChapterEl.textContent = SPREAD_FOLIO_LABELS[s] || SPREAD_FOLIO_LABELS[0];
     }
     if (this.spreadIndicatorEl) {
       this.spreadIndicatorEl.hidden = s === 0;
@@ -137,8 +151,7 @@ export class GalleryUI {
     if (this.nextBtn) {
       this.nextBtn.hidden = s === 0;
       this.nextBtn.disabled = s >= TOTAL_SPREADS;
-      const lbl = this.nextBtn.querySelector('span');
-      if (lbl) lbl.textContent = s >= TOTAL_SPREADS ? 'Fim' : 'Próxima';
+      this.nextBtn.textContent = s >= TOTAL_SPREADS ? 'Fim do livro' : 'Próxima →';
     }
   }
 
@@ -151,13 +164,6 @@ export class GalleryUI {
     });
     this.prevBtn?.addEventListener('click', () => this.goToSpread(this.currentSpread - 1));
     this.nextBtn?.addEventListener('click', () => this.goToSpread(this.currentSpread + 1));
-
-    window.addEventListener('pointermove', (e) => {
-      const xPct = ((e.clientX / window.innerWidth) * 100).toFixed(1);
-      const yPct = ((e.clientY / window.innerHeight) * 100).toFixed(1);
-      document.documentElement.style.setProperty('--mx', `${xPct}%`);
-      document.documentElement.style.setProperty('--my', `${yPct}%`);
-    });
 
     const canvas = document.getElementById('webgl-canvas');
     let downPos = null;
@@ -323,6 +329,7 @@ export class GalleryUI {
     const idx = Math.max(1, this.capitulos.findIndex((c) => c.id === capId));
     this.readerCapIndex = idx;
     this.lastFocusedEl = document.activeElement;
+    this.music?.playPageTurn();
     this._renderPageReader();
     if (this.readerEl) {
       this.readerEl.hidden = false;
@@ -333,10 +340,13 @@ export class GalleryUI {
   stepPageReader(delta) {
     const minIdx = 1;
     const maxIdx = this.capitulos.length - 1;
-    this.readerCapIndex = Math.max(minIdx, Math.min(maxIdx, this.readerCapIndex + delta));
+    const nextIdx = Math.max(minIdx, Math.min(maxIdx, this.readerCapIndex + delta));
+    if (nextIdx === this.readerCapIndex) return;
+    this.readerCapIndex = nextIdx;
+    this.music?.playPageTurn();
     const cap = this.capitulos[this.readerCapIndex];
     if (cap && cap.id in HASH_TO_SPREAD) {
-      this.goToSpread(HASH_TO_SPREAD[cap.id]);
+      this.goToSpread(HASH_TO_SPREAD[cap.id], true);
     }
     this._renderPageReader();
   }
@@ -351,10 +361,10 @@ export class GalleryUI {
     const cap = this.capitulos[this.readerCapIndex];
     if (!cap || !this.readerBody) return;
 
-    this.readerKicker.textContent = `CAPÍTULO ${cap.ordem}  ·  GIOVANNA LOBO`;
+    this.readerKicker.textContent = `CAPÍTULO ${cap.ordem}`;
     this.readerTitle.textContent = cap.titulo;
     this.readerSub.textContent = cap.subtitulo;
-    this.readerPageNum.textContent = `Capítulo ${this.readerCapIndex} de ${this.capitulos.length - 1}  ·  Use ← → para navegar`;
+    this.readerPageNum.textContent = `0${this.readerCapIndex} / 0${this.capitulos.length - 1}`;
     if (this.readerPrev) this.readerPrev.disabled = this.readerCapIndex <= 1;
     if (this.readerNext) this.readerNext.disabled = this.readerCapIndex >= this.capitulos.length - 1;
 
@@ -366,25 +376,28 @@ export class GalleryUI {
       wrap.innerHTML = `
         <img class="reader-sobre-img" src="${this.perfil.sobreFoto?.w1024 || this.perfil.sobreFoto?.w512}" alt="${this.perfil.sobreFoto?.alt || ''}" />
         <div>
-          <p class="reader-text" style="text-align:left;margin:0 0 1rem;">${this.perfil.bioCurta}</p>
-          <p class="reader-text" style="text-align:left;margin:0;font-style:italic;color:#fbcfe8;">“${this.perfil.fraseDestaque}”</p>
-          <div class="reader-badges">
-            ${(this.perfil.formacao || []).map((f) => `<span class="reader-badge">${f}</span>`).join('')}
-          </div>
+          <p class="reader-text" style="margin-bottom:1rem;">${this.perfil.bioCurta}</p>
+          <p class="reader-text" style="font-style:italic;color:var(--accent);">“${this.perfil.fraseDestaque}”</p>
+          <ul class="structured-list">
+            <li><span>Formação Técnica</span><strong>IFB — Áudio e Vídeo</strong></li>
+            <li><span>Graduação</span><strong>UnB — Comunicação Social · Audiovisual</strong></li>
+            <li><span>Empresa Júnior</span><strong>Pupila Audiovisual (UnB)</strong></li>
+            <li><span>Base de Atuação</span><strong>Brasília, DF</strong></li>
+          </ul>
         </div>
       `;
       this.readerBody.appendChild(wrap);
     } else if (cap.tipo === 'galeria' && cap.fotos?.length) {
       const desc = document.createElement('p');
       desc.className = 'reader-text';
-      desc.textContent = `${cap.descricao} (${cap.fotos.length} fotografias — clique para tela cheia)`;
+      desc.textContent = `${cap.descricao} Série composta por ${cap.fotos.length} fotografias.`;
       const masonry = document.createElement('div');
       masonry.className = 'reader-masonry';
       cap.fotos.forEach((f, idx) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'reader-photo-btn';
-        b.setAttribute('aria-label', `Ampliar ${f.alt}`);
+        b.setAttribute('aria-label', `Abrir fotografia ${idx + 1} de ${cap.titulo}`);
         b.innerHTML = `<img src="${f.w1024 || f.w512}" alt="${f.alt}" loading="lazy" />`;
         b.addEventListener('click', () => this.openPhotoLightbox(cap.fotos, idx));
         masonry.appendChild(b);
@@ -400,12 +413,12 @@ export class GalleryUI {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'reader-video-card';
-        b.setAttribute('aria-label', `Assistir ${v.titulo}`);
+        b.setAttribute('aria-label', `Reproduzir vídeo ${v.titulo}`);
         b.innerHTML = `
           <img src="${v.poster?.w1024 || v.poster?.w512 || ''}" alt="${v.titulo}" loading="lazy" />
           <div class="reader-video-overlay">
-            <span class="reader-play-icon" aria-hidden="true">▶</span>
-            <span style="font-size:0.86rem;line-height:1.25;">${v.titulo}</span>
+            <span class="reader-play-tag">Assistir ▶</span>
+            <span style="font-size:0.85rem;line-height:1.3;">${v.titulo}</span>
           </div>
         `;
         b.addEventListener('click', () => this.openVideoModal(v));
@@ -415,28 +428,28 @@ export class GalleryUI {
     } else if (cap.tipo === 'contato') {
       const p = document.createElement('p');
       p.className = 'reader-text';
-      p.textContent = cap.descricao;
-      const cards = document.createElement('div');
-      cards.className = 'reader-contact-grid';
-      cards.innerHTML = `
-        <a href="${this.perfil.contatos.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="reader-contact-card">
-          <small>Orçamentos &amp; Datas</small>
-          <strong>WhatsApp ${this.perfil.contatos.whatsappNumero}</strong>
+      p.textContent = 'Canais diretos para consulta de datas, propostas comerciais, ensaios e cobertura de eventos em Brasília-DF:';
+      const table = document.createElement('div');
+      table.className = 'contact-table';
+      table.innerHTML = `
+        <a href="${this.perfil.contatos.whatsappUrl}" target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp Direto</span>
+          <strong>${this.perfil.contatos.whatsappNumero} ↗</strong>
         </a>
-        <a href="${this.perfil.contatos.instagramUrl}" target="_blank" rel="noopener noreferrer" class="reader-contact-card">
-          <small>Portfólio Diário</small>
-          <strong>Instagram ${this.perfil.contatos.instagramHandle}</strong>
+        <a href="${this.perfil.contatos.instagramUrl}" target="_blank" rel="noopener noreferrer">
+          <span>Instagram</span>
+          <strong>${this.perfil.contatos.instagramHandle} ↗</strong>
         </a>
-        <a href="${this.perfil.contatos.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="reader-contact-card">
-          <small>Trajetória Profissional</small>
-          <strong>LinkedIn · Giovanna Caridade</strong>
+        <a href="${this.perfil.contatos.linkedinUrl}" target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn</span>
+          <strong>Giovanna Caridade ↗</strong>
         </a>
-        <a href="mailto:${this.perfil.contatos.email}" class="reader-contact-card">
-          <small>E-mail Direto</small>
+        <a href="mailto:${this.perfil.contatos.email}">
+          <span>E-mail</span>
           <strong>${this.perfil.contatos.email}</strong>
         </a>
       `;
-      this.readerBody.append(p, cards);
+      this.readerBody.append(p, table);
     }
   }
 
@@ -447,7 +460,7 @@ export class GalleryUI {
       if (this.isFallbackMode) {
         document.getElementById(`sec-${id}`)?.scrollIntoView({ behavior: 'smooth' });
       } else if (id in HASH_TO_SPREAD) {
-        this.goToSpread(HASH_TO_SPREAD[id]);
+        this.goToSpread(HASH_TO_SPREAD[id], true);
       }
     };
     window.addEventListener('hashchange', goHash);
@@ -471,7 +484,7 @@ export class GalleryUI {
             .join('');
           return `
             <section id="sec-${cap.id}" class="fallback-section">
-              <p>${cap.ordem} • ${cap.subtitulo}</p>
+              <p class="reader-kicker">CAPÍTULO ${cap.ordem}</p>
               <h2>${cap.titulo}</h2>
               <p>${cap.descricao}</p>
               <div class="fallback-grid">${cards}</div>
@@ -487,7 +500,7 @@ export class GalleryUI {
           .join('');
         return `
           <section id="sec-${cap.id}" class="fallback-section">
-            <p>${cap.ordem} • ${cap.subtitulo}</p>
+            <p class="reader-kicker">CAPÍTULO ${cap.ordem}</p>
             <h2>${cap.titulo}</h2>
             <p>${cap.descricao}</p>
             <div class="fallback-grid">${vCards}</div>

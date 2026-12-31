@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Giovanna Lobo — Portfólio 3D | Fotografia &amp; Audiovisual em Brasília</title>
+  <title>Giovanna Lobo — Fotografia &amp; Audiovisual em Brasília</title>
   <meta
     name="description"
-    content="Portfólio em livro 3D interativo de Giovanna Lobo em Brasília-DF. Casamentos, retratos, cobertura real time, eventos culturais, esportivos e sociais."
+    content="Portfólio fotográfico e audiovisual de Giovanna Lobo Caridade em Brasília-DF. Casamentos, retratos, cobertura real time, eventos culturais, esportivos e produções para redes sociais."
   />
   <meta name="author" content="Giovanna Lobo Caridade" />
-  <meta name="theme-color" content="#0e0517" />
+  <meta name="theme-color" content="#151118" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:title" content="Giovanna Lobo — Portfólio 3D" />
+  <meta property="og:title" content="Giovanna Lobo — Fotografia &amp; Audiovisual" />
   <meta
     property="og:description"
-    content="Transformando visões em realidade. Abra o livro e folheie Casamento, Retrato, Intervenção Cultural, Red Bull UnB, Meskla 2026 e Vídeos Real Time."
+    content="Monografia digital em livro 3D: Casamento, Retrato, Intervenção Cultural, Red Bull UnB, Meskla 2026 e Cobertura Real Time em Brasília-DF."
   />
   <meta property="og:url" content="https://giovannaloboportfolio.netlify.app/" />
   <meta property="og:image" content="https://giovannaloboportfolio.netlify.app/optimized/featured/capa-1024.webp" />
@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -52,202 +52,172 @@
       "founder": {
         "@type": "Person",
         "name": "Giovanna Lobo Caridade",
-        "jobTitle": "Fotógrafa e Produtora Audiovisual"
+        "jobTitle": "Fotógrafa e Técnica em Áudio e Vídeo"
       }
     }
   </script>
 </head>
 <body>
-  <!-- Fundo atmosférico de estúdio com luzes suaves, halo de cursor e textura de filme -->
-  <div class="studio-bg" aria-hidden="true">
-    <div class="studio-orb studio-orb--1"></div>
-    <div class="studio-orb studio-orb--2"></div>
-    <div class="studio-orb studio-orb--3"></div>
-    <div class="studio-cursor-glow" id="cursor-glow"></div>
-    <div class="studio-grid"></div>
-    <div class="studio-grain"></div>
-  </div>
+  <div class="studio-surface" aria-hidden="true"></div>
 
-  <!-- Abertura Cinematográfica (Cortina Dupla de Obturador + Trilha Melódica) -->
+  <!-- Abertura Editorial Sóbria (Cortina Dupla) -->
   <div id="loading-screen" role="status" aria-live="polite">
     <div class="intro-curtain intro-curtain--top" aria-hidden="true"></div>
     <div class="intro-curtain intro-curtain--bottom" aria-hidden="true"></div>
 
-    <div class="intro-stage">
-      <div class="intro-rings" aria-hidden="true">
-        <span></span>
-        <span></span>
+    <div class="intro-colophon">
+      <div class="intro-top-meta">
+        <span>PORTFÓLIO MONOGRÁFICO</span>
+        <span>BRASÍLIA, DF</span>
       </div>
 
-      <p class="intro-kicker">BRASÍLIA · DF &nbsp;—&nbsp; PORTFÓLIO AUDIOVISUAL</p>
-      <div id="intro-counter" class="intro-counter" aria-hidden="true">00</div>
-      <p class="intro-brand">Giovanna Lobo</p>
-      <p class="intro-quote">“Transformando visões em realidade.”</p>
-
-      <div class="intro-beam-track" aria-hidden="true">
-        <div id="loading-bar-fill" class="intro-beam-fill"></div>
+      <div class="intro-main-row">
+        <div>
+          <p class="intro-signature">Giovanna Lobo</p>
+          <p class="intro-scope">Casamentos, retratos, cobertura real time e documentário cultural.</p>
+        </div>
+        <div id="intro-counter" class="intro-counter" aria-hidden="true">00</div>
       </div>
 
-      <p id="loading-status" class="intro-status">Revelando negativo • 0%</p>
+      <div class="intro-rule-track" aria-hidden="true">
+        <div id="loading-bar-fill" class="intro-rule-fill"></div>
+      </div>
 
-      <button id="intro-enter" type="button" class="intro-enter-btn" hidden>
-        <span class="eq-bars is-playing" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Entrar na Exposição</span>
-      </button>
+      <div class="intro-bottom-row">
+        <p id="loading-status" class="intro-status">Carregando acervo fotográfico (0%)</p>
+        <button id="intro-enter" type="button" class="btn-primary" hidden>
+          Abrir monografia
+        </button>
+      </div>
     </div>
   </div>
 
-  <canvas id="webgl-canvas" aria-label="Portfólio em formato de livro 3D"></canvas>
+  <canvas id="webgl-canvas" aria-label="Livro físico 3D com o portfólio de Giovanna Lobo"></canvas>
 
-  <!-- Visor / Viewfinder HUD cinematográfico -->
-  <div class="cam-hud" aria-hidden="true">
-    <span class="hud-frame hud-frame--tl"></span>
-    <span class="hud-frame hud-frame--tr"></span>
-    <span class="hud-frame hud-frame--bl"></span>
-    <span class="hud-frame hud-frame--br"></span>
-
-    <div class="hud-top-right">
-      <span id="hud-chapter" class="hud-chapter">CAPA · EDIÇÃO 2026</span>
-      <div class="hud-rec">
-        <span class="hud-rec-dot"></span>
-        <span class="hud-rec-label">REC</span>
-        <span id="hud-timecode" class="hud-timecode">00:00:00:00</span>
-      </div>
-    </div>
-
-    <div class="hud-specs">
-      <span>RAW · 35MM</span><i></i><span>ISO 400</span><i></i><span>f/1.8</span><i></i><span>4K · 24FPS</span>
-    </div>
-
-    <div class="hud-meta-right">
-      <span>@PICTURES_GL</span>
-      <i></i>
-      <span class="hud-battery-body"><span class="hud-battery-fill"></span></span>
-      <span>BSB · DF</span>
-    </div>
-  </div>
-
-  <!-- Assinatura editorial superior (clicável para voltar à capa) -->
-  <header class="ui" id="brand">
-    <button type="button" id="brand-home" class="brand-home" aria-label="Voltar para a capa do portfólio">
-      <b class="brand-signature">Giovanna Lobo</b>
-      <svg class="brand-stroke" viewBox="0 0 260 18" fill="none" aria-hidden="true">
-        <path d="M4 12 C 50 3, 98 15, 145 8 S 222 4, 256 10" />
-      </svg>
-      <span class="brand-sub">Fotografia <em>&amp;</em> Audiovisual</span>
+  <!-- Cabeçalho Editorial -->
+  <header class="site-header ui">
+    <button type="button" id="brand-home" class="brand-home" aria-label="Voltar para a capa fechada">
+      <span class="brand-signature">Giovanna Lobo</span>
+      <span class="brand-meta">Fotografia &amp; Audiovisual · Brasília, DF</span>
     </button>
-  </header>
 
-  <!-- Dock inferior refinado -->
-  <div class="ui" id="bar">
-    <div class="dock-row">
-      <button id="prev-page" class="dock-btn dock-btn--nav" type="button" disabled hidden aria-label="Página anterior">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        <span>Anterior</span>
-      </button>
-
-      <button id="open-book" class="dock-btn dock-btn--hero" type="button">
-        <span class="dock-icon-ring" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>
-        </span>
-        <span>Abrir Portfólio</span>
-      </button>
-
-      <span id="spread-indicator" class="dock-counter" hidden aria-live="polite">01 / 06</span>
-
-      <button id="zoom-page" class="dock-btn dock-btn--jewel" type="button" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-        <span>Ler Página</span>
-      </button>
-
-      <button id="next-page" class="dock-btn dock-btn--nav" type="button" hidden aria-label="Próxima página">
-        <span>Próxima</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-
-      <button id="sound-toggle" class="dock-btn dock-btn--nav" type="button" aria-pressed="true" aria-label="Alternar música ambiente">
+    <nav class="header-tools" aria-label="Ações rápidas">
+      <span id="hud-chapter" class="folio-tag">Capa</span>
+      <button id="sound-toggle" class="btn-quiet" type="button" aria-pressed="true" aria-label="Alternar trilha sonora">
         <span id="sound-bars" class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="sound-label">Som</span>
+        <span id="sound-label">Som ativo</span>
       </button>
-
       <a
         id="wa-cta"
-        class="dock-btn dock-btn--wa"
-        href="https://wa.me/5561994088137?text=Ol%C3%A1%20Giovanna!%20Vi%20seu%20portf%C3%B3lio%203D%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+        class="btn-outline"
+        href="https://wa.me/5561994088137?text=Ol%C3%A1%20Giovanna%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20consultar%20disponibilidade%20e%20or%C3%A7amento."
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Falar com Giovanna no WhatsApp"
       >
-        <span class="wa-dot" aria-hidden="true"></span>
-        <span>Contato</span>
+        Consultar agenda ↗
       </a>
-    </div>
+    </nav>
+  </header>
+
+  <!-- Barra Inferior Funcional -->
+  <div class="control-bar ui" id="bar">
+    <button id="prev-page" class="btn-quiet" type="button" disabled hidden aria-label="Virar para a página anterior">
+      ← Anterior
+    </button>
+
+    <button id="open-book" class="btn-primary" type="button">
+      Abrir livro
+    </button>
+
+    <span id="spread-indicator" class="spread-folio" hidden aria-live="polite">01 / 06</span>
+
+    <button id="zoom-page" class="btn-outline" type="button" hidden>
+      Ver capítulo completo
+    </button>
+
+    <button id="next-page" class="btn-quiet" type="button" hidden aria-label="Virar para a próxima página">
+      Próxima →
+    </button>
   </div>
 
   <div id="flash" aria-hidden="true"></div>
 
-  <!-- Leitor de Página Ampliada (Tela Cheia Editorial) -->
-  <div id="page-reader" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Página ampliada do portfólio" hidden>
-    <button id="reader-close" type="button" class="modal-close" aria-label="Voltar ao livro 3D">&times;</button>
-    <button id="reader-prev" type="button" class="modal-nav modal-prev" aria-label="Capítulo anterior">&#8249;</button>
-    <article class="reader-sheet">
-      <header class="reader-header">
+  <!-- Leitor Editorial do Capítulo (Assimetria + Linhas Estruturais) -->
+  <div id="page-reader" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Leitura ampliada do capítulo" hidden>
+    <div class="reader-shell">
+      <header class="reader-topbar">
         <span id="reader-kicker" class="reader-kicker"></span>
-        <h2 id="reader-title" class="reader-title"></h2>
-        <p id="reader-subtitle" class="reader-subtitle"></p>
+        <div class="reader-topbar-actions">
+          <button id="reader-prev" type="button" class="btn-quiet" aria-label="Capítulo anterior">← Anterior</button>
+          <span id="reader-page-num" class="reader-folio"></span>
+          <button id="reader-next" type="button" class="btn-quiet" aria-label="Próximo capítulo">Próximo →</button>
+          <button id="reader-close" type="button" class="btn-outline" aria-label="Fechar leitura e voltar ao livro">Fechar ×</button>
+        </div>
       </header>
-      <div id="reader-body" class="reader-body"></div>
-      <footer class="reader-footer">
-        <span id="reader-page-num"></span>
-      </footer>
-    </article>
-    <button id="reader-next" type="button" class="modal-nav modal-next" aria-label="Próximo capítulo">&#8250;</button>
+
+      <article class="reader-sheet">
+        <div class="reader-lead">
+          <h2 id="reader-title" class="reader-title"></h2>
+          <p id="reader-subtitle" class="reader-subtitle"></p>
+        </div>
+        <div id="reader-body" class="reader-body"></div>
+      </article>
+    </div>
   </div>
 
-  <!-- Lightbox de Fotos -->
-  <div id="photo-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Visualizador de fotografia" hidden>
-    <button id="lightbox-close" type="button" class="modal-close" aria-label="Fechar visualizador">&times;</button>
-    <button id="lightbox-prev" type="button" class="modal-nav modal-prev" aria-label="Foto anterior">&#8249;</button>
-    <div class="lightbox-shell">
+  <!-- Lightbox de Fotografia -->
+  <div id="photo-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Fotografia em tamanho original" hidden>
+    <button id="lightbox-close" type="button" class="modal-close" aria-label="Fechar fotografia">×</button>
+    <button id="lightbox-prev" type="button" class="modal-nav modal-prev" aria-label="Fotografia anterior">←</button>
+    <figure class="lightbox-shell">
       <img id="lightbox-img" class="lightbox-img" alt="" />
-      <p id="lightbox-caption" class="lightbox-caption"></p>
-    </div>
-    <button id="lightbox-next" type="button" class="modal-nav modal-next" aria-label="Próxima foto">&#8250;</button>
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+    <button id="lightbox-next" type="button" class="modal-nav modal-next" aria-label="Próxima fotografia">→</button>
   </div>
 
-  <!-- Modal de Vídeo -->
+  <!-- Reprodutor de Vídeo -->
   <div id="video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo" hidden>
-    <button id="video-modal-close" type="button" class="modal-close" aria-label="Fechar vídeo">&times;</button>
     <div class="video-modal-card">
-      <div class="video-modal-head">
-        <span class="reader-kicker">PRODUÇÃO AUDIOVISUAL</span>
-        <h2 id="video-modal-title" class="video-modal-title"></h2>
-        <p id="video-modal-desc" class="video-modal-desc"></p>
-      </div>
+      <header class="video-modal-head">
+        <div>
+          <span class="reader-kicker">AUDIOVISUAL &amp; COBERTURA REAL TIME</span>
+          <h2 id="video-modal-title" class="video-modal-title"></h2>
+        </div>
+        <button id="video-modal-close" type="button" class="btn-outline" aria-label="Fechar vídeo">Fechar ×</button>
+      </header>
+      <p id="video-modal-desc" class="video-modal-desc"></p>
       <video id="video-modal-player" class="video-modal-player" controls playsinline preload="metadata"></video>
-      <div id="video-pills" class="video-pills"></div>
+      <div id="video-pills" class="video-pills" aria-label="Outros vídeos do acervo"></div>
     </div>
   </div>
 
-  <!-- Fallback Semântico / SEO (invisível no modo 3D) -->
+  <!-- Conteúdo Semântico (SEO e Fallback sem WebGL) -->
   <main id="semantic-gallery" class="semantic-gallery">
     <section id="sec-capa" class="fallback-banner">
-      <p>Brasília - DF • Fotografia &amp; Audiovisual</p>
-      <h1>Giovanna Lobo Caridade — Transformando visões em realidade.</h1>
+      <p class="reader-kicker">BRASÍLIA, DF · FOTOGRAFIA &amp; AUDIOVISUAL</p>
+      <h1>Giovanna Lobo Caridade</h1>
       <p>
-        Técnica em Áudio e Vídeo (IFB), graduanda em Comunicação Social – Audiovisual (UnB) e membro da Pupila Audiovisual.
+        Técnica em Áudio e Vídeo pelo IFB, graduanda em Comunicação Social – Audiovisual pela UnB e integrante da Pupila Audiovisual.
+        Cobertura de casamentos, ensaios de retrato, eventos culturais, esportivos e real time para marcas.
       </p>
     </section>
 
     <div id="semantic-dynamic-sections"></div>
 
     <section id="sec-contato" class="fallback-section">
-      <h2>Vamos Conversar?</h2>
-      <p>Atendimento em Brasília-DF para casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.</p>
-      <div class="dock-row" style="justify-content: flex-start;">
-        <a href="https://wa.me/5561994088137" target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn--hero">WhatsApp +55 61 99408-8137</a>
-        <a href="https://www.instagram.com/pictures_gl/" target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn--nav">Instagram @pictures_gl</a>
-        <a href="mailto:giovannaloboav@gmail.com" class="dock-btn dock-btn--nav">giovannaloboav@gmail.com</a>
+      <h2>Contato e Orçamentos</h2>
+      <p>Atendimento em Brasília-DF e região para casamentos, ensaios, eventos e coberturas em tempo real.</p>
+      <div class="contact-table">
+        <a href="https://wa.me/5561994088137" target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp</span><strong>+55 61 99408-8137 ↗</strong>
+        </a>
+        <a href="https://www.instagram.com/pictures_gl/" target="_blank" rel="noopener noreferrer">
+          <span>Instagram</span><strong>@pictures_gl ↗</strong>
+        </a>
+        <a href="mailto:giovannaloboav@gmail.com">
+          <span>E-mail</span><strong>giovannaloboav@gmail.com</strong>
+        </a>
       </div>
     </section>
   </main>

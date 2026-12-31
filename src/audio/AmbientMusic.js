@@ -87,6 +87,105 @@ export class AmbientMusic {
 
     this.beatSec = 60 / 66; // 66 BPM — calmo, íntimo e contemplativo
     this.barSec = this.beatSec * 4;
+    this.noiseBuffer = null;
+  }
+
+  _getNoiseBuffer() {
+    if (!this.ctx) return null;
+    if (this.noiseBuffer) return this.noiseBuffer;
+    const rate = this.ctx.sampleRate;
+    const len = Math.floor(rate * 0.6);
+    const buf = this.ctx.createBuffer(1, len, rate);
+    const data = buf.getChannelData(0);
+    // Ruído rosa suave (textura orgânica de fibra de papel, sem chiado digital áspero)
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99765 * b0 + white * 0.099046;
+      b1 = 0.96300 * b1 + white * 0.2965164;
+      b2 = 0.57000 * b2 + white * 1.0526913;
+      data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.16;
+    }
+    this.noiseBuffer = buf;
+    return buf;
+  }
+
+  // Som tátil realista de folha de papel couché/algodão sendo virada
+  playPageTurn() {
+    if (!this.enabled) return;
+    this._initContext();
+    if (!this.ctx) return;
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    if (this.ctx.state !== 'running') return;
+
+    const noiseBuf = this._getNoiseBuffer();
+    if (!noiseBuf) return;
+
+    const now = this.ctx.currentTime + 0.005;
+    const jitter = 0.92 + Math.random() * 0.16;
+
+    // 1) Fricção suave da folha deslizando no ar (varredura de filtro)
+    const src = this.ctx.createBufferSource();
+    src.buffer = noiseBuf;
+    src.playbackRate.setValueAtTime(jitter, now);
+
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.Q.setValueAtTime(0.85, now);
+    bp.frequency.setValueAtTime(1350 * jitter, now);
+    bp.frequency.exponentialRampToValueAtTime(460 * jitter, now + 0.24);
+
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(2600, now);
+
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(0.22, now + 0.045);
+    env.gain.exponentialRampToValueAtTime(0.07, now + 0.14);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.27);
+
+    src.connect(bp);
+    bp.connect(lp);
+    lp.connect(env);
+    env.connect(this.ctx.destination);
+
+    src.start(now);
+    src.stop(now + 0.29);
+  }
+
+  // Som mais encorpado de capa dura abrindo/fechando + primeira folha acomodando
+  playBookOpen() {
+    if (!this.enabled) return;
+    this._initContext();
+    if (!this.ctx) return;
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    if (this.ctx.state !== 'running') return;
+
+    const now = this.ctx.currentTime + 0.005;
+
+    // Corpo grave sutil da capa dura
+    const thump = this.ctx.createOscillator();
+    thump.type = 'sine';
+    thump.frequency.setValueAtTime(125, now);
+    thump.frequency.exponentialRampToValueAtTime(52, now + 0.11);
+
+    const thumpEnv = this.ctx.createGain();
+    thumpEnv.gain.setValueAtTime(0.0001, now);
+    thumpEnv.gain.linearRampToValueAtTime(0.11, now + 0.012);
+    thumpEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+
+    thump.connect(thumpEnv);
+    thumpEnv.connect(this.ctx.destination);
+    thump.start(now);
+    thump.stop(now + 0.14);
+
+    // Folha acomodando logo após a capa abrir
+    this.playPageTurn();
   }
 
   _initContext() {

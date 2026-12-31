@@ -12,6 +12,7 @@ function dismissIntro(music) {
   if (introDismissed) return;
   introDismissed = true;
   music?.tryStart();
+  music?.playPageTurn();
   const loader = document.getElementById('loading-screen');
   loader?.classList.add('is-hidden');
 }
@@ -33,8 +34,7 @@ function startIntroAnimation(music) {
 
   const tick = () => {
     if (introDismissed) return;
-    // Avança suavemente para que a abertura seja cinematográfica (nunca um piscar brusco)
-    const step = targetPct >= 100 ? 2.2 : 1.3;
+    const step = targetPct >= 100 ? 2.5 : 1.5;
     displayedPct = Math.min(targetPct, displayedPct + step);
     const rounded = Math.round(displayedPct);
 
@@ -42,12 +42,12 @@ function startIntroAnimation(music) {
     if (counter) counter.textContent = String(rounded).padStart(2, '0');
 
     if (rounded >= 100) {
-      if (status) status.textContent = 'Exposição pronta • Toque para entrar com música';
+      if (status) status.textContent = 'Monografia carregada — pronta para leitura';
       if (enterBtn && enterBtn.hidden) enterBtn.hidden = false;
       return;
     }
 
-    if (status) status.textContent = `Revelando negativo • ${rounded}%`;
+    if (status) status.textContent = `Carregando acervo fotográfico (${rounded}%)`;
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -55,23 +55,6 @@ function startIntroAnimation(music) {
 
 function updateLoadingProgress(pct) {
   targetPct = Math.max(targetPct, pct);
-}
-
-function startTimecode() {
-  const el = document.getElementById('hud-timecode');
-  if (!el) return;
-  const start = performance.now();
-  const pad = (n) => String(n).padStart(2, '0');
-  const tick = () => {
-    const t = (performance.now() - start) / 1000;
-    const h = Math.floor(t / 3600);
-    const m = Math.floor((t % 3600) / 60);
-    const s = Math.floor(t % 60);
-    const f = Math.floor((t % 1) * 24);
-    el.textContent = `${pad(h)}:${pad(m)}:${pad(s)}:${pad(f)}`;
-    requestAnimationFrame(tick);
-  };
-  tick();
 }
 
 function bootstrap() {
@@ -85,14 +68,13 @@ function bootstrap() {
   const music = new AmbientMusic({
     onStateChange: (isPlaying) => {
       soundBars?.classList.toggle('is-playing', isPlaying);
-      if (soundLabel) soundLabel.textContent = isPlaying ? 'Som' : 'Mudo';
+      if (soundLabel) soundLabel.textContent = isPlaying ? 'Som ativo' : 'Som mudo';
       soundBtn?.setAttribute('aria-pressed', String(isPlaying));
     },
   });
 
   startIntroAnimation(music);
 
-  // Qualquer primeira interação na página também desbloqueia o áudio caso o navegador exija gesto
   const unlockOnce = () => {
     if (music.enabled && !music.playing) {
       music.tryStart();
@@ -117,7 +99,7 @@ function bootstrap() {
       videos: VIDEOS,
       capacidade,
       onProgress: (pct) => updateLoadingProgress(pct),
-      onSpreadChange: (s, shouldFlash) => ui?.updateSpreadUI(s, shouldFlash),
+      onSpreadChange: (s, shouldFlash, silent) => ui?.updateSpreadUI(s, shouldFlash, silent),
       onOpenGallery: (capId, idx) => ui?.openGalleryById(capId, idx),
       onOpenVideo: (idx) => ui?.openVideoByIndex(idx),
       onOpenPage: (pageKey) => ui?.openPageReaderByKey(pageKey),
@@ -139,9 +121,7 @@ function bootstrap() {
     ui.setFallbackMode(true);
   }
 
-  // Fallback de segurança caso alguma imagem atrase
   setTimeout(() => updateLoadingProgress(100), 4000);
 }
 
 bootstrap();
-startTimecode();
