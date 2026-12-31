@@ -1002,27 +1002,44 @@ export class BookScene {
       cov.add(corner);
     });
 
-    // Plano animado do olho na capa (acompanha o olhar + piscada sutil)
-    if (imgs.capa) {
-      const eyeTex = new THREE.Texture(imgs.capa);
-      eyeTex.colorSpace = THREE.SRGBColorSpace;
-      eyeTex.needsUpdate = true;
-      this.textures.push(eyeTex);
+    // Vídeo real do olho piscando na capa (capa-loop.mp4)
+    {
+      const videoEl = document.createElement('video');
+      videoEl.src = '/assets/videos/capa-loop.mp4';
+      videoEl.muted = true;
+      videoEl.loop = true;
+      videoEl.playsInline = true;
+      videoEl.autoplay = true;
+      videoEl.preload = 'auto';
+      videoEl.play().catch(() => {});
+      this.coverVideoEl = videoEl;
 
-      this.eyeMat = new THREE.ShaderMaterial({
-        vertexShader: EYE_VERTEX,
-        fragmentShader: EYE_FRAGMENT,
-        uniforms: {
-          uTexture: { value: eyeTex },
-          uLook: { value: new THREE.Vector2(0, 0) },
-          uBlink: { value: 0 },
-          uPulse: { value: 0.5 },
-          uAspectScale: { value: 1.512 / (imgs.capa.naturalWidth / imgs.capa.naturalHeight || 1.778) },
-        },
+      const videoTex = new THREE.VideoTexture(videoEl);
+      videoTex.colorSpace = THREE.SRGBColorSpace;
+      videoTex.minFilter = THREE.LinearFilter;
+      videoTex.magFilter = THREE.LinearFilter;
+      this.textures.push(videoTex);
+
+      const fallbackTex = imgs.capa ? new THREE.Texture(imgs.capa) : null;
+      if (fallbackTex) {
+        fallbackTex.colorSpace = THREE.SRGBColorSpace;
+        fallbackTex.needsUpdate = true;
+        this.textures.push(fallbackTex);
+      }
+
+      const coverMediaMat = new THREE.MeshBasicMaterial({
+        map: fallbackTex || videoTex,
+        toneMapped: false,
       });
-      const eyeMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.629, 1.077), this.eyeMat);
-      eyeMesh.position.set(0, 0.227, 0.034);
-      cov.add(eyeMesh);
+
+      videoEl.addEventListener('playing', () => {
+        coverMediaMat.map = videoTex;
+        coverMediaMat.needsUpdate = true;
+      });
+
+      const coverMediaMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.629, 1.077), coverMediaMat);
+      coverMediaMesh.position.set(0, 0.227, 0.034);
+      cov.add(coverMediaMesh);
     }
 
     this.coverG = new THREE.Group();
@@ -1256,25 +1273,6 @@ export class BookScene {
 
     if (this.particles && !this.reduced) {
       this.particles.rotation.y = now * 0.00003;
-    }
-
-    if (this.eyeMat) {
-      if (this.reduced) {
-        this.eyeMat.uniforms.uLook.value.set(0, 0);
-        this.eyeMat.uniforms.uBlink.value = 0;
-        this.eyeMat.uniforms.uPulse.value = 0.4;
-      } else {
-        const tSec = now * 0.001;
-        const lookX = this.mx * 0.036 + Math.sin(tSec * 1.15) * 0.022;
-        const lookY = -this.my * 0.024 + Math.cos(tSec * 0.85) * 0.013;
-        this.eyeMat.uniforms.uLook.value.set(lookX, lookY);
-
-        // Piscada lenta e bem visível a cada ~3.0 segundos
-        const cycle = tSec % 3.0;
-        const blink = cycle > 2.55 ? Math.sin(((cycle - 2.55) / 0.45) * Math.PI) : 0;
-        this.eyeMat.uniforms.uBlink.value = Math.max(0, blink);
-        this.eyeMat.uniforms.uPulse.value = 0.5 + 0.5 * Math.sin(tSec * 1.8);
-      }
     }
 
     this.camera.position.set(0, 0, this.cur.z);
