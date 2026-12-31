@@ -1090,7 +1090,7 @@ export class BookScene {
       roughness: 0.88,
       metalness: 0.04,
     });
-    const blk = new THREE.Mesh(new THREE.BoxGeometry(2.18, 2.98, 0.36), [
+    const blk = new THREE.Mesh(new THREE.BoxGeometry(2.18, 2.98, 0.18), [
       edgeMat,
       pap,
       edgeMat,
@@ -1098,20 +1098,20 @@ export class BookScene {
       pap,
       pap,
     ]);
-    blk.position.set(1.1, 0, -0.02);
+    blk.position.set(1.1, 0, -0.115);
     this.book.add(blk);
 
     // Lombada arredondada realista com nervuras clássicas
     const spine = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.26, 0.26, 3.1, 20, 1, false, Math.PI / 2, Math.PI),
+      new THREE.CylinderGeometry(0.24, 0.24, 3.1, 20, 1, false, Math.PI / 2, Math.PI),
       lea
     );
-    spine.position.set(-0.02, 0, -0.02);
+    spine.position.set(-0.02, 0, -0.03);
     this.book.add(spine);
 
     [-0.95, -0.32, 0.32, 0.95].forEach((ry) => {
-      const band = new THREE.Mesh(new THREE.TorusGeometry(0.262, 0.012, 8, 20, Math.PI), gold);
-      band.position.set(-0.02, ry, -0.02);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.242, 0.012, 8, 20, Math.PI), gold);
+      band.position.set(-0.02, ry, -0.03);
       band.rotation.x = Math.PI / 2;
       band.rotation.z = Math.PI / 2;
       this.book.add(band);
@@ -1288,27 +1288,7 @@ export class BookScene {
     this._onMove = (e) => {
       this.mx = e.clientX / window.innerWidth - 0.5;
       this.my = e.clientY / window.innerHeight - 0.5;
-
-      if (this.spread === 0) {
-        this.hoverSide = 1;
-        this.canvas.style.cursor = 'pointer';
-        return;
-      }
-
-      const hoverAction = this._checkHotspotAt(e.clientX, e.clientY);
-      if (hoverAction) {
-        this.hoverSide = 0;
-        this.canvas.style.cursor = 'pointer';
-      } else if (e.clientX > window.innerWidth * 0.65) {
-        this.hoverSide = 1;
-        this.canvas.style.cursor = 'pointer';
-      } else if (e.clientX < window.innerWidth * 0.35) {
-        this.hoverSide = -1;
-        this.canvas.style.cursor = 'pointer';
-      } else {
-        this.hoverSide = 0;
-        this.canvas.style.cursor = 'pointer';
-      }
+      this.canvas.style.cursor = 'pointer';
     };
     window.addEventListener('resize', this._onResize);
     window.addEventListener('pointermove', this._onMove);
@@ -1332,9 +1312,8 @@ export class BookScene {
     }
 
     const cEase = easeInOutCubic(this.coverProg);
-    const coverPeek = !this.reduced && this.spread === 0 && this.hoverSide === 1 ? 0.055 : 0;
-    this.coverG.rotation.y = -cEase * Math.PI * 0.985 - coverPeek;
-    this.coverG.position.z = THREE.MathUtils.lerp(0.2, -0.18, cEase);
+    this.coverG.rotation.y = -cEase * Math.PI * 0.985;
+    this.coverG.position.z = THREE.MathUtils.lerp(0.2, -0.16, cEase);
 
     this.sheets.forEach((sObj, i) => {
       const target = this.spread >= i + 2 ? 1 : 0;
@@ -1345,17 +1324,9 @@ export class BookScene {
         this.sheetProgs[i] = target;
       }
 
-      let p = easeInOutCubic(this.sheetProgs[i]);
-      // Levanta sutilmente a folha atual ao passar o mouse na borda direita/esquerda
-      if (!this.reduced && this.spread >= 1 && Math.abs(diff) <= 0.001) {
-        if (this.hoverSide === 1 && i === this.spread - 1 && this.spread < this.totalSpreads) {
-          p += 0.035;
-        } else if (this.hoverSide === -1 && i === this.spread - 2 && this.spread > 1) {
-          p -= 0.035;
-        }
-      }
+      const p = easeInOutCubic(this.sheetProgs[i]);
       sObj.group.rotation.y = -p * (Math.PI * 0.985 - i * 0.008);
-      sObj.group.position.z = THREE.MathUtils.lerp(0.14 - i * 0.024, -0.14 + i * 0.024, p);
+      sObj.group.position.z = THREE.MathUtils.lerp(0.14 - i * 0.025, -0.025 + i * 0.025, p);
       sObj.group.position.y = Math.sin(p * Math.PI) * 0.025;
       this._deformSheet(sObj, p);
     });
