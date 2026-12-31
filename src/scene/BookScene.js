@@ -355,7 +355,7 @@ export function detectarCapacidadeWebGL() {
 }
 
 export class BookScene {
-  constructor({ canvas, capitulos, perfil, videos, capacidade, onProgress, onSpreadChange, onOpenGallery, onOpenVideo }) {
+  constructor({ canvas, capitulos, perfil, videos, capacidade, onProgress, onSpreadChange, onOpenGallery, onOpenVideo, onOpenPage }) {
     this.canvas = canvas;
     this.capitulos = capitulos;
     this.perfil = perfil;
@@ -365,6 +365,7 @@ export class BookScene {
     this.onSpreadChange = onSpreadChange;
     this.onOpenGallery = onOpenGallery;
     this.onOpenVideo = onOpenVideo;
+    this.onOpenPage = onOpenPage;
 
     this.reduced = Boolean(capacidade.reduced);
     this.modoLeve = Boolean(capacidade.modoLeve);
@@ -1187,6 +1188,25 @@ export class BookScene {
         return;
       }
     }
+
+    // Se clicou em cima de uma página aberta (lado esquerdo ou direito), abre essa página grande na tela!
+    this.pointer.x = (clientX / window.innerWidth) * 2 - 1;
+    this.pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+    this.raycaster.setFromCamera(this.pointer, this.camera);
+    const hits = this.raycaster.intersectObjects(this.interactivePlanes, false);
+    if (hits.length) {
+      const visibleLeft = this.spread >= 2 ? `s${this.spread - 2}b` : null;
+      const visibleRight = `s${this.spread - 1}f`;
+      const hitPage = hits.find((h) => {
+        const pk = h.object.userData?.pageKey;
+        return pk === visibleLeft || pk === visibleRight;
+      });
+      if (hitPage) {
+        this.onOpenPage?.(hitPage.object.userData.pageKey);
+        return;
+      }
+    }
+
     this.setSpread(clientX > window.innerWidth / 2 ? this.spread + 1 : this.spread - 1);
   }
 

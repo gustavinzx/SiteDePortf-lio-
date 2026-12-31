@@ -36,6 +36,7 @@ function bootstrap() {
       onSpreadChange: (s, shouldFlash) => ui?.updateSpreadUI(s, shouldFlash),
       onOpenGallery: (capId, idx) => ui?.openGalleryById(capId, idx),
       onOpenVideo: (idx) => ui?.openVideoByIndex(idx),
+      onOpenPage: (pageKey) => ui?.openPageReaderByKey(pageKey),
     });
   } else {
     document.body.classList.add('mode-fallback');

@@ -90,11 +90,30 @@
     <div class="row">
       <button id="prev-page" class="book-btn ghost" type="button" disabled hidden>‹ Anterior</button>
       <button id="open-book" class="book-btn book-btn--glow" type="button">Abrir portfólio</button>
+      <button id="zoom-page" class="book-btn ghost" type="button" hidden>Ampliar página</button>
       <button id="next-page" class="book-btn book-btn--glow" type="button" hidden>Próxima ›</button>
     </div>
   </div>
 
   <div id="flash" aria-hidden="true"></div>
+
+  <!-- Leitor de Página Ampliada (Tela Cheia com navegação) -->
+  <div id="page-reader" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Página ampliada do portfólio" hidden>
+    <button id="reader-close" type="button" class="modal-close" aria-label="Voltar ao livro 3D">&times;</button>
+    <button id="reader-prev" type="button" class="modal-nav modal-prev" aria-label="Página anterior">&#8249;</button>
+    <article class="reader-sheet">
+      <header class="reader-header">
+        <span id="reader-kicker" class="reader-kicker"></span>
+        <h2 id="reader-title" class="reader-title"></h2>
+        <p id="reader-subtitle" class="reader-subtitle"></p>
+      </header>
+      <div id="reader-body" class="reader-body"></div>
+      <footer class="reader-footer">
+        <span id="reader-page-num"></span>
+      </footer>
+    </article>
+    <button id="reader-next" type="button" class="modal-nav modal-next" aria-label="Próxima página">&#8250;</button>
+  </div>
 
   <!-- Lightbox de Fotos -->
   <div id="photo-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Visualizador de fotografia" hidden>

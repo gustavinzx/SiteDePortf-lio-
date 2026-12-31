@@ -417,6 +417,104 @@ button.book-btn:disabled {
   color: #fff;
 }
 
+/* ===== LEITOR DE PÁGINA AMPLIADA ===== */
+.reader-sheet {
+  width: min(940px, 90vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 2.25rem 2.5rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(160deg, #faf4ec 0%, #f3e8f0 100%);
+  color: #2a1538;
+  border: 1px solid rgba(242, 120, 171, 0.45);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reader-header {
+  text-align: center;
+  border-bottom: 1px solid rgba(181, 108, 145, 0.25);
+  padding-bottom: 1rem;
+}
+
+.reader-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8f4770;
+}
+
+.reader-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  margin: 0.35rem 0 0.25rem;
+  color: #2a1538;
+}
+
+.reader-subtitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #5c446c;
+}
+
+.reader-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reader-text {
+  font-size: 1.22rem;
+  line-height: 1.65;
+  text-align: center;
+  max-width: 68ch;
+  margin: 0 auto;
+  color: #3a2a48;
+}
+
+.reader-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.9rem;
+}
+
+.reader-photo-btn {
+  padding: 6px;
+  border: 1px solid rgba(181, 108, 145, 0.25);
+  border-radius: 0.75rem;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(30, 12, 42, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reader-photo-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(30, 12, 42, 0.22);
+}
+
+.reader-photo-btn img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.45rem;
+}
+
+.reader-footer {
+  text-align: center;
+  font-style: italic;
+  color: #6b5878;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(181, 108, 145, 0.2);
+}
+
 /* ===== FALLBACK SEMÂNTICO / SEM WEBGL ===== */
 .semantic-gallery {
   position: relative;
