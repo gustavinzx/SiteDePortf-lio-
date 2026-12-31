@@ -102,6 +102,29 @@ const EYE_FRAGMENT = `
   }
 `;
 
+function makePageEdgesTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#efe4d6';
+  g.fillRect(0, 0, 256, 512);
+  for (let x = 0; x < 256; x += 3) {
+    const shade = 212 + Math.floor(Math.sin(x * 0.7) * 16);
+    g.fillStyle = `rgb(${shade}, ${shade - 14}, ${shade - 26})`;
+    g.fillRect(x, 0, 1.5, 512);
+  }
+  const gr = g.createLinearGradient(0, 0, 256, 0);
+  gr.addColorStop(0, 'rgba(60, 25, 45, 0.25)');
+  gr.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+  gr.addColorStop(1, 'rgba(60, 25, 45, 0.2)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 256, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function easeInOutCubic(x) {
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 }
@@ -1050,16 +1073,43 @@ export class BookScene {
     this.book.add(this.coverG);
 
     const bk = new THREE.Mesh(new THREE.BoxGeometry(2.3, 3.1, 0.065), [lea, lea, lea, lea, pap, lea]);
-    bk.position.set(1.12, 0, -0.32);
+    bk.position.set(1.12, 0, -0.24);
     this.book.add(bk);
 
-    const blk = new THREE.Mesh(new THREE.BoxGeometry(2.15, 2.95, 0.095), pap);
-    blk.position.set(1.1, 0, -0.24);
+    // Bloco de páginas com textura realista de folhas empilhadas
+    const edgeTex = makePageEdgesTexture();
+    this.textures.push(edgeTex);
+    const edgeMat = new THREE.MeshStandardMaterial({
+      map: edgeTex,
+      roughness: 0.88,
+      metalness: 0.04,
+    });
+    const blk = new THREE.Mesh(new THREE.BoxGeometry(2.18, 2.98, 0.36), [
+      edgeMat,
+      pap,
+      edgeMat,
+      edgeMat,
+      pap,
+      pap,
+    ]);
+    blk.position.set(1.1, 0, -0.02);
     this.book.add(blk);
 
-    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.085, 3.1, 0.57), lea);
-    spine.position.set(-0.03, 0, -0.05);
+    // Lombada arredondada realista com nervuras clássicas
+    const spine = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.26, 0.26, 3.1, 20, 1, false, Math.PI / 2, Math.PI),
+      lea
+    );
+    spine.position.set(-0.02, 0, -0.02);
     this.book.add(spine);
+
+    [-0.95, -0.32, 0.32, 0.95].forEach((ry) => {
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.262, 0.012, 8, 20, Math.PI), gold);
+      band.position.set(-0.02, ry, -0.02);
+      band.rotation.x = Math.PI / 2;
+      band.rotation.z = Math.PI / 2;
+      this.book.add(band);
+    });
 
     const ribbon = new THREE.Mesh(
       new THREE.BoxGeometry(0.06, 0.44, 0.01),
@@ -1219,7 +1269,8 @@ export class BookScene {
 
   _fit(w, h) {
     const t = Math.tan((this.camera.fov * Math.PI) / 360);
-    return Math.max(w / 2 / (t * this.camera.aspect), h / 2 / t) * 1.12;
+    const base = Math.max(w / 2 / (t * this.camera.aspect), h / 2 / t);
+    return base * (this.camera.aspect < 0.85 ? 1.24 : 1.14);
   }
 
   _bindEvents() {
@@ -1318,7 +1369,7 @@ export class BookScene {
     this.book.position.x = this.cur.x;
     this.book.rotation.y = this.cur.ry + this.mx * 0.15;
     this.book.rotation.x = this.cur.rx + this.my * 0.08;
-    this.book.position.y = this.reduced ? 0 : Math.sin(now / 1300) * 0.032;
+    this.book.position.y = (this.reduced ? 0 : Math.sin(now / 1300) * 0.028) + 0.1;
 
     if (this.particles && !this.reduced) {
       this.particles.rotation.y = now * 0.00003;
