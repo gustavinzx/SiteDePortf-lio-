@@ -100,7 +100,19 @@ export class GalleryUI {
     });
     canvas?.addEventListener('pointerup', (e) => {
       if (!downPos || this.isFallbackMode || !this.scene) return;
-      if (Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 10) return;
+      const dx = e.clientX - downPos[0];
+      const dy = e.clientY - downPos[1];
+      downPos = null;
+      // Arraste horizontal vira página (swipe)
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (this.currentSpread === 0 && dx < 0) {
+          this.goToSpread(1);
+        } else {
+          this.goToSpread(dx < 0 ? this.currentSpread + 1 : this.currentSpread - 1);
+        }
+        return;
+      }
+      if (Math.hypot(dx, dy) > 14) return;
       this.scene.handleCanvasClick(e.clientX, e.clientY);
     });
 

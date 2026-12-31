@@ -407,6 +407,7 @@ export class BookScene {
     this.my = 0;
     this.coverProg = 0;
     this.sheetProgs = [0, 0, 0, 0, 0, 0];
+    this.hoverSide = 0; // -1 = esquerda, +1 = direita, 0 = centro
     this.cur = { z: 9, x: -1.1, ry: -0.6, rx: 0.12 };
     this.disposed = false;
     this.textures = [];
@@ -1210,8 +1211,27 @@ export class BookScene {
     this._onMove = (e) => {
       this.mx = e.clientX / window.innerWidth - 0.5;
       this.my = e.clientY / window.innerHeight - 0.5;
+
+      if (this.spread === 0) {
+        this.hoverSide = 1;
+        this.canvas.style.cursor = 'pointer';
+        return;
+      }
+
       const hoverAction = this._checkHotspotAt(e.clientX, e.clientY);
-      this.canvas.style.cursor = hoverAction || this.spread === 0 ? 'pointer' : 'default';
+      if (hoverAction) {
+        this.hoverSide = 0;
+        this.canvas.style.cursor = 'pointer';
+      } else if (e.clientX > window.innerWidth * 0.65) {
+        this.hoverSide = 1;
+        this.canvas.style.cursor = 'pointer';
+      } else if (e.clientX < window.innerWidth * 0.35) {
+        this.hoverSide = -1;
+        this.canvas.style.cursor = 'pointer';
+      } else {
+        this.hoverSide = 0;
+        this.canvas.style.cursor = 'pointer';
+      }
     };
     window.addEventListener('resize', this._onResize);
     window.addEventListener('pointermove', this._onMove);
@@ -1235,7 +1255,8 @@ export class BookScene {
     }
 
     const cEase = easeInOutCubic(this.coverProg);
-    this.coverG.rotation.y = -cEase * Math.PI * 0.985;
+    const coverPeek = !this.reduced && this.spread === 0 && this.hoverSide === 1 ? 0.055 : 0;
+    this.coverG.rotation.y = -cEase * Math.PI * 0.985 - coverPeek;
     this.coverG.position.z = THREE.MathUtils.lerp(0.2, -0.18, cEase);
 
     this.sheets.forEach((sObj, i) => {
@@ -1247,7 +1268,15 @@ export class BookScene {
         this.sheetProgs[i] = target;
       }
 
-      const p = easeInOutCubic(this.sheetProgs[i]);
+      let p = easeInOutCubic(this.sheetProgs[i]);
+      // Levanta sutilmente a folha atual ao passar o mouse na borda direita/esquerda
+      if (!this.reduced && this.spread >= 1 && Math.abs(diff) <= 0.001) {
+        if (this.hoverSide === 1 && i === this.spread - 1 && this.spread < this.totalSpreads) {
+          p += 0.035;
+        } else if (this.hoverSide === -1 && i === this.spread - 2 && this.spread > 1) {
+          p -= 0.035;
+        }
+      }
       sObj.group.rotation.y = -p * (Math.PI * 0.985 - i * 0.008);
       sObj.group.position.z = THREE.MathUtils.lerp(0.14 - i * 0.024, -0.14 + i * 0.024, p);
       sObj.group.position.y = Math.sin(p * Math.PI) * 0.025;
