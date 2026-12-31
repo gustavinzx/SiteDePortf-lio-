@@ -50,6 +50,51 @@ function makeShadowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
+const EYE_VERTEX = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const EYE_FRAGMENT = `
+  uniform sampler2D uTexture;
+  uniform vec2 uLook;
+  uniform float uBlink;
+  uniform float uAspectScale;
+  varying vec2 vUv;
+
+  void main() {
+    // Ajusta proporção 16:9 -> moldura 1.512 (object-fit: cover)
+    vec2 uv = vUv;
+    uv.x = (uv.x - 0.5) * uAspectScale + 0.5;
+
+    // Centro aproximado da íris na foto capa-1024.webp
+    vec2 eyeCenter = vec2(0.585, 0.465);
+    vec2 d = (uv - eyeCenter) * vec2(1.45, 1.0);
+    float dist = length(d);
+
+    // Desloca apenas a região da íris/pupila suavemente
+    float irisMask = 1.0 - smoothstep(0.032, 0.082, dist);
+    vec2 sampleUv = uv - uLook * irisMask;
+
+    vec4 col = texture2D(uTexture, clamp(sampleUv, 0.002, 0.998));
+
+    // Pequeno reflexo luminoso acompanhando o olhar
+    vec2 glintPos = eyeCenter + uLook * 0.55 + vec2(-0.012, 0.014);
+    float glint = 1.0 - smoothstep(0.002, 0.011, length((uv - glintPos) * vec2(1.45, 1.0)));
+    col.rgb += vec3(1.0, 0.92, 0.96) * glint * 0.22 * irisMask;
+
+    // Piscada sutil natural na região do olho
+    float eyeBand = 1.0 - smoothstep(0.04, 0.095, dist);
+    float lid = smoothstep(0.0, 0.055 * (1.0 - uBlink) + 0.001, abs(uv.y - eyeCenter.y));
+    col.rgb = mix(col.rgb * 0.28, col.rgb, mix(1.0, lid, uBlink * eyeBand));
+
+    gl_FragColor = col;
+  }
+`;
+
 function easeInOutCubic(x) {
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 }
@@ -923,6 +968,28 @@ export class BookScene {
       cov.add(corner);
     });
 
+    // Plano animado do olho na capa (acompanha o olhar + piscada sutil)
+    if (imgs.capa) {
+      const eyeTex = new THREE.Texture(imgs.capa);
+      eyeTex.colorSpace = THREE.SRGBColorSpace;
+      eyeTex.needsUpdate = true;
+      this.textures.push(eyeTex);
+
+      this.eyeMat = new THREE.ShaderMaterial({
+        vertexShader: EYE_VERTEX,
+        fragmentShader: EYE_FRAGMENT,
+        uniforms: {
+          uTexture: { value: eyeTex },
+          uLook: { value: new THREE.Vector2(0, 0) },
+          uBlink: { value: 0 },
+          uAspectScale: { value: 1.512 / (imgs.capa.naturalWidth / imgs.capa.naturalHeight || 1.778) },
+        },
+      });
+      const eyeMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.629, 1.077), this.eyeMat);
+      eyeMesh.position.set(0, 0.227, 0.034);
+      cov.add(eyeMesh);
+    }
+
     this.coverG = new THREE.Group();
     this.coverG.position.z = 0.2;
     this.coverG.add(cov);
@@ -1154,6 +1221,23 @@ export class BookScene {
 
     if (this.particles && !this.reduced) {
       this.particles.rotation.y = now * 0.00003;
+    }
+
+    if (this.eyeMat) {
+      if (this.reduced) {
+        this.eyeMat.uniforms.uLook.value.set(0, 0);
+        this.eyeMat.uniforms.uBlink.value = 0;
+      } else {
+        const tSec = now * 0.001;
+        const lookX = this.mx * 0.018 + Math.sin(tSec * 0.95) * 0.007;
+        const lookY = -this.my * 0.012 + Math.cos(tSec * 0.72) * 0.004;
+        this.eyeMat.uniforms.uLook.value.set(lookX, lookY);
+
+        // Piscada rápida e natural a cada ~4.4 segundos
+        const cycle = tSec % 4.4;
+        const blink = cycle > 4.22 ? Math.sin(((cycle - 4.22) / 0.18) * Math.PI) : 0;
+        this.eyeMat.uniforms.uBlink.value = Math.max(0, blink);
+      }
     }
 
     this.camera.position.set(0, 0, this.cur.z);
