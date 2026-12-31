@@ -1,41 +1,4 @@
-const SPREAD_INFO = [
-  { label: '', hash: 'capa', actions: [] },
-  { label: 'Sobre mim & Casamento', hash: 'sobre', actions: [{ type: 'gallery', capId: 'casamento', text: 'Ver Casamento' }] },
-  {
-    label: 'Casamento & Retrato',
-    hash: 'casamento',
-    actions: [
-      { type: 'gallery', capId: 'casamento', text: 'Casamento (22)' },
-      { type: 'gallery', capId: 'retrato', text: 'Retrato (7)' },
-    ],
-  },
-  {
-    label: 'Retrato & Intervenção Cultural',
-    hash: 'intervencao',
-    actions: [
-      { type: 'gallery', capId: 'retrato', text: 'Retrato (7)' },
-      { type: 'gallery', capId: 'intervencao', text: 'Intervenção (17)' },
-    ],
-  },
-  {
-    label: 'Red Bull UnB & Meskla 2026',
-    hash: 'meskla',
-    actions: [
-      { type: 'gallery', capId: 'redbull', text: 'Red Bull UnB (7)' },
-      { type: 'gallery', capId: 'meskla', text: 'Meskla 2026 (28)' },
-    ],
-  },
-  {
-    label: 'Vídeos Real Time & Contato',
-    hash: 'videos',
-    actions: [{ type: 'videos', text: 'Assistir vídeos (9)' }],
-  },
-  {
-    label: 'Vamos conversar? — @pictures_gl',
-    hash: 'contato',
-    actions: [{ type: 'whatsapp', text: 'Falar no WhatsApp' }],
-  },
-];
+const TOTAL_SPREADS = 6;
 
 const HASH_TO_SPREAD = {
   capa: 0,
@@ -59,11 +22,8 @@ export class GalleryUI {
     this.openBtn = document.getElementById('open-book');
     this.prevBtn = document.getElementById('prev-page');
     this.nextBtn = document.getElementById('next-page');
-    this.labEl = document.getElementById('lab');
     this.waBtn = document.getElementById('wa-cta');
     this.flashEl = document.getElementById('flash');
-    this.spreadActionsEl = document.getElementById('spread-actions');
-    this.chapterDotsEl = document.getElementById('chapter-dots');
 
     this.lightboxEl = document.getElementById('photo-lightbox');
     this.lightboxImgEl = document.getElementById('lightbox-img');
@@ -81,7 +41,6 @@ export class GalleryUI {
 
     this.toggleModeBtn = document.getElementById('toggle-view-mode');
     this.toggleLowBtn = document.getElementById('toggle-low-mode');
-    this.semanticGalleryEl = document.getElementById('semantic-gallery');
 
     this.currentSpread = 0;
     this.activeGalleryPhotos = [];
@@ -89,45 +48,32 @@ export class GalleryUI {
     this.isFallbackMode = !this.scene;
     this.lastFocusedEl = null;
 
-    this._renderChapterDots();
     this._renderSemanticFallback();
     this._bindBookEvents();
     this._bindModalEvents();
     this._bindHashRouting();
-    this.updateSpreadUI(0);
+    this.updateSpreadUI(0, false);
   }
 
-  _renderChapterDots() {
-    if (!this.chapterDotsEl) return;
-    const labels = ['Capa', 'Sobre', 'Casamento', 'Intervenção', 'Meskla', 'Vídeos', 'Contato'];
-    this.chapterDotsEl.innerHTML = '';
-    labels.forEach((txt, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `dot-btn${idx === 0 ? ' is-active' : ''}`;
-      btn.textContent = txt;
-      btn.addEventListener('click', () => this.goToSpread(idx));
-      this.chapterDotsEl.appendChild(btn);
-    });
+  triggerFlash() {
+    if (!this.flashEl) return;
+    this.flashEl.classList.remove('go');
+    void this.flashEl.offsetWidth;
+    this.flashEl.classList.add('go');
   }
 
   goToSpread(n) {
     const prev = this.currentSpread;
-    const next = Math.max(0, Math.min(SPREAD_INFO.length - 1, n));
-    if (prev === 0 && next > 0 && this.flashEl) {
-      this.flashEl.classList.remove('go');
-      void this.flashEl.offsetWidth;
-      this.flashEl.classList.add('go');
-    }
+    const next = Math.max(0, Math.min(TOTAL_SPREADS, n));
+    if (prev === 0 && next > 0) this.triggerFlash();
     this.currentSpread = next;
-    this.scene?.setSpread(next);
-    this.updateSpreadUI(next);
+    this.scene?.setSpread(next, false);
+    this.updateSpreadUI(next, false);
   }
 
-  updateSpreadUI(s) {
+  updateSpreadUI(s, shouldFlash = false) {
+    if (shouldFlash) this.triggerFlash();
     this.currentSpread = s;
-    const info = SPREAD_INFO[s] || SPREAD_INFO[0];
-    const total = SPREAD_INFO.length - 1;
 
     if (this.openBtn) this.openBtn.hidden = s > 0;
     if (this.prevBtn) {
@@ -136,41 +82,10 @@ export class GalleryUI {
     }
     if (this.nextBtn) {
       this.nextBtn.hidden = s === 0;
-      this.nextBtn.disabled = s >= total;
-      this.nextBtn.textContent = s >= total ? 'Fim' : 'Próxima ›';
+      this.nextBtn.disabled = s >= TOTAL_SPREADS;
+      this.nextBtn.textContent = s >= TOTAL_SPREADS ? 'Fim' : 'Próxima ›';
     }
-    if (this.labEl) this.labEl.textContent = info.label;
-    if (this.waBtn) this.waBtn.hidden = s < total - 1;
-
-    if (this.chapterDotsEl) {
-      this.chapterDotsEl.querySelectorAll('.dot-btn').forEach((el, idx) => {
-        el.classList.toggle('is-active', idx === s);
-      });
-    }
-
-    if (this.spreadActionsEl) {
-      this.spreadActionsEl.innerHTML = '';
-      info.actions.forEach((act) => {
-        if (act.type === 'gallery') {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'book-btn ghost book-btn--sm';
-          b.textContent = act.text;
-          b.addEventListener('click', () => {
-            const cap = this.capitulos.find((c) => c.id === act.capId);
-            if (cap?.fotos?.length) this.openPhotoLightbox(cap.fotos, 0);
-          });
-          this.spreadActionsEl.appendChild(b);
-        } else if (act.type === 'videos') {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'book-btn ghost book-btn--sm';
-          b.textContent = act.text;
-          b.addEventListener('click', () => this.openVideoModal(this.videos[0]));
-          this.spreadActionsEl.appendChild(b);
-        }
-      });
-    }
+    if (this.waBtn) this.waBtn.hidden = s < TOTAL_SPREADS - 1;
   }
 
   _bindBookEvents() {
@@ -184,13 +99,9 @@ export class GalleryUI {
       downPos = [e.clientX, e.clientY];
     });
     canvas?.addEventListener('pointerup', (e) => {
-      if (!downPos || this.isFallbackMode) return;
+      if (!downPos || this.isFallbackMode || !this.scene) return;
       if (Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 10) return;
-      if (this.currentSpread === 0) {
-        this.goToSpread(1);
-      } else {
-        this.goToSpread(e.clientX > window.innerWidth / 2 ? this.currentSpread + 1 : this.currentSpread - 1);
-      }
+      this.scene.handleCanvasClick(e.clientX, e.clientY);
     });
 
     window.addEventListener('keydown', (e) => {
@@ -232,6 +143,16 @@ export class GalleryUI {
     }
   }
 
+  openGalleryById(capId, startIndex = 0) {
+    const cap = this.capitulos.find((c) => c.id === capId);
+    if (cap?.fotos?.length) this.openPhotoLightbox(cap.fotos, startIndex);
+  }
+
+  openVideoByIndex(index = 0) {
+    const vid = this.videos[index] || this.videos[0];
+    if (vid) this.openVideoModal(vid);
+  }
+
   openPhotoLightbox(photos, startIndex = 0) {
     if (!this.lightboxEl || !photos?.length) return;
     this.lastFocusedEl = document.activeElement;
@@ -270,7 +191,10 @@ export class GalleryUI {
   openVideoModal(video) {
     if (!this.videoModalEl || !video) return;
     this.lastFocusedEl = document.activeElement;
-    this._setActiveVideo(video);
+    this.videoTitleEl.textContent = video.titulo;
+    this.videoDescEl.textContent = video.descricao || '';
+    this.videoPlayerEl.poster = video.poster?.w1024 || video.poster?.w512 || '';
+    this.videoPlayerEl.src = video.src;
     if (this.videoPillsEl) {
       this.videoPillsEl.innerHTML = '';
       this.videos.forEach((v) => {
@@ -284,13 +208,6 @@ export class GalleryUI {
     }
     this.videoModalEl.hidden = false;
     this.videoCloseBtn?.focus();
-  }
-
-  _setActiveVideo(video) {
-    this.videoTitleEl.textContent = video.titulo;
-    this.videoDescEl.textContent = video.descricao || '';
-    this.videoPlayerEl.poster = video.poster?.w1024 || video.poster?.w512 || '';
-    this.videoPlayerEl.src = video.src;
   }
 
   closeVideoModal() {

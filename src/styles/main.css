@@ -48,18 +48,6 @@ body.mode-fallback {
   z-index: 1;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--lilac);
@@ -124,7 +112,7 @@ a:focus-visible {
   opacity: 0.78;
 }
 
-/* ===== TOPO & BARRA DO LIVRO ===== */
+/* ===== UI LIMPA (SEM POLUIÇÃO) ===== */
 .ui {
   position: fixed;
   z-index: 10;
@@ -153,17 +141,16 @@ a:focus-visible {
   top: calc(18px + env(safe-area-inset-top, 0px));
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
 #bar {
   left: 0;
   right: 0;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 0 16px;
   pointer-events: none;
 }
@@ -172,45 +159,10 @@ a:focus-visible {
   pointer-events: auto;
 }
 
-#lab {
-  font-style: italic;
-  opacity: 0.88;
-  font-size: 1.15rem;
-  min-height: 1.5em;
-  text-align: center;
-  pointer-events: none;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-}
-
 .row {
   display: flex;
   gap: 10px;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.chapter-dots {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.dot-btn {
-  padding: 4px 10px;
-  font-size: 0.82rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(20, 11, 28, 0.55);
-  color: rgba(244, 236, 246, 0.75);
-  cursor: pointer;
-}
-
-.dot-btn.is-active {
-  background: rgba(229, 107, 157, 0.28);
-  border-color: var(--rose);
-  color: #fff;
 }
 
 button.book-btn,
@@ -219,8 +171,8 @@ a.book-btn {
   color: #2a0f1e;
   border: 0;
   border-radius: 999px;
-  font: 600 1.02rem var(--font-body);
-  padding: 10px 22px;
+  font: 600 1.05rem var(--font-body);
+  padding: 11px 24px;
   cursor: pointer;
   text-decoration: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
@@ -233,16 +185,16 @@ a.book-btn:hover {
 
 button.ghost,
 a.ghost {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--paper);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   backdrop-filter: blur(8px);
 }
 
 button.book-btn--sm,
 a.book-btn--sm {
   padding: 7px 14px;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
 }
 
 button.book-btn:disabled {
@@ -253,7 +205,7 @@ button.book-btn:disabled {
 
 #open-book {
   font-size: 1.2rem;
-  padding: 14px 32px;
+  padding: 14px 34px;
   animation: pulse 2.2s ease-in-out infinite;
 }
 
@@ -393,6 +345,22 @@ button.book-btn:disabled {
   gap: 6px;
 }
 
+.dot-btn {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(20, 11, 28, 0.65);
+  color: rgba(244, 236, 246, 0.8);
+  cursor: pointer;
+}
+
+.dot-btn.is-active {
+  background: rgba(229, 107, 157, 0.3);
+  border-color: var(--rose);
+  color: #fff;
+}
+
 /* ===== FALLBACK SEMÂNTICO / MODO LISTA 2D ===== */
 .semantic-gallery {
   position: relative;
@@ -442,17 +410,6 @@ body.mode-3d .semantic-gallery {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-}
-
-@media (max-width: 680px) {
-  .top-actions {
-    top: auto;
-    bottom: 130px;
-    right: 12px;
-  }
-  .chapter-dots {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

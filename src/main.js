@@ -33,7 +33,9 @@ function bootstrap() {
       videos: VIDEOS,
       capacidade,
       onProgress: (pct) => updateLoadingProgress(pct),
-      onSpreadChange: (s) => ui?.updateSpreadUI(s),
+      onSpreadChange: (s, shouldFlash) => ui?.updateSpreadUI(s, shouldFlash),
+      onOpenGallery: (capId, idx) => ui?.openGalleryById(capId, idx),
+      onOpenVideo: (idx) => ui?.openVideoByIndex(idx),
     });
   } else {
     document.body.classList.add('mode-fallback');
