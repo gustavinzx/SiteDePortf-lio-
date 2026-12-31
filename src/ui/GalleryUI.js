@@ -196,6 +196,8 @@ export class GalleryUI {
     });
 
     window.addEventListener('keydown', (e) => {
+      const loader = document.getElementById('loading-screen');
+      if (loader && !loader.classList.contains('is-hidden')) return;
       if (!this.lightboxEl.hidden) {
         if (e.key === 'Escape') this.closePhotoLightbox();
         if (e.key === 'ArrowLeft') this.stepLightbox(-1);
