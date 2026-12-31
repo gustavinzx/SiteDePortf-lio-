@@ -1,4 +1,5 @@
 import './styles/main.css';
+import { AmbientMusic } from './audio/AmbientMusic.js';
 import { CAPITULOS, PERFIL, VIDEOS } from './data/conteudo.js';
 import { BookScene, detectarCapacidadeWebGL } from './scene/BookScene.js';
 import { GalleryUI } from './ui/GalleryUI.js';
@@ -24,14 +25,30 @@ function bootstrap() {
   const canvas = document.getElementById('webgl-canvas');
   const capacidade = detectarCapacidadeWebGL();
 
-  // Áudio desativado (sem melodia nem som de folha)
-  const music = {
-    enabled: false,
-    playing: false,
-    tryStart() {},
-    playPageTurn() {},
-    toggle() { return false; },
+  const soundBars = document.getElementById('sound-bars');
+  const soundLabel = document.getElementById('sound-label');
+  const soundBtn = document.getElementById('sound-toggle');
+
+  const music = new AmbientMusic({
+    onStateChange: (isPlaying) => {
+      soundBars?.classList.toggle('is-playing', isPlaying);
+      if (soundLabel) soundLabel.textContent = isPlaying ? 'Som' : 'Mudo';
+      soundBtn?.setAttribute('aria-pressed', String(isPlaying));
+    },
+  });
+
+  // Inicia música suave de fundo na primeira interação do usuário
+  const unlockOnce = () => {
+    if (music.enabled && !music.playing) {
+      music.tryStart();
+    }
+    if (music.playing) {
+      window.removeEventListener('pointerdown', unlockOnce);
+      window.removeEventListener('keydown', unlockOnce);
+    }
   };
+  window.addEventListener('pointerdown', unlockOnce, { passive: true });
+  window.addEventListener('keydown', unlockOnce, { passive: true });
 
   let scene = null;
   let ui = null;

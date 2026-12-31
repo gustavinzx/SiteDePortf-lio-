@@ -25,47 +25,42 @@ const NOTE_FREQ = {
   A5: 880.0,
 };
 
-// Progressão cinematográfica emotiva (estilo piano minimalista: Fmaj9 -> C/E -> Dm9 -> Bbmaj7)
+// Progressão suave e acolhedora (Fmaj9 -> Cmaj7 -> Am9 -> Bbmaj7) em tessitura média-suave
 const PROGRESSION = [
   {
-    pad: ['F3', 'A3', 'C4', 'E4'],
+    pad: ['F3', 'A3', 'C4', 'G4'],
     melody: [
-      { note: 'F4', beat: 0, vel: 0.55 },
-      { note: 'C5', beat: 0.75, vel: 0.62 },
-      { note: 'A4', beat: 1.5, vel: 0.5 },
-      { note: 'G4', beat: 2.25, vel: 0.68 },
-      { note: 'A4', beat: 3.0, vel: 0.54 },
-      { note: 'C5', beat: 3.5, vel: 0.48 },
+      { note: 'A4', beat: 0, vel: 0.45 },
+      { note: 'C5', beat: 1.0, vel: 0.48 },
+      { note: 'G4', beat: 2.0, vel: 0.42 },
+      { note: 'A4', beat: 3.0, vel: 0.4 },
     ],
   },
   {
-    pad: ['E3', 'G3', 'C4', 'E4'],
+    pad: ['E3', 'G3', 'C4', 'D4'],
     melody: [
-      { note: 'E4', beat: 0, vel: 0.52 },
-      { note: 'G4', beat: 0.75, vel: 0.58 },
-      { note: 'C5', beat: 1.5, vel: 0.66 },
-      { note: 'E5', beat: 2.25, vel: 0.72 },
-      { note: 'D5', beat: 3.25, vel: 0.56 },
+      { note: 'G4', beat: 0, vel: 0.45 },
+      { note: 'D5', beat: 1.0, vel: 0.46 },
+      { note: 'C5', beat: 2.25, vel: 0.44 },
+      { note: 'G4', beat: 3.25, vel: 0.38 },
     ],
   },
   {
-    pad: ['D3', 'A3', 'D4', 'F4'],
+    pad: ['D3', 'A3', 'C4', 'E4'],
     melody: [
-      { note: 'D4', beat: 0, vel: 0.56 },
-      { note: 'A4', beat: 0.75, vel: 0.6 },
-      { note: 'F5', beat: 1.5, vel: 0.7 },
-      { note: 'E5', beat: 2.5, vel: 0.62 },
-      { note: 'C5', beat: 3.25, vel: 0.52 },
+      { note: 'A4', beat: 0, vel: 0.44 },
+      { note: 'C5', beat: 1.25, vel: 0.46 },
+      { note: 'E4', beat: 2.5, vel: 0.4 },
+      { note: 'G4', beat: 3.25, vel: 0.38 },
     ],
   },
   {
-    pad: ['Bb2', 'F3', 'Bb3', 'D4'],
+    pad: ['Bb2', 'F3', 'A3', 'D4'],
     melody: [
-      { note: 'Bb3', beat: 0, vel: 0.54 },
-      { note: 'F4', beat: 0.75, vel: 0.58 },
-      { note: 'D5', beat: 1.5, vel: 0.68 },
-      { note: 'C5', beat: 2.5, vel: 0.6 },
-      { note: 'A4', beat: 3.25, vel: 0.5 },
+      { note: 'F4', beat: 0, vel: 0.44 },
+      { note: 'A4', beat: 1.0, vel: 0.46 },
+      { note: 'D5', beat: 2.0, vel: 0.45 },
+      { note: 'C5', beat: 3.0, vel: 0.4 },
     ],
   },
 ];
@@ -85,7 +80,7 @@ export class AmbientMusic {
     this.timerId = null;
     this.onStateChange = onStateChange;
 
-    this.beatSec = 60 / 66; // 66 BPM — calmo, íntimo e contemplativo
+    this.beatSec = 60 / 54; // 54 BPM — calmo e suave
     this.barSec = this.beatSec * 4;
     this.noiseBuffer = null;
   }
@@ -110,8 +105,12 @@ export class AmbientMusic {
     return buf;
   }
 
-  // Som tátil realista de folha de papel couché/algodão sendo virada
+  // Som de folha desativado
   playPageTurn() {
+    return;
+  }
+
+  _unusedPlayPageTurn() {
     if (!this.enabled) return;
     this._initContext();
     if (!this.ctx) return;
@@ -243,16 +242,18 @@ export class AmbientMusic {
     env.gain.exponentialRampToValueAtTime(peak * 0.42, startTime + 0.45);
     env.gain.exponentialRampToValueAtTime(0.0001, startTime + 3.4);
 
-    // Fundamental + 2º harmônico suave para timbre de piano feltro
+    // Fundamental suave + sub-oitava quente (sem harmônico agudo estridente)
     const osc1 = this.ctx.createOscillator();
     osc1.type = 'sine';
     osc1.frequency.setValueAtTime(freq, startTime);
 
     const osc2 = this.ctx.createOscillator();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(freq * 2, startTime);
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(freq * 0.5, startTime);
     const osc2Gain = this.ctx.createGain();
-    osc2Gain.gain.value = 0.14;
+    osc2Gain.gain.value = 0.22;
+
+    filter.frequency.setValueAtTime(780, startTime);
 
     osc1.connect(filter);
     osc2.connect(osc2Gain);
@@ -329,7 +330,7 @@ export class AmbientMusic {
 
     if (!this.playing) {
       this.playing = true;
-      const targetVol = this.ducked ? 0.0001 : 0.75;
+      const targetVol = this.ducked ? 0.0001 : 0.45;
       this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
       this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
       this.masterGain.gain.linearRampToValueAtTime(targetVol, this.ctx.currentTime + 1.8);
