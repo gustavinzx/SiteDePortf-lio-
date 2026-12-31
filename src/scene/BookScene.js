@@ -871,13 +871,17 @@ export class BookScene {
     this.cur.rx += (trx - this.cur.rx) * k;
 
     this.ang.c += ((o ? -Math.PI * 0.985 : 0) - this.ang.c) * k * 1.1;
+    const cProg = Math.abs(this.ang.c) / Math.PI;
     this.coverG.rotation.y = this.ang.c;
+    this.coverG.position.z = THREE.MathUtils.lerp(0.2, -0.18, cProg);
 
     this.sheets.forEach((g, i) => {
-      const target = this.spread >= i + 2 ? -(Math.PI * 0.985 - i * 0.01) : 0;
+      const target = this.spread >= i + 2 ? -(Math.PI * 0.985 - i * 0.008) : 0;
       this.ang.s[i] += (target - this.ang.s[i]) * k * 1.1;
+      const p = Math.abs(this.ang.s[i]) / Math.PI;
       g.rotation.y = this.ang.s[i];
-      g.position.y = Math.sin((Math.abs(this.ang.s[i]) / Math.PI) * Math.PI) * 0.022;
+      g.position.z = THREE.MathUtils.lerp(0.14 - i * 0.024, -0.14 + i * 0.024, p);
+      g.position.y = Math.sin(p * Math.PI) * 0.022;
     });
 
     this.book.position.x = this.cur.x;
