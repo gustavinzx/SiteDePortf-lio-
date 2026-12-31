@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-const PAPER = '#f8f2ea';
+const PAPER = '#faf6ef';
 const W = 1200;
 const H = 1640;
 const TEX_SCALE = 1.5; // 1800 x 2460 px por página para nitidez máxima
@@ -55,58 +55,6 @@ function makeShadowTexture() {
   g.fillRect(0, 0, 256, 256);
   return new THREE.CanvasTexture(c);
 }
-
-const EYE_VERTEX = `
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-const EYE_FRAGMENT = `
-  uniform sampler2D uTexture;
-  uniform vec2 uLook;
-  uniform float uBlink;
-  uniform float uPulse;
-  uniform float uAspectScale;
-  varying vec2 vUv;
-
-  void main() {
-    // Ajusta proporção 16:9 -> moldura 1.512 (object-fit: cover)
-    vec2 uv = vUv;
-    uv.x = (uv.x - 0.5) * uAspectScale + 0.5;
-
-    // Centro da íris na foto capa-1024.webp
-    vec2 eyeCenter = vec2(0.585, 0.465);
-    vec2 d = (uv - eyeCenter) * vec2(1.42, 1.0);
-    float dist = length(d);
-
-    // Movimento nítido e orgânico da íris/pupila
-    float irisMask = 1.0 - smoothstep(0.038, 0.105, dist);
-    vec2 sampleUv = uv - uLook * irisMask;
-
-    vec4 col = texture2D(uTexture, clamp(sampleUv, 0.002, 0.998));
-
-    // Brilho especular na íris acompanhando o olhar
-    vec2 glintPos = eyeCenter + uLook * 0.7 + vec2(-0.014, 0.016);
-    float glint = 1.0 - smoothstep(0.003, 0.015, length((uv - glintPos) * vec2(1.42, 1.0)));
-    col.rgb += vec3(1.0, 0.92, 0.96) * glint * 0.32 * irisMask;
-
-    // Piscada visível e natural com pálpebra fechando suavemente
-    float eyeArea = 1.0 - smoothstep(0.055, 0.125, dist);
-    float lidGap = mix(0.09, 0.002, uBlink);
-    float isLid = 1.0 - smoothstep(lidGap * 0.55, lidGap, abs(uv.y - eyeCenter.y));
-    vec3 lidColor = vec3(0.36, 0.18, 0.17) + vec3(0.14, 0.06, 0.08) * (1.0 - abs(uv.y - eyeCenter.y) * 10.0);
-    col.rgb = mix(col.rgb, lidColor, isLid * uBlink * eyeArea * 0.94);
-
-    // Luz vermelha pulsante no corpo escuro da câmera (lado direito)
-    float camGlow = smoothstep(0.52, 0.98, uv.x) * smoothstep(0.0, 0.6, 1.0 - uv.y);
-    col.rgb += vec3(0.28, 0.03, 0.07) * camGlow * uPulse;
-
-    gl_FragColor = col;
-  }
-`;
 
 function makePageEdgesTexture() {
   const c = document.createElement('canvas');
@@ -331,12 +279,12 @@ function drawImageCard(
   if (label && !polaroid) {
     const bar = g.createLinearGradient(0, y + h - 84, 0, y + h);
     bar.addColorStop(0, 'rgba(20, 11, 28, 0)');
-    bar.addColorStop(1, 'rgba(20, 11, 28, 0.84)');
+    bar.addColorStop(1, 'rgba(20, 11, 28, 0.86)');
     g.fillStyle = bar;
     g.fillRect(x, y + h - 84, w, 84);
 
     g.fillStyle = 'rgba(255, 255, 255, 0.97)';
-    g.font = 'italic 32px "EB Garamond", Georgia, serif';
+    g.font = 'italic 30px "Lora", Georgia, serif';
     g.textAlign = 'center';
     g.fillText(label, x + w / 2, y + h - 22);
   }
@@ -344,7 +292,7 @@ function drawImageCard(
 
   if (label && polaroid) {
     g.fillStyle = '#3a2a48';
-    g.font = 'italic 32px "EB Garamond", Georgia, serif';
+    g.font = 'italic 29px "Lora", Georgia, serif';
     g.textAlign = 'center';
     g.fillText(label, x + w / 2, y + h + 34);
   }
@@ -498,6 +446,7 @@ export class BookScene {
           document.fonts.load('italic 400 64px "Instrument Serif"'),
           document.fonts.load('600 24px "Plus Jakarta Sans"'),
           document.fonts.load('400 30px "Lora"'),
+          document.fonts.load('500 20px "IBM Plex Mono"'),
         ]),
         new Promise((r) => setTimeout(r, 1400)),
       ]);
@@ -565,116 +514,154 @@ export class BookScene {
 
     const tex = {};
 
-    // CAPA EXTERNA
+    // CAPA EXTERNA EDITORIAL DE LUXO
     {
       const [c, g] = createCanvas();
-      const gr = g.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.5, H * 0.72);
-      gr.addColorStop(0, '#4c2069');
-      gr.addColorStop(0.55, '#2b133f');
-      gr.addColorStop(1, '#160822');
+      const gr = g.createRadialGradient(W * 0.5, H * 0.4, 40, W * 0.5, H * 0.5, H * 0.76);
+      gr.addColorStop(0, '#3a1654');
+      gr.addColorStop(0.55, '#210b33');
+      gr.addColorStop(1, '#11041c');
       g.fillStyle = gr;
       g.fillRect(0, 0, W, H);
 
-      g.strokeStyle = 'rgba(240, 179, 207, 0.78)';
-      g.lineWidth = 3.5;
-      g.strokeRect(52, 52, W - 104, H - 104);
-      g.strokeStyle = 'rgba(240, 179, 207, 0.36)';
-      g.lineWidth = 2;
+      // Textura finíssima de linho na capa dura
+      g.strokeStyle = 'rgba(255, 255, 255, 0.018)';
+      g.lineWidth = 1;
+      for (let ly = 0; ly < H; ly += 6) {
+        g.beginPath();
+        g.moveTo(0, ly);
+        g.lineTo(W, ly);
+        g.stroke();
+      }
+
+      // Moldura dupla foil rosé-champagne
+      g.strokeStyle = 'rgba(245, 208, 197, 0.68)';
+      g.lineWidth = 3;
+      g.strokeRect(54, 54, W - 108, H - 108);
+      g.strokeStyle = 'rgba(244, 114, 182, 0.32)';
+      g.lineWidth = 1.5;
       g.strokeRect(72, 72, W - 144, H - 144);
 
-      g.strokeStyle = '#f8cfe2';
-      g.lineWidth = 4.5;
+      g.strokeStyle = '#f5d0c5';
+      g.lineWidth = 4;
       [
-        [52, 52, 1, 1],
-        [W - 52, 52, -1, 1],
-        [52, H - 52, 1, -1],
-        [W - 52, H - 52, -1, -1],
+        [54, 54, 1, 1],
+        [W - 54, 54, -1, 1],
+        [54, H - 54, 1, -1],
+        [W - 54, H - 54, -1, -1],
       ].forEach(([cx, cy, dx, dy]) => {
         g.beginPath();
-        g.moveTo(cx, cy + dy * 48);
+        g.moveTo(cx, cy + dy * 46);
         g.lineTo(cx, cy);
-        g.lineTo(cx + dx * 48, cy);
+        g.lineTo(cx + dx * 46, cy);
         g.stroke();
       });
 
-      g.fillStyle = 'rgba(247, 205, 224, 0.88)';
+      g.fillStyle = 'rgba(245, 208, 197, 0.85)';
       g.textAlign = 'center';
-      g.font = '600 20px "Plus Jakarta Sans", sans-serif';
-      g.fillText('FOTOGRAFIA & AUDIOVISUAL • BRASÍLIA, DF', W / 2, 148);
+      g.font = '500 20px "IBM Plex Mono", monospace';
+      g.fillText('FOTOGRAFIA & AUDIOVISUAL  ·  BRASÍLIA, DF', W / 2, 152);
 
-      g.fillStyle = '#fae0ec';
-      g.font = '175px "Great Vibes", cursive';
-      g.fillText('Giovanna Lobo', W / 2, 340);
+      g.save();
+      g.shadowColor = 'rgba(244, 114, 182, 0.38)';
+      g.shadowBlur = 24;
+      g.fillStyle = '#fdf0f6';
+      g.font = '178px "Great Vibes", cursive';
+      g.fillText('Giovanna Lobo', W / 2, 342);
+      g.restore();
 
       drawImageCard(g, imgs.capa, 175, 415, W - 350, 570, { darkMat: true });
+      // Fio dourado ao redor da janela do vídeo da capa
+      g.strokeStyle = 'rgba(245, 208, 197, 0.52)';
+      g.lineWidth = 2;
+      g.strokeRect(171, 411, W - 342, 578);
 
       if (imgs.cameraGlass && imgs.cameraGlass.naturalWidth > 0) {
         g.save();
-        g.globalAlpha = 0.94;
-        g.drawImage(imgs.cameraGlass, W / 2 - 96, 1030, 192, 192);
+        g.globalAlpha = 0.92;
+        g.drawImage(imgs.cameraGlass, W / 2 - 90, 1038, 180, 180);
         g.restore();
       }
 
-      g.fillStyle = '#f0dcf8';
-      g.font = 'italic 36px "Lora", Georgia, serif';
+      g.fillStyle = '#f5e8fa';
+      g.font = 'italic 35px "Lora", Georgia, serif';
       g.fillText('“Transformando visões em realidade.”', W / 2, 1340);
 
-      g.fillStyle = 'rgba(240, 179, 207, 0.72)';
-      g.font = '600 22px "Plus Jakarta Sans", sans-serif';
-      g.fillText('EDIÇÃO DE PORTFÓLIO', W / 2, 1440);
+      g.fillStyle = 'rgba(245, 208, 197, 0.72)';
+      g.font = '500 20px "IBM Plex Mono", monospace';
+      g.fillText('EDIÇÃO MONOGRÁFICA  ·  2026', W / 2, 1445);
       tex.cover = makeTexture(c, this.maxAniso);
     }
 
-    // GUARDA DA CAPA (PÁGINA ESQUERDA AO ABRIR O LIVRO — NUNCA MAIS FICA BRANCA!)
+    // GUARDA DA CAPA (SUMÁRIO MONOGRÁFICO EDITORIAL)
     {
       const [c, g] = createCanvas();
       const gr = g.createRadialGradient(W * 0.5, H * 0.5, 40, W * 0.5, H * 0.5, H * 0.75);
-      gr.addColorStop(0, '#321647');
-      gr.addColorStop(1, '#1c0b2b');
+      gr.addColorStop(0, '#2a113e');
+      gr.addColorStop(1, '#160724');
       g.fillStyle = gr;
       g.fillRect(0, 0, W, H);
 
-      g.strokeStyle = 'rgba(240, 179, 207, 0.48)';
-      g.lineWidth = 2.5;
-      g.strokeRect(56, 56, W - 112, H - 112);
+      g.strokeStyle = 'rgba(245, 208, 197, 0.36)';
+      g.lineWidth = 2;
+      g.strokeRect(58, 58, W - 116, H - 116);
 
-      g.fillStyle = '#f7cde0';
+      g.fillStyle = '#fde6f0';
       g.textAlign = 'center';
-      g.font = 'italic 400 96px "Instrument Serif", Georgia, serif';
-      g.fillText('Sumário', W / 2, 230);
+      g.font = 'italic 400 104px "Instrument Serif", Georgia, serif';
+      g.fillText('Índice', W / 2, 225);
 
-      g.fillStyle = 'rgba(240, 179, 207, 0.8)';
-      g.font = '600 20px "Plus Jakarta Sans", sans-serif';
-      g.fillText('EXPOSIÇÃO FOTOGRÁFICA & AUDIOVISUAL', W / 2, 290);
+      g.fillStyle = 'rgba(245, 208, 197, 0.78)';
+      g.font = '500 19px "IBM Plex Mono", monospace';
+      g.fillText('ACERVO FOTOGRÁFICO & AUDIOVISUAL', W / 2, 282);
 
-      drawOrnamentDivider(g, 335);
+      drawOrnamentDivider(g, 330);
 
       const sumario = [
-        '01 • Sobre Mim & Trajetória',
-        '02 • Casamento (22 fotografias)',
-        '03 • Retrato (7 fotografias)',
-        '04 • Intervenção Cultural (17 fotografias)',
-        '05 • Red Bull UnB (7 fotografias)',
-        '06 • Meskla 2026 (28 fotografias)',
-        '07 • Cobertura Real Time & Vídeos (9 filmes)',
-        '08 • Vamos Conversar? (Contato)',
+        ['01', 'Sobre Mim & Trajetória', 'Perfil'],
+        ['02', 'Casamento', '20 obras'],
+        ['03', 'Retrato', '07 obras'],
+        ['04', 'Intervenção Cultural', '17 obras'],
+        ['05', 'Red Bull UnB', '07 obras'],
+        ['06', 'Meskla 2026', '28 obras'],
+        ['07', 'Real Time & Vídeos', '09 filmes'],
+        ['08', 'Vamos Conversar?', 'Contato'],
       ];
-      g.fillStyle = '#f4ecf6';
-      g.font = '34px "EB Garamond", Georgia, serif';
-      sumario.forEach((item, idx) => {
-        g.fillText(item, W / 2, 445 + idx * 82);
+      sumario.forEach(([num, tit, meta], idx) => {
+        const rowY = 440 + idx * 84;
+        g.textAlign = 'left';
+        g.fillStyle = '#f472b6';
+        g.font = '500 24px "IBM Plex Mono", monospace';
+        g.fillText(num, 130, rowY);
+
+        g.fillStyle = '#faf5fb';
+        g.font = '400 34px "Lora", Georgia, serif';
+        g.fillText(tit, 200, rowY);
+
+        g.textAlign = 'right';
+        g.fillStyle = 'rgba(245, 208, 197, 0.72)';
+        g.font = 'italic 26px "Lora", Georgia, serif';
+        g.fillText(meta, W - 130, rowY);
+
+        g.strokeStyle = 'rgba(245, 208, 197, 0.12)';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(130, rowY + 24);
+        g.lineTo(W - 130, rowY + 24);
+        g.stroke();
       });
 
       if (imgs.cameraGlass && imgs.cameraGlass.naturalWidth > 0) {
         g.save();
-        g.globalAlpha = 0.72;
-        g.drawImage(imgs.cameraGlass, W / 2 - 70, 1140, 140, 140);
+        g.globalAlpha = 0.78;
+        g.drawImage(imgs.cameraGlass, W / 2 - 68, 1155, 136, 136);
         g.restore();
       }
 
-      g.fillStyle = 'rgba(240, 179, 207, 0.75)';
-      g.font = 'italic 30px "EB Garamond", Georgia, serif';
-      g.fillText('Clique em qualquer foto para ampliar • Use ‹ › para folhear', W / 2, 1390);
+      g.textAlign = 'center';
+      g.fillStyle = 'rgba(245, 208, 197, 0.75)';
+      g.font = 'italic 28px "Lora", Georgia, serif';
+      g.fillText('Toque em qualquer obra para ampliar ou na página para ler', W / 2, 1395);
       tex.insideCover = makeTexture(c, this.maxAniso);
     }
 
@@ -698,39 +685,39 @@ export class BookScene {
       g.arc(325, 286, 7, 0, Math.PI * 2);
       g.fill();
       g.fillStyle = '#ffffff';
-      g.font = '600 18px "Bodoni Moda", Georgia, serif';
+      g.font = '500 17px "IBM Plex Mono", monospace';
       g.textAlign = 'left';
       g.fillText('REC', 340, 292);
       g.restore();
 
       g.fillStyle = '#3a2a48';
       g.textAlign = 'center';
-      g.font = '36px "EB Garamond", Georgia, serif';
+      g.font = '32px "Lora", Georgia, serif';
       let y = wrapText(
         g,
         'Giovanna Lobo Caridade, fotógrafa e produtora audiovisual em Brasília-DF. Técnica em Áudio e Vídeo pelo IFB, graduanda em Comunicação Social – Audiovisual pela UnB e membro da Pupila Audiovisual (Empresa Júnior da UnB).',
         W / 2,
         780,
         960,
-        50
+        48
       );
 
       y = wrapText(
         g,
         'Atua em casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.',
         W / 2,
-        y + 72,
+        y + 68,
         940,
-        50
+        48
       );
 
-      drawPill(g, 'IFB • Áudio e Vídeo', 280, y + 98);
-      drawPill(g, 'UnB • Audiovisual', 610, y + 98);
-      drawPill(g, 'Pupila Audiovisual', 935, y + 98);
+      drawPill(g, 'IFB • Áudio e Vídeo', 265, y + 98);
+      drawPill(g, 'UnB • Audiovisual', 605, y + 98);
+      drawPill(g, 'Pupila Audiovisual', 940, y + 98);
 
-      g.fillStyle = '#c95688';
-      g.font = 'italic 40px "EB Garamond", Georgia, serif';
-      wrapText(g, '“Cada clique é uma escolha intencional para contar uma história autêntica.”', W / 2, y + 190, 940, 52);
+      g.fillStyle = '#b8467a';
+      g.font = 'italic 35px "Lora", Georgia, serif';
+      wrapText(g, '“Cada clique é uma escolha intencional para contar uma história autêntica.”', W / 2, y + 188, 940, 50);
 
       g.fillStyle = '#2a1538';
       g.font = '104px "Great Vibes", cursive';
@@ -742,10 +729,10 @@ export class BookScene {
     {
       const [c, g] = createCanvas();
       drawPaper(g, '02', 'CAPÍTULO I • CASAMENTO');
-      drawImageCard(g, imgs.cas0, 108, 132, W - 216, 1010, { polaroid: true, label: 'Toque para abrir as 22 fotos' });
+      drawImageCard(g, imgs.cas0, 108, 132, W - 216, 1010, { polaroid: true, label: `Toque para abrir as ${cas.length} fotos` });
       this._registerHotspot('s0b', 108, 132, W - 216, 1010, { type: 'gallery', capId: 'casamento', index: 0 });
       drawTitle(g, 'Casamento', 1315, 84);
-      drawCaption(g, 'Cerimônia, emoção e luz afetiva • 22 fotografias', 1385);
+      drawCaption(g, `Cerimônia, emoção e luz afetiva • ${cas.length} fotografias`, 1385);
       drawOrnamentDivider(g, 1440);
       tex.s0b = makeTexture(c, this.maxAniso);
     }
@@ -867,7 +854,7 @@ export class BookScene {
 
       g.fillStyle = '#3a2a48';
       g.textAlign = 'center';
-      g.font = '32px "EB Garamond", Georgia, serif';
+      g.font = '29px "Lora", Georgia, serif';
       wrapText(
         g,
         '• I RELtratos — 50 anos do IREL/UnB (2026): cobertura real time oficial do evento acadêmico.',
@@ -911,7 +898,7 @@ export class BookScene {
       drawCaption(g, 'Toque em qualquer vídeo para assistir com áudio', 1315);
       g.fillStyle = '#4a245c';
       g.textAlign = 'center';
-      g.font = 'italic 27px "EB Garamond", Georgia, serif';
+      g.font = 'italic 25px "Lora", Georgia, serif';
       wrapText(
         g,
         'Trabalhos Acadêmicos: Vinhetas de Formatura • Vídeoclipe • Curta Metragem “Fico porque te amo” • Curta Ensaio',
@@ -932,14 +919,14 @@ export class BookScene {
 
       g.fillStyle = '#3a2a48';
       g.textAlign = 'center';
-      g.font = '38px "EB Garamond", Georgia, serif';
+      g.font = '34px "Lora", Georgia, serif';
       wrapText(
         g,
         'Disponível para casamentos, ensaios, cobertura real time, eventos culturais, corporativos e esportivos em Brasília e região.',
         W / 2,
         430,
         860,
-        54
+        52
       );
 
       drawPill(g, 'WhatsApp • +55 61 99408-8137', W / 2, 660, 660);
@@ -966,8 +953,8 @@ export class BookScene {
       drawOrnamentDivider(g, H / 2 - 165);
       g.fillStyle = '#3a2a48';
       g.textAlign = 'center';
-      g.font = 'italic 48px "EB Garamond", Georgia, serif';
-      wrapText(g, '“Cada clique é uma escolha intencional para contar uma história autêntica.”', W / 2, H / 2 - 45, 800, 66);
+      g.font = 'italic 44px "Instrument Serif", Georgia, serif';
+      wrapText(g, '“Cada clique é uma escolha intencional para contar uma história autêntica.”', W / 2, H / 2 - 45, 800, 62);
       g.fillStyle = '#d45a8f';
       g.font = '122px "Great Vibes", cursive';
       g.fillText('GL', W / 2, H / 2 + 230);
