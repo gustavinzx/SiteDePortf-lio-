@@ -603,8 +603,8 @@ export class BookScene {
       g.fillText('FOTOGRAFIA & AUDIOVISUAL • BRASÍLIA, DF', W / 2, 148);
 
       g.fillStyle = '#fae0ec';
-      g.font = '400 132px "Instrument Serif", Georgia, serif';
-      g.fillText('Giovanna Lobo', W / 2, 330);
+      g.font = '175px "Great Vibes", cursive';
+      g.fillText('Giovanna Lobo', W / 2, 340);
 
       drawImageCard(g, imgs.capa, 175, 415, W - 350, 570, { darkMat: true });
 
