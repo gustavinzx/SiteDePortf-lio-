@@ -170,14 +170,14 @@ function drawPaper(g, pageNum = '', header = 'GIOVANNA LOBO • PORTFÓLIO') {
     g.stroke();
   });
 
-  g.fillStyle = 'rgba(92, 68, 108, 0.62)';
+  g.fillStyle = 'rgba(92, 68, 108, 0.72)';
   g.textAlign = 'center';
-  g.font = '500 22px "Bodoni Moda", Georgia, serif';
+  g.font = '500 20px "Cinzel", Georgia, serif';
   g.fillText(header, W / 2, 76);
 
   if (pageNum) {
-    g.fillStyle = 'rgba(92, 68, 108, 0.65)';
-    g.font = 'italic 30px "EB Garamond", Georgia, serif';
+    g.fillStyle = 'rgba(92, 68, 108, 0.7)';
+    g.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
     g.fillText(`— ${pageNum} —`, W / 2, H - 54);
   }
 }
@@ -217,23 +217,23 @@ function wrapText(g, text, x, y, maxWidth, lineHeight) {
   return y;
 }
 
-function drawTitle(g, text, y, size = 78) {
+function drawTitle(g, text, y, size = 76) {
   g.fillStyle = '#2a1538';
   g.textAlign = 'center';
-  g.font = `400 ${size}px "Italiana", Georgia, serif`;
+  g.font = `italic 600 ${size}px "Playfair Display", Georgia, serif`;
   g.fillText(text, W / 2, y);
 }
 
 function drawCaption(g, text, y) {
   g.fillStyle = '#6b5878';
   g.textAlign = 'center';
-  g.font = 'italic 38px "Cormorant Garamond", Georgia, serif';
+  g.font = 'italic 36px "Cormorant Garamond", Georgia, serif';
   g.fillText(text, W / 2, y);
 }
 
 function drawPill(g, text, cx, cy, w = null) {
   g.save();
-  g.font = '30px "EB Garamond", Georgia, serif';
+  g.font = '500 26px "Cinzel", Georgia, serif';
   const tw = g.measureText(text).width;
   const pw = w || tw + 52;
   const ph = 56;
@@ -494,9 +494,10 @@ export class BookScene {
     try {
       await Promise.race([
         Promise.all([
-          document.fonts.load('64px "Great Vibes"'),
-          document.fonts.load('400 56px "Italiana"'),
-          document.fonts.load('500 32px "Cormorant Garamond"'),
+          document.fonts.load('64px "Alex Brush"'),
+          document.fonts.load('italic 600 56px "Playfair Display"'),
+          document.fonts.load('500 26px "Cinzel"'),
+          document.fonts.load('500 34px "Cormorant Garamond"'),
         ]),
         new Promise((r) => setTimeout(r, 1400)),
       ]);
@@ -596,13 +597,13 @@ export class BookScene {
         g.stroke();
       });
 
-      g.fillStyle = 'rgba(247, 205, 224, 0.85)';
+      g.fillStyle = 'rgba(247, 205, 224, 0.88)';
       g.textAlign = 'center';
-      g.font = '500 26px "Bodoni Moda", Georgia, serif';
+      g.font = '500 22px "Cinzel", Georgia, serif';
       g.fillText('FOTOGRAFIA & AUDIOVISUAL • BRASÍLIA, DF', W / 2, 148);
 
       g.fillStyle = '#fae0ec';
-      g.font = '180px "Great Vibes", cursive';
+      g.font = '175px "Alex Brush", cursive';
       g.fillText('Giovanna Lobo', W / 2, 340);
 
       drawImageCard(g, imgs.capa, 175, 415, W - 350, 570, { darkMat: true });
@@ -639,11 +640,11 @@ export class BookScene {
 
       g.fillStyle = '#f7cde0';
       g.textAlign = 'center';
-      g.font = '110px "Great Vibes", cursive';
+      g.font = '112px "Alex Brush", cursive';
       g.fillText('Sumário', W / 2, 230);
 
-      g.fillStyle = 'rgba(240, 179, 207, 0.78)';
-      g.font = '500 24px "Bodoni Moda", Georgia, serif';
+      g.fillStyle = 'rgba(240, 179, 207, 0.8)';
+      g.font = '500 22px "Cinzel", Georgia, serif';
       g.fillText('EXPOSIÇÃO FOTOGRÁFICA & AUDIOVISUAL', W / 2, 290);
 
       drawOrnamentDivider(g, 335);
@@ -732,7 +733,7 @@ export class BookScene {
       wrapText(g, '“Cada clique é uma escolha intencional para contar uma história autêntica.”', W / 2, y + 190, 940, 52);
 
       g.fillStyle = '#2a1538';
-      g.font = '112px "Great Vibes", cursive';
+      g.font = '112px "Alex Brush", cursive';
       g.fillText('Giovanna', W / 2, 1500);
       tex.s0f = makeTexture(c, this.maxAniso);
     }
@@ -952,7 +953,7 @@ export class BookScene {
       this._registerHotspot('s4b', 270, 887, 660, 56, { type: 'link', url: `mailto:${this.perfil.contatos.email}` });
 
       g.fillStyle = '#d45a8f';
-      g.font = '132px "Great Vibes", cursive';
+      g.font = '130px "Alex Brush", cursive';
       g.fillText('Giovanna Lobo', W / 2, 1200);
       drawCaption(g, 'Toque em qualquer canal acima para falar comigo.', 1315);
       tex.s4b = makeTexture(c, this.maxAniso);

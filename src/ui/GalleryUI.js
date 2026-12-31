@@ -112,7 +112,8 @@ export class GalleryUI {
     if (this.nextBtn) {
       this.nextBtn.hidden = s === 0;
       this.nextBtn.disabled = s >= TOTAL_SPREADS;
-      this.nextBtn.textContent = s >= TOTAL_SPREADS ? 'Fim' : 'Próxima ›';
+      const lbl = this.nextBtn.querySelector('span');
+      if (lbl) lbl.textContent = s >= TOTAL_SPREADS ? 'Fim' : 'Próxima';
     }
     if (this.waBtn) this.waBtn.hidden = s < TOTAL_SPREADS - 1;
   }
