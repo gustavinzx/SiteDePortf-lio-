@@ -105,46 +105,38 @@ export class AmbientMusic {
     return buf;
   }
 
-  // Som de folha desativado
+  // Som sutil e macio de folha virando (funciona independente da música ambiente)
   playPageTurn() {
-    return;
-  }
-
-  _unusedPlayPageTurn() {
-    if (!this.enabled) return;
     this._initContext();
     if (!this.ctx) return;
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
-    if (this.ctx.state !== 'running') return;
 
     const noiseBuf = this._getNoiseBuffer();
     if (!noiseBuf) return;
 
     const now = this.ctx.currentTime + 0.005;
-    const jitter = 0.92 + Math.random() * 0.16;
+    const jitter = 0.94 + Math.random() * 0.12;
 
-    // 1) Fricção suave da folha deslizando no ar (varredura de filtro)
     const src = this.ctx.createBufferSource();
     src.buffer = noiseBuf;
     src.playbackRate.setValueAtTime(jitter, now);
 
     const bp = this.ctx.createBiquadFilter();
     bp.type = 'bandpass';
-    bp.Q.setValueAtTime(0.85, now);
-    bp.frequency.setValueAtTime(1350 * jitter, now);
-    bp.frequency.exponentialRampToValueAtTime(460 * jitter, now + 0.24);
+    bp.Q.setValueAtTime(0.7, now);
+    bp.frequency.setValueAtTime(920 * jitter, now);
+    bp.frequency.exponentialRampToValueAtTime(360 * jitter, now + 0.16);
 
     const lp = this.ctx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(2600, now);
+    lp.frequency.setValueAtTime(1400, now);
 
     const env = this.ctx.createGain();
     env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(0.22, now + 0.045);
-    env.gain.exponentialRampToValueAtTime(0.07, now + 0.14);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.27);
+    env.gain.linearRampToValueAtTime(0.075, now + 0.03);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
 
     src.connect(bp);
     bp.connect(lp);
@@ -152,18 +144,16 @@ export class AmbientMusic {
     env.connect(this.ctx.destination);
 
     src.start(now);
-    src.stop(now + 0.29);
+    src.stop(now + 0.19);
   }
 
-  // Som mais encorpado de capa dura abrindo/fechando + primeira folha acomodando
+  // Som sutil de capa abrindo + primeira folha acomodando
   playBookOpen() {
-    if (!this.enabled) return;
     this._initContext();
     if (!this.ctx) return;
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
-    if (this.ctx.state !== 'running') return;
 
     const now = this.ctx.currentTime + 0.005;
 
