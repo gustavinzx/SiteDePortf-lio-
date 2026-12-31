@@ -1331,14 +1331,6 @@ a:focus-visible {
 
 /* ===== FALLBACK SEMÂNTICO ===== */
 .semantic-gallery {
-  position: relative;
-  z-index: 2;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 6rem 1.25rem 5rem;
-}
-
-body.mode-3d .semantic-gallery {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1346,6 +1338,19 @@ body.mode-3d .semantic-gallery {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+body.mode-fallback .semantic-gallery {
+  position: relative;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 6rem 1.25rem 5rem;
 }
 
 .fallback-banner,
