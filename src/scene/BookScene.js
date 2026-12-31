@@ -62,6 +62,7 @@ const EYE_FRAGMENT = `
   uniform sampler2D uTexture;
   uniform vec2 uLook;
   uniform float uBlink;
+  uniform float uPulse;
   uniform float uAspectScale;
   varying vec2 vUv;
 
@@ -70,26 +71,32 @@ const EYE_FRAGMENT = `
     vec2 uv = vUv;
     uv.x = (uv.x - 0.5) * uAspectScale + 0.5;
 
-    // Centro aproximado da íris na foto capa-1024.webp
+    // Centro da íris na foto capa-1024.webp
     vec2 eyeCenter = vec2(0.585, 0.465);
-    vec2 d = (uv - eyeCenter) * vec2(1.45, 1.0);
+    vec2 d = (uv - eyeCenter) * vec2(1.42, 1.0);
     float dist = length(d);
 
-    // Desloca apenas a região da íris/pupila suavemente
-    float irisMask = 1.0 - smoothstep(0.032, 0.082, dist);
+    // Movimento nítido e orgânico da íris/pupila
+    float irisMask = 1.0 - smoothstep(0.038, 0.105, dist);
     vec2 sampleUv = uv - uLook * irisMask;
 
     vec4 col = texture2D(uTexture, clamp(sampleUv, 0.002, 0.998));
 
-    // Pequeno reflexo luminoso acompanhando o olhar
-    vec2 glintPos = eyeCenter + uLook * 0.55 + vec2(-0.012, 0.014);
-    float glint = 1.0 - smoothstep(0.002, 0.011, length((uv - glintPos) * vec2(1.45, 1.0)));
-    col.rgb += vec3(1.0, 0.92, 0.96) * glint * 0.22 * irisMask;
+    // Brilho especular na íris acompanhando o olhar
+    vec2 glintPos = eyeCenter + uLook * 0.7 + vec2(-0.014, 0.016);
+    float glint = 1.0 - smoothstep(0.003, 0.015, length((uv - glintPos) * vec2(1.42, 1.0)));
+    col.rgb += vec3(1.0, 0.92, 0.96) * glint * 0.32 * irisMask;
 
-    // Piscada sutil natural na região do olho
-    float eyeBand = 1.0 - smoothstep(0.04, 0.095, dist);
-    float lid = smoothstep(0.0, 0.055 * (1.0 - uBlink) + 0.001, abs(uv.y - eyeCenter.y));
-    col.rgb = mix(col.rgb * 0.28, col.rgb, mix(1.0, lid, uBlink * eyeBand));
+    // Piscada visível e natural com pálpebra fechando suavemente
+    float eyeArea = 1.0 - smoothstep(0.055, 0.125, dist);
+    float lidGap = mix(0.09, 0.002, uBlink);
+    float isLid = 1.0 - smoothstep(lidGap * 0.55, lidGap, abs(uv.y - eyeCenter.y));
+    vec3 lidColor = vec3(0.36, 0.18, 0.17) + vec3(0.14, 0.06, 0.08) * (1.0 - abs(uv.y - eyeCenter.y) * 10.0);
+    col.rgb = mix(col.rgb, lidColor, isLid * uBlink * eyeArea * 0.94);
+
+    // Luz vermelha pulsante no corpo escuro da câmera (lado direito)
+    float camGlow = smoothstep(0.52, 0.98, uv.x) * smoothstep(0.0, 0.6, 1.0 - uv.y);
+    col.rgb += vec3(0.28, 0.03, 0.07) * camGlow * uPulse;
 
     gl_FragColor = col;
   }
@@ -648,6 +655,22 @@ export class BookScene {
 
       drawImageCard(g, imgs.sobre, 285, 250, 630, 415, { polaroid: true });
 
+      // Selo ● REC no retrato (referência audiovisual)
+      g.save();
+      g.fillStyle = 'rgba(20, 11, 28, 0.85)';
+      g.beginPath();
+      g.roundRect(304, 268, 96, 36, 18);
+      g.fill();
+      g.fillStyle = '#ff3b5c';
+      g.beginPath();
+      g.arc(325, 286, 7, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#ffffff';
+      g.font = '600 18px "Bodoni Moda", Georgia, serif';
+      g.textAlign = 'left';
+      g.fillText('REC', 340, 292);
+      g.restore();
+
       g.fillStyle = '#3a2a48';
       g.textAlign = 'center';
       g.font = '36px "EB Garamond", Georgia, serif';
@@ -853,7 +876,18 @@ export class BookScene {
       this._registerHotspot('s4f', 442, 700, 316, 490, { type: 'video', index: 7 });
       this._registerHotspot('s4f', 788, 700, 316, 490, { type: 'video', index: 8 });
 
-      drawCaption(g, 'Toque em qualquer vídeo para assistir com áudio', 1410);
+      drawCaption(g, 'Toque em qualquer vídeo para assistir com áudio', 1315);
+      g.fillStyle = '#4a245c';
+      g.textAlign = 'center';
+      g.font = 'italic 27px "EB Garamond", Georgia, serif';
+      wrapText(
+        g,
+        'Trabalhos Acadêmicos: Vinhetas de Formatura • Vídeoclipe • Curta Metragem “Fico porque te amo” • Curta Ensaio',
+        W / 2,
+        1395,
+        960,
+        36
+      );
       tex.s4f = makeTexture(c, this.maxAniso);
     }
 
@@ -982,6 +1016,7 @@ export class BookScene {
           uTexture: { value: eyeTex },
           uLook: { value: new THREE.Vector2(0, 0) },
           uBlink: { value: 0 },
+          uPulse: { value: 0.5 },
           uAspectScale: { value: 1.512 / (imgs.capa.naturalWidth / imgs.capa.naturalHeight || 1.778) },
         },
       });
@@ -1227,16 +1262,18 @@ export class BookScene {
       if (this.reduced) {
         this.eyeMat.uniforms.uLook.value.set(0, 0);
         this.eyeMat.uniforms.uBlink.value = 0;
+        this.eyeMat.uniforms.uPulse.value = 0.4;
       } else {
         const tSec = now * 0.001;
-        const lookX = this.mx * 0.018 + Math.sin(tSec * 0.95) * 0.007;
-        const lookY = -this.my * 0.012 + Math.cos(tSec * 0.72) * 0.004;
+        const lookX = this.mx * 0.036 + Math.sin(tSec * 1.15) * 0.022;
+        const lookY = -this.my * 0.024 + Math.cos(tSec * 0.85) * 0.013;
         this.eyeMat.uniforms.uLook.value.set(lookX, lookY);
 
-        // Piscada rápida e natural a cada ~4.4 segundos
-        const cycle = tSec % 4.4;
-        const blink = cycle > 4.22 ? Math.sin(((cycle - 4.22) / 0.18) * Math.PI) : 0;
+        // Piscada lenta e bem visível a cada ~3.0 segundos
+        const cycle = tSec % 3.0;
+        const blink = cycle > 2.55 ? Math.sin(((cycle - 2.55) / 0.45) * Math.PI) : 0;
         this.eyeMat.uniforms.uBlink.value = Math.max(0, blink);
+        this.eyeMat.uniforms.uPulse.value = 0.5 + 0.5 * Math.sin(tSec * 1.8);
       }
     }
 
