@@ -48,9 +48,11 @@ export const PERFIL = {
   },
 };
 
+const CASAMENTO_EXCLUIDAS = new Set(['profissional.jpg', 'sem título-13.jpg']);
+
 function mapearFotos(chave, tituloBase) {
   const lista = (media.galleries[chave] || []).filter(
-    (item) => !(chave === 'casamento' && item.sourceName.toLowerCase() === 'profissional.jpg')
+    (item) => !(chave === 'casamento' && CASAMENTO_EXCLUIDAS.has(item.sourceName.toLowerCase()))
   );
   return lista.map((item, idx) => ({
     ...item,
