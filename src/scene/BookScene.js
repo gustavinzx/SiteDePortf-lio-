@@ -861,19 +861,19 @@ export class BookScene {
 
       const frontGeo = new THREE.PlaneGeometry(2.1, 2.95, SEGS, 1);
       const backGeo = new THREE.PlaneGeometry(2.1, 2.95, SEGS, 1);
-      // Desloca vértices para X in [0.05, 2.15] (pivô na lombada X=0!)
-      frontGeo.translate(1.1, 0, 0.003);
-      backGeo.translate(1.1, 0, 0.003);
+      // Orienta verso para -Z enquanto centrado, depois desloca ambos para X in [0.05, 2.15]
+      frontGeo.translate(1.1, 0, 0.004);
+      backGeo.rotateY(Math.PI);
+      backGeo.translate(1.1, 0, -0.004);
 
-      const frontBaseX = Float32Array.from(frontGeo.attributes.position.array);
-      const backBaseX = Float32Array.from(backGeo.attributes.position.array);
+      const frontBase = Float32Array.from(frontGeo.attributes.position.array);
+      const backBase = Float32Array.from(backGeo.attributes.position.array);
 
       const front = new THREE.Mesh(frontGeo, mat(p[0]));
-      front.userData = { pageKey: p[0], sheetIndex: i, side: 'front', basePos: frontBaseX };
+      front.userData = { pageKey: p[0], sheetIndex: i, side: 'front', basePos: frontBase };
 
       const back = new THREE.Mesh(backGeo, mat(p[1]));
-      back.rotation.y = Math.PI;
-      back.userData = { pageKey: p[1], sheetIndex: i, side: 'back', basePos: backBaseX };
+      back.userData = { pageKey: p[1], sheetIndex: i, side: 'back', basePos: backBase };
 
       g.add(front, back);
       this.book.add(g);
@@ -906,7 +906,7 @@ export class BookScene {
     };
 
     applyBend(sheet.front, 1);
-    applyBend(sheet.back, -1);
+    applyBend(sheet.back, 1);
   }
 
   _checkHotspotAt(clientX, clientY) {
