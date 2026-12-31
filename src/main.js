@@ -57,4 +57,22 @@ function bootstrap() {
   setTimeout(hideLoadingScreen, 4500);
 }
 
+function startTimecode() {
+  const el = document.getElementById('hud-timecode');
+  if (!el) return;
+  const start = performance.now();
+  const pad = (n) => String(n).padStart(2, '0');
+  const tick = () => {
+    const t = (performance.now() - start) / 1000;
+    const h = Math.floor(t / 3600);
+    const m = Math.floor((t % 3600) / 60);
+    const s = Math.floor(t % 60);
+    const f = Math.floor((t % 1) * 24);
+    el.textContent = `${pad(h)}:${pad(m)}:${pad(s)}:${pad(f)}`;
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
 bootstrap();
+startTimecode();
