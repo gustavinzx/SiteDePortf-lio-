@@ -49,7 +49,9 @@ export const PERFIL = {
 };
 
 function mapearFotos(chave, tituloBase) {
-  const lista = media.galleries[chave] || [];
+  const lista = (media.galleries[chave] || []).filter(
+    (item) => !(chave === 'casamento' && item.sourceName.toLowerCase() === 'profissional.jpg')
+  );
   return lista.map((item, idx) => ({
     ...item,
     titulo: `${tituloBase} #${String(idx + 1).padStart(2, '0')}`,

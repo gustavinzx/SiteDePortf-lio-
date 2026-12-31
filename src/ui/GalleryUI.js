@@ -360,7 +360,7 @@ export class GalleryUI {
         b.type = 'button';
         b.className = 'reader-photo-btn';
         b.setAttribute('aria-label', `Ampliar ${f.alt}`);
-        b.innerHTML = `<img src="${f.w512}" alt="${f.alt}" loading="lazy" />`;
+        b.innerHTML = `<img src="${f.w1024 || f.w512}" alt="${f.alt}" loading="lazy" />`;
         b.addEventListener('click', () => this.openPhotoLightbox(cap.fotos, idx));
         grid.appendChild(b);
       });

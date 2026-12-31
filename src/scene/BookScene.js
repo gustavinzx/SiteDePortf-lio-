@@ -3,19 +3,25 @@ import * as THREE from 'three';
 const PAPER = '#f8f2ea';
 const W = 1200;
 const H = 1640;
+const TEX_SCALE = 1.5; // 1800 x 2460 px por página para nitidez máxima
 
 function createCanvas() {
   const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  return [c, c.getContext('2d')];
+  c.width = W * TEX_SCALE;
+  c.height = H * TEX_SCALE;
+  const ctx = c.getContext('2d');
+  ctx.scale(TEX_SCALE, TEX_SCALE);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  return [c, ctx];
 }
 
 function makeTexture(canvas, maxAniso = 8) {
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = maxAniso;
-  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps = false;
+  t.minFilter = THREE.LinearFilter;
   t.magFilter = THREE.LinearFilter;
   return t;
 }
@@ -507,22 +513,22 @@ export class BookScene {
     const rb = findCap('redbull').fotos || [];
     const mes = findCap('meskla').fotos || [];
 
-    // Usando w1024 para máxima nitidez nas páginas do livro 3D!
+    // Usando w1920/w1024 para máxima nitidez nas páginas do livro 3D!
     const srcs = {
-      capa: this.perfil.capa?.w1024,
-      sobre: this.perfil.sobreFoto?.w1024,
+      capa: this.perfil.capa?.w1920 || this.perfil.capa?.w1024,
+      sobre: this.perfil.sobreFoto?.w1920 || this.perfil.sobreFoto?.w1024,
       cameraGlass: '/livro/assets/img/camera-glass.png',
-      cas0: cas[0]?.w1024,
+      cas0: cas[0]?.w1920 || cas[0]?.w1024,
       cas1: cas[1]?.w1024,
       cas2: cas[2]?.w1024,
       cas3: cas[3]?.w1024,
-      cas4: cas[5]?.w1024 || cas[4]?.w1024,
-      ret0: ret[0]?.w1024,
+      cas4: cas[4]?.w1024,
+      ret0: ret[0]?.w1920 || ret[0]?.w1024,
       ret1: ret[1]?.w1024,
       ret2: ret[2]?.w1024,
       ret3: ret[3]?.w1024,
       ret4: ret[4]?.w1024,
-      int0: intv[0]?.w1024,
+      int0: intv[0]?.w1920 || intv[0]?.w1024,
       int1: intv[1]?.w1024,
       int2: intv[2]?.w1024,
       int3: intv[3]?.w1024,
