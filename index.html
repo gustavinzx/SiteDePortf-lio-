@@ -68,33 +68,32 @@
     <div class="studio-grain"></div>
   </div>
 
-  <!-- Tela de abertura / revelação -->
+  <!-- Abertura Cinematográfica (Cortina Dupla de Obturador + Trilha Melódica) -->
   <div id="loading-screen" role="status" aria-live="polite">
-    <div class="loading-card">
-      <span class="loading-corner loading-corner--tl" aria-hidden="true"></span>
-      <span class="loading-corner loading-corner--tr" aria-hidden="true"></span>
-      <span class="loading-corner loading-corner--bl" aria-hidden="true"></span>
-      <span class="loading-corner loading-corner--br" aria-hidden="true"></span>
+    <div class="intro-curtain intro-curtain--top" aria-hidden="true"></div>
+    <div class="intro-curtain intro-curtain--bottom" aria-hidden="true"></div>
 
-      <div class="loading-aperture" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35">
-          <circle cx="32" cy="32" r="29" stroke-opacity="0.28" />
-          <circle cx="32" cy="32" r="21" stroke-dasharray="3 5" stroke-opacity="0.7" />
-          <circle cx="32" cy="32" r="11" />
-          <circle cx="32" cy="32" r="3" fill="currentColor" fill-opacity="0.5" />
-          <path d="M32 3v7M32 54v7M3 32h7M54 32h7" stroke-opacity="0.55" />
-        </svg>
+    <div class="intro-stage">
+      <div class="intro-rings" aria-hidden="true">
+        <span></span>
+        <span></span>
       </div>
 
-      <p class="loading-kicker">Exposição Monográfica • Brasília, DF</p>
-      <p class="loading-brand">Giovanna Lobo</p>
-      <div class="loading-divider" aria-hidden="true"><span></span><i></i><span></span></div>
-      <p class="loading-subtitle">Fotografia &amp; Audiovisual</p>
+      <p class="intro-kicker">BRASÍLIA · DF &nbsp;—&nbsp; PORTFÓLIO AUDIOVISUAL</p>
+      <div id="intro-counter" class="intro-counter" aria-hidden="true">00</div>
+      <p class="intro-brand">Giovanna Lobo</p>
+      <p class="intro-quote">“Transformando visões em realidade.”</p>
 
-      <div class="loading-bar-wrap" aria-hidden="true">
-        <div id="loading-bar-fill" class="loading-bar-fill"></div>
+      <div class="intro-beam-track" aria-hidden="true">
+        <div id="loading-bar-fill" class="intro-beam-fill"></div>
       </div>
-      <p id="loading-status" class="loading-status">Revelando acervo • 0%</p>
+
+      <p id="loading-status" class="intro-status">Revelando negativo • 0%</p>
+
+      <button id="intro-enter" type="button" class="intro-enter-btn" hidden>
+        <span class="eq-bars is-playing" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Entrar na Exposição</span>
+      </button>
     </div>
   </div>
 
@@ -164,6 +163,11 @@
       <button id="next-page" class="dock-btn dock-btn--nav" type="button" hidden aria-label="Próxima página">
         <span>Próxima</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <button id="sound-toggle" class="dock-btn dock-btn--nav" type="button" aria-pressed="true" aria-label="Alternar música ambiente">
+        <span id="sound-bars" class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="sound-label">Som</span>
       </button>
 
       <a

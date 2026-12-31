@@ -39,11 +39,12 @@ const PAGE_KEY_TO_CAP = {
 const SPREAD_DEFAULT_CAP = ['sobre', 'sobre', 'casamento', 'retrato', 'redbull', 'videos', 'contato'];
 
 export class GalleryUI {
-  constructor({ capitulos, perfil, videos, scene }) {
+  constructor({ capitulos, perfil, videos, scene, music }) {
     this.capitulos = capitulos;
     this.perfil = perfil;
     this.videos = videos;
     this.scene = scene;
+    this.music = music;
 
     this.brandHomeBtn = document.getElementById('brand-home');
     this.hudChapterEl = document.getElementById('hud-chapter');
@@ -86,6 +87,11 @@ export class GalleryUI {
     this.activePhotoIndex = 0;
     this.isFallbackMode = !this.scene;
     this.lastFocusedEl = null;
+
+    this.soundBtn = document.getElementById('sound-toggle');
+    this.soundBtn?.addEventListener('click', () => {
+      this.music?.toggle();
+    });
 
     this._renderSemanticFallback();
     this._bindBookEvents();
@@ -256,6 +262,7 @@ export class GalleryUI {
 
   openVideoModal(video) {
     if (!this.videoModalEl || !video) return;
+    this.music?.setDucked(true);
     this.lastFocusedEl = document.activeElement;
     this.videoTitleEl.textContent = video.titulo;
     this.videoDescEl.textContent = video.descricao || '';
@@ -278,6 +285,7 @@ export class GalleryUI {
 
   closeVideoModal() {
     if (!this.videoModalEl || this.videoModalEl.hidden) return;
+    this.music?.setDucked(false);
     this.videoPlayerEl.pause();
     this.videoPlayerEl.removeAttribute('src');
     this.videoPlayerEl.load();
