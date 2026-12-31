@@ -13,7 +13,7 @@ function updateLoadingProgress(pct) {
   const fill = document.getElementById('loading-bar-fill');
   const status = document.getElementById('loading-status');
   if (fill) fill.style.width = `${pct}%`;
-  if (status) status.textContent = pct >= 100 ? 'Livro pronto' : `Preparando páginas • ${pct}%`;
+  if (status) status.textContent = pct >= 100 ? 'Exposição revelada' : `Revelando exposição • ${pct}%`;
   if (pct >= 100) hideLoadingScreen();
 }
 
