@@ -6,11 +6,11 @@
   --lilac: #b58cf0;
   --paper: #f7f0f8;
   --accent: #ffc2d4;
-  --font-script: 'Alex Brush', cursive;
-  --font-signature: 'Alex Brush', cursive;
-  --font-display: 'Cinzel', Georgia, serif;
-  --font-editorial: 'Playfair Display', Georgia, serif;
-  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-signature: 'Great Vibes', cursive;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
   color-scheme: dark;
   box-sizing: border-box;
 }
