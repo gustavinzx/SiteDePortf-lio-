@@ -32,23 +32,13 @@ function bootstrap() {
   const music = new AmbientMusic({
     onStateChange: (isPlaying) => {
       soundBars?.classList.toggle('is-playing', isPlaying);
-      if (soundLabel) soundLabel.textContent = isPlaying ? 'Som' : 'Mudo';
+      if (soundLabel) soundLabel.textContent = isPlaying ? 'Som' : 'Música';
       soundBtn?.setAttribute('aria-pressed', String(isPlaying));
     },
   });
-
-  // Inicia música suave de fundo na primeira interação do usuário
-  const unlockOnce = () => {
-    if (music.enabled && !music.playing) {
-      music.tryStart();
-    }
-    if (music.playing) {
-      window.removeEventListener('pointerdown', unlockOnce);
-      window.removeEventListener('keydown', unlockOnce);
-    }
-  };
-  window.addEventListener('pointerdown', unlockOnce, { passive: true });
-  window.addEventListener('keydown', unlockOnce, { passive: true });
+  music.enabled = false;
+  if (soundLabel) soundLabel.textContent = 'Música';
+  soundBtn?.setAttribute('aria-pressed', 'false');
 
   let scene = null;
   let ui = null;
