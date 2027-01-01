@@ -32,6 +32,68 @@ let lbItems = [];
 let lbIndex = 0;
 let musicUserMuted = false;
 let musicWasPlayingBeforeVideo = false;
+let uiAudioCtx = null;
+
+function playUiClick(kind = 'tap') {
+  if (musicUserMuted) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
+    if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume().catch(() => {});
+
+    const now = uiAudioCtx.currentTime;
+    const osc = uiAudioCtx.createOscillator();
+    const gain = uiAudioCtx.createGain();
+
+    if (kind === 'shutter') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(760, now);
+      osc.frequency.exponentialRampToValueAtTime(320, now + 0.055);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+      osc.connect(gain);
+      gain.connect(uiAudioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(kind === 'folder' ? 580 : 680, now);
+      osc.frequency.exponentialRampToValueAtTime(kind === 'folder' ? 880 : 520, now + 0.045);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      osc.connect(gain);
+      gain.connect(uiAudioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    }
+  } catch {
+    // Ignore audio context restrictions
+  }
+}
+
+function initThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('gl-theme', theme);
+    if (btn) {
+      btn.innerHTML =
+        theme === 'dark'
+          ? '<i class="fa-solid fa-sun"></i>'
+          : '<i class="fa-solid fa-moon"></i>';
+    }
+  };
+
+  const saved = localStorage.getItem('gl-theme') || 'light';
+  applyTheme(saved);
+
+  btn?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    playUiClick('tap');
+  });
+}
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -634,6 +696,7 @@ function hydrateBentoThumbs() {
 }
 
 function openLightbox(items, idx) {
+  playUiClick('shutter');
   const lb = document.getElementById('lightbox');
   const img = document.getElementById('lb-img');
   const cap = document.getElementById('lb-caption');
@@ -789,6 +852,7 @@ function renderFoldersGrid() {
 }
 
 function openFolderPage(folderId) {
+  playUiClick('folder');
   const folder = FOLDERS.find((f) => f.id === folderId);
   if (!folder) return;
   activeFolderId = folderId;
@@ -977,8 +1041,13 @@ function bindModals() {
       closeVideoModal();
     }
   });
+  document.querySelectorAll('a, button').forEach((el) => {
+    if (el.id === 'music-toggle' || el.id === 'theme-toggle') return;
+    el.addEventListener('click', () => playUiClick('tap'));
+  });
 }
 
+initThemeToggle();
 initButterflies();
 initHeroScene();
 hydrateProfile();

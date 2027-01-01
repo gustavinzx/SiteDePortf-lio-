@@ -16,8 +16,8 @@
     </linearGradient>
   </defs>
 
-  <!-- Fundo suave rosa/lilás -->
-  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#bgGrad)" stroke="#e9d5ff" stroke-width="2.5"/>
+  <!-- Fundo suave rosa/lilás sem margem externa (sem rebarba) -->
+  <rect x="0" y="0" width="120" height="120" rx="26" fill="url(#bgGrad)"/>
 
   <!-- Topo da câmera (visor trapezoidal + botão de disparo que coroam o GL) -->
   <path d="M36 33L42 22.5C43 20.8 44.8 20 46.8 20H61.2C63.2 20 65 20.8 66 22.5L72 33" stroke="url(#glCamGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
