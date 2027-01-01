@@ -3,99 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Giovanna Lobo — Portfólio | Fotografia &amp; Audiovisual</title>
+  <title>Giovanna Lobo — Fotografia &amp; Audiovisual</title>
   <meta name="description" content="Portfólio de Giovanna Lobo em Brasília-DF: Casamentos, Retratos, Intervenção Cultural, Red Bull UnB, Meskla 2026 e Vídeos Real Time." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 <body>
-  <div class="glass-backdrop" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <!-- Navegação flutuante em vidro fosco com a logo original da Giovanna Lobo (Great Vibes) -->
+  <header class="top-nav glass-pill">
+    <a href="#inicio" class="nav-brand-wrap" aria-label="Voltar ao início">
+      <span class="nav-brand-logo">Giovanna Lobo</span>
+    </a>
 
-  <!-- Navegação fixa minimalista -->
-  <header class="top-nav glass-surface">
-    <a href="#inicio" class="nav-brand">GIOVANNA LOBO</a>
     <nav class="nav-links" aria-label="Navegação principal">
       <a href="#sobre">Sobre Mim</a>
       <a href="#casamento">Casamento</a>
       <a href="#retrato">Retrato</a>
-      <a href="#intervencao">Cultura</a>
-      <a href="#redbull">Red Bull</a>
-      <a href="#meskla">Meskla</a>
+      <a href="#intervencao">Intervenção Cultural</a>
+      <a href="#redbull">Red Bull UnB</a>
+      <a href="#meskla">Meskla 2026</a>
       <a href="#videos">Vídeos</a>
     </nav>
-    <a id="nav-wa" href="#" target="_blank" rel="noopener noreferrer" class="nav-cta">Contato</a>
+
+    <a id="nav-wa" href="#" target="_blank" rel="noopener noreferrer" class="nav-cta">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>Contato</span>
+    </a>
   </header>
 
   <main>
-    <!-- ===== PARTE 1: CAPA EM TELA CHEIA ===== -->
-    <section id="inicio" class="section-cover">
-      <div class="cover-frame glass-surface">
-        <div class="cover-meta">
-          <span>BRASÍLIA · DF</span>
-          <span>PORTFÓLIO · 2026</span>
+    <!-- ===== CAPA EM TELA CHEIA COM BORBOLETAS DISCRETAS AO FUNDO ===== -->
+    <section id="inicio" class="hero-full">
+      <canvas id="butterflies-canvas" class="butterflies-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-inner">
+        <div class="hero-top-row">
+          <span><i class="fa-solid fa-location-dot"></i> Brasília, DF</span>
+          <span><i class="fa-solid fa-camera-retro"></i> Fotografia &amp; Audiovisual</span>
         </div>
 
-        <div class="cover-stage">
-          <div class="cover-words" aria-label="Portfólio">
-            <span class="cover-word">PORT</span>
-            <span class="cover-word">FOLIO</span>
+        <div class="hero-center-stage">
+          <div class="hero-words" aria-label="Giovanna Lobo">
+            <span class="hero-word">PORT</span>
+            <span class="hero-word">FOLIO</span>
           </div>
           <img
             src="/assets/img/giovanna-3d-avatar.png"
             alt="Giovanna Lobo 3D"
-            class="cover-avatar-3d"
+            class="hero-avatar-3d"
             loading="eager"
           />
         </div>
 
-        <div class="cover-bottom">
-          <span class="cover-role">FOTOGRAFIA</span>
-          <a href="#sobre" class="cover-scroll-btn">Explorar projetos ↓</a>
-          <span class="cover-role">AUDIOVISUAL</span>
+        <div class="hero-bottom-row">
+          <p class="hero-signature">Giovanna Lobo</p>
+          <p class="hero-tagline">Transformando visões em realidade.</p>
+          <a href="#sobre" class="hero-scroll-cta glass-pill">
+            <span>Conhecer portfólio</span>
+            <i class="fa-solid fa-arrow-down"></i>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ===== PARTE 2: SOBRE MIM (INTRODUÇÃO DEDICADA E AMPLA) ===== -->
-    <section id="sobre" class="section-block">
-      <div class="glass-surface intro-panel">
-        <div class="intro-photo-col">
-          <img
-            src="/optimized/featured/sobre-1024.webp"
-            alt="Giovanna Lobo"
-            class="intro-photo"
-          />
+    <!-- ===== SOBRE MIM (LARGURA TOTAL, SEM CAIXA APERTADA) ===== -->
+    <section id="sobre" class="full-section reveal-on-scroll">
+      <div class="section-container sobre-layout">
+        <div class="sobre-media">
+          <div class="glass-frame">
+            <img
+              src="/optimized/featured/sobre-1920.webp"
+              alt="Giovanna Lobo segurando sua câmera"
+              class="sobre-img"
+              loading="eager"
+            />
+          </div>
         </div>
 
-        <div class="intro-text-col">
-          <span class="section-eyebrow">00 · Introdução</span>
-          <h2 class="section-title">SOBRE MIM</h2>
-          <p class="intro-lead" id="profile-quote"></p>
-          <p class="intro-paragraph" id="profile-bio"></p>
-          <p class="intro-paragraph">
+        <div class="sobre-content">
+          <div class="section-kicker">
+            <i class="fa-regular fa-user"></i>
+            <span>Sobre Mim</span>
+          </div>
+          <h2 class="editorial-heading">Giovanna Lobo Caridade</h2>
+          <p class="sobre-quote" id="profile-quote"></p>
+          <p class="sobre-text" id="profile-bio"></p>
+          <p class="sobre-text">
             Meu estilo fotográfico é guiado pela emoção e pelo uso da luz natural. Cada clique busca retratar a essência real de quem vive o momento — em casamentos, ensaios de retrato, intervenções culturais ou coberturas ao vivo.
           </p>
 
-          <div class="intro-details-grid">
-            <div class="intro-detail-card">
-              <h3>Formação</h3>
+          <div class="sobre-meta-grid">
+            <div class="glass-pill-card">
+              <h3><i class="fa-solid fa-graduation-cap"></i> Formação &amp; Atuação</h3>
               <ul id="profile-edu"></ul>
             </div>
-            <div class="intro-detail-card">
-              <h3>Contato Direto</h3>
+            <div class="glass-pill-card">
+              <h3><i class="fa-regular fa-paper-plane"></i> Contato Direto</h3>
               <p id="profile-phone"></p>
               <p id="profile-mail"></p>
-              <div class="intro-social-row">
-                <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                <a id="link-instagram" href="#" target="_blank" rel="noopener noreferrer">@pictures_gl</a>
-                <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <div class="sobre-links">
+                <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a id="link-instagram" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> @pictures_gl</a>
+                <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
               </div>
             </div>
           </div>
@@ -103,31 +116,25 @@
       </div>
     </section>
 
-    <!-- ===== PARTE 3: ÍNDICE EDITORIAL (CONTEÚDO 01 A 06) ===== -->
-    <section class="section-block section-index">
-      <div class="glass-surface index-panel">
-        <div class="index-header">
-          <span class="section-eyebrow">Índice</span>
-          <h2 class="section-title">CONTEÚDO</h2>
-        </div>
-        <div class="index-grid" id="content-index"></div>
-      </div>
-    </section>
-
-    <!-- ===== PARTE 4: SEÇÕES COMPLETAS DE CADA PROJETO ===== -->
+    <!-- ===== SEÇÕES DE CADA TRABALHO EM LARGURA TOTAL ===== -->
     <div id="projects-container"></div>
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 Giovanna Lobo Caridade — Brasília, DF</span>
-    <div class="footer-links">
-      <a id="footer-wa" href="#" target="_blank" rel="noopener noreferrer">+55 61 99408-8137</a>
-      <a id="footer-ig" href="#" target="_blank" rel="noopener noreferrer">@pictures_gl</a>
-      <a id="footer-mail" href="#">giovannaloboav@gmail.com</a>
+    <div class="section-container footer-inner">
+      <div class="footer-brand">
+        <span class="nav-brand-logo">Giovanna Lobo</span>
+        <span class="footer-copy">© 2026 Giovanna Lobo Caridade — Brasília, DF</span>
+      </div>
+      <div class="footer-links">
+        <a id="footer-wa" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> +55 61 99408-8137</a>
+        <a id="footer-ig" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> @pictures_gl</a>
+        <a id="footer-mail" href="#"><i class="fa-regular fa-envelope"></i> giovannaloboav@gmail.com</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Lightbox de Fotos -->
+  <!-- Lightbox de Fotos (Alta Resolução 1920px) -->
   <div id="lightbox" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Visualizador de foto" hidden>
     <button id="lb-close" type="button" class="modal-btn modal-close" aria-label="Fechar">&times;</button>
     <button id="lb-prev" type="button" class="modal-btn modal-prev" aria-label="Anterior">&#8249;</button>
@@ -140,11 +147,11 @@
 
   <!-- Modal de Vídeo -->
   <div id="video-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo" hidden>
-    <div class="video-modal-card glass-surface">
+    <div class="video-modal-card glass-pill-card">
       <div class="video-modal-head">
         <div>
-          <span id="vm-cat" class="section-eyebrow"></span>
-          <h3 id="vm-title" class="section-title" style="font-size:1.5rem;"></h3>
+          <span id="vm-cat" class="section-kicker"></span>
+          <h3 id="vm-title" class="editorial-heading" style="font-size:1.65rem;"></h3>
         </div>
         <button id="vm-close" type="button" class="modal-btn" aria-label="Fechar">&times;</button>
       </div>
