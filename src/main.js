@@ -22,17 +22,20 @@ function hydrateProfile() {
 
   const wa = document.getElementById('link-whatsapp');
   const ig = document.getElementById('link-instagram');
-  const mail = document.getElementById('link-email');
   const fWa = document.getElementById('footer-wa');
   const fIg = document.getElementById('footer-ig');
   const fMail = document.getElementById('footer-mail');
 
   if (wa) wa.href = PERFIL.contatos.whatsappUrl;
   if (ig) ig.href = PERFIL.contatos.instagramUrl;
-  if (mail) mail.href = `mailto:${PERFIL.contatos.email}`;
   if (fWa) fWa.href = PERFIL.contatos.whatsappUrl;
   if (fIg) fIg.href = PERFIL.contatos.instagramUrl;
   if (fMail) fMail.href = `mailto:${PERFIL.contatos.email}`;
+
+  document.getElementById('open-sobre-tab')?.addEventListener('click', () => {
+    setActiveTab('sobre');
+    document.querySelector('.tabs-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   const contentIndex = document.getElementById('content-index');
   if (contentIndex) {
@@ -122,12 +125,7 @@ function renderOverview(viewport) {
         </div>
         <p class="slide-desc">${cap.subtitulo}</p>
         <div class="slide-thumbs">
-          ${thumbs
-            .map(
-              (f) =>
-                `<img src="${f.w512 || f.w1024}" alt="${f.alt}" loading="lazy" />`
-            )
-            .join('')}
+          ${thumbs.map((f) => `<img src="${f.w512 || f.w1024}" alt="${f.alt}" loading="lazy" />`).join('')}
         </div>
       </button>
     `;
@@ -144,12 +142,7 @@ function renderOverview(viewport) {
       </div>
       <p class="slide-desc">Coberturas ao vivo para Stories, vinheta e redes sociais.</p>
       <div class="slide-thumbs">
-        ${videoThumbs
-          .map(
-            (v) =>
-              `<img src="${v.poster?.w512 || ''}" alt="${v.titulo}" loading="lazy" />`
-          )
-          .join('')}
+        ${videoThumbs.map((v) => `<img src="${v.poster?.w512 || ''}" alt="${v.titulo}" loading="lazy" />`).join('')}
       </div>
     </button>
   `;
@@ -164,17 +157,93 @@ function renderOverview(viewport) {
   });
 }
 
-function renderGalleryTab(viewport, cap) {
-  const photos = cap.fotos || [];
+function renderSobreTab(viewport) {
   viewport.innerHTML = `
     <section class="glass-slide chapter-panel">
       <div class="chapter-header">
         <div>
-          <h2 class="slide-heading">${cap.titulo} (${photos.length} fotos)</h2>
-          <p class="chapter-sub">${cap.subtitulo}</p>
+          <span class="chapter-kicker">Perfil Profissional · Brasília - DF</span>
+          <h2 class="slide-heading">Sobre Mim — ${PERFIL.nomeCompleto}</h2>
+        </div>
+        <button type="button" class="chapter-back-btn" id="back-to-overview">← Visão Geral</button>
+      </div>
+
+      <div class="sobre-full-grid">
+        <img src="${PERFIL.sobreFoto.w1024 || PERFIL.sobreFoto.w512}" alt="${PERFIL.sobreFoto.alt}" class="sobre-full-photo" />
+
+        <div>
+          <h3 class="slide-heading" style="color:#fbcfe8;">"${PERFIL.fraseDestaque}"</h3>
+          <p class="chapter-desc">${PERFIL.bioCurta}</p>
+          <p class="chapter-desc">
+            Meu estilo fotográfico é guiado pela emoção e pelo uso da luz natural. O objetivo é retratar não apenas a estética, mas a verdadeira essência do que está sendo vivido em cada evento, ensaio ou cobertura audiovisual.
+          </p>
+
+          <div class="sobre-blocks">
+            <div class="sobre-mini-box">
+              <h4>Formação &amp; Atuação</h4>
+              <ul>
+                ${PERFIL.formacao.map((f) => `<li>• ${f}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="sobre-mini-box">
+              <h4>Áreas de Cobertura</h4>
+              <ul>
+                <li>• Casamentos &amp; Celebrações</li>
+                <li>• Retratos &amp; Ensaios</li>
+                <li>• Cobertura Real Time (Stories)</li>
+                <li>• Eventos Culturais &amp; Esportivos</li>
+              </ul>
+            </div>
+
+            <div class="sobre-mini-box">
+              <h4>Contato Direto</h4>
+              <p>WhatsApp: ${PERFIL.contatos.whatsappNumero}</p>
+              <p>E-mail: ${PERFIL.contatos.email}</p>
+            </div>
+
+            <div class="sobre-mini-box">
+              <h4>Redes Sociais</h4>
+              <div class="intro-links" style="margin-top:6px;">
+                <a href="${PERFIL.contatos.whatsappUrl}" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+                <a href="${PERFIL.contatos.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram ${PERFIL.contatos.instagramHandle}</a>
+                <a href="${PERFIL.contatos.linkedinUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+
+  document.getElementById('back-to-overview')?.addEventListener('click', () => setActiveTab('all'));
+}
+
+function renderGalleryTab(viewport, cap, numLabel) {
+  const photos = cap.fotos || [];
+  const coverPhoto = photos[0];
+  viewport.innerHTML = `
+    <section class="glass-slide chapter-panel">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-kicker">Capítulo ${numLabel} · ${photos.length} Fotografias</span>
+          <h2 class="slide-heading">${cap.titulo}</h2>
         </div>
         <button type="button" class="chapter-back-btn" id="back-to-overview">← Todas as abas</button>
       </div>
+
+      <div class="chapter-hero-box">
+        <div>
+          <h3 class="slide-heading" style="font-size:1.25rem; color:#fbcfe8;">${cap.subtitulo}</h3>
+          <p class="chapter-desc">${cap.descricao}</p>
+        </div>
+        ${
+          coverPhoto
+            ? `<img src="${coverPhoto.w1024 || coverPhoto.w512}" alt="${coverPhoto.alt}" class="chapter-cover-thumb" />`
+            : ''
+        }
+      </div>
+
       <div class="photo-grid">
         ${photos
           .map(
@@ -221,19 +290,27 @@ function renderVideosTab(viewport) {
     <section class="glass-slide chapter-panel">
       <div class="chapter-header">
         <div>
-          <h2 class="slide-heading">Vídeos &amp; Cobertura Real Time (${VIDEOS.length})</h2>
-          <p class="chapter-sub">Captação, edição e entrega ágil para marcas, eventos e redes sociais.</p>
+          <span class="chapter-kicker">Capítulo 06 · ${VIDEOS.length} Produções</span>
+          <h2 class="slide-heading">Vídeos &amp; Cobertura Real Time</h2>
         </div>
         <button type="button" class="chapter-back-btn" id="back-to-overview">← Todas as abas</button>
       </div>
 
+      <div class="chapter-hero-box">
+        <div>
+          <h3 class="slide-heading" style="font-size:1.25rem; color:#fbcfe8;">Captação, edição e entrega ágil em tempo real</h3>
+          <p class="chapter-desc">Produções verticais para Stories, ativações de marca ao vivo (I RELtratos UnB e Frescatto Super Sunshine Run), vinhetas e conteúdos dinâmicos para redes sociais.</p>
+        </div>
+        <img src="${VIDEOS[0]?.poster?.w512 || ''}" alt="Cobertura Real Time" class="chapter-cover-thumb" />
+      </div>
+
       <div>
-        <h3 class="video-group-title">Cobertura Real Time</h3>
+        <h3 class="video-group-title">Cobertura Real Time (${realtime.length})</h3>
         <div class="video-grid">${renderGroup(realtime)}</div>
       </div>
 
       <div>
-        <h3 class="video-group-title">Vinheta &amp; Redes Sociais</h3>
+        <h3 class="video-group-title">Vinheta &amp; Redes Sociais (${social.length})</h3>
         <div class="video-grid">${renderGroup(social)}</div>
       </div>
     </section>
@@ -263,11 +340,13 @@ function setActiveTab(tabId) {
 
   if (activeTab === 'all') {
     renderOverview(viewport);
+  } else if (activeTab === 'sobre') {
+    renderSobreTab(viewport);
   } else if (activeTab === 'videos') {
     renderVideosTab(viewport);
   } else {
-    const cap = GALLERY_CHAPTERS.find((c) => c.id === activeTab);
-    if (cap) renderGalleryTab(viewport, cap);
+    const idx = GALLERY_CHAPTERS.findIndex((c) => c.id === activeTab);
+    if (idx >= 0) renderGalleryTab(viewport, GALLERY_CHAPTERS[idx], String(idx + 1).padStart(2, '0'));
     else renderOverview(viewport);
   }
 }

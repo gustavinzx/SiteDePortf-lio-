@@ -273,6 +273,112 @@ body {
   text-decoration: underline;
 }
 
+.intro-more-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.intro-more-btn:hover {
+  background: rgba(244, 114, 182, 0.45);
+}
+
+/* Destaque de cada capítulo dentro da aba */
+.chapter-hero-box {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 22px;
+  align-items: center;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.chapter-kicker {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fbcfe8;
+  margin-bottom: 6px;
+}
+
+.chapter-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.chapter-cover-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Aba dedicada Sobre Mim */
+.sobre-full-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.sobre-full-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.sobre-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.sobre-mini-box {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.sobre-mini-box h4 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fbcfe8;
+  margin-bottom: 6px;
+}
+
+.sobre-mini-box p,
+.sobre-mini-box li {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  list-style: none;
+}
+
+@media (max-width: 780px) {
+  .chapter-hero-box,
+  .sobre-full-grid,
+  .sobre-blocks {
+    grid-template-columns: 1fr;
+  }
+}
+
 .content-slide {
   padding: 20px 22px;
   display: flex;
