@@ -36,7 +36,7 @@ function initButterflies() {
   resize();
   window.addEventListener('resize', resize);
 
-  const butterflies = Array.from({ length: 8 }, (_, i) => ({
+  const butterflies = Array.from({ length: 10 }, (_, i) => ({
     x: Math.random() * (width || 1200),
     y: Math.random() * (height || 800),
     vx: 0.28 + Math.random() * 0.35,
@@ -44,8 +44,17 @@ function initButterflies() {
     size: 9 + Math.random() * 7,
     phase: Math.random() * Math.PI * 2,
     flapSpeed: 0.08 + Math.random() * 0.05,
-    alpha: 0.16 + Math.random() * 0.18,
+    alpha: 0.18 + Math.random() * 0.18,
     tint: i % 2 === 0 ? '249, 168, 212' : '216, 180, 254',
+  }));
+
+  const bokeh = Array.from({ length: 24 }, () => ({
+    x: Math.random() * (width || 1200),
+    y: Math.random() * (height || 800),
+    r: 1.5 + Math.random() * 3.5,
+    vy: -0.12 - Math.random() * 0.22,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.12 + Math.random() * 0.22,
   }));
 
   function drawButterfly(b, t) {
@@ -82,6 +91,20 @@ function initButterflies() {
   function animate() {
     frame++;
     ctx.clearRect(0, 0, width, height);
+
+    bokeh.forEach((p) => {
+      p.y += p.vy;
+      if (p.y < -10) {
+        p.y = height + 10;
+        p.x = Math.random() * width;
+      }
+      const pulse = 0.65 + 0.35 * Math.sin(frame * 0.03 + p.phase);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 228, 245, ${p.alpha * pulse})`;
+      ctx.fill();
+    });
+
     butterflies.forEach((b) => {
       b.x += b.vx;
       b.y += b.vy + Math.sin(frame * 0.02 + b.phase) * 0.18;
@@ -93,6 +116,18 @@ function initButterflies() {
     requestAnimationFrame(animate);
   }
   animate();
+}
+
+function initHeroInteractions() {
+  const gigi = document.getElementById('hero-gigi-3d');
+  const flash = document.getElementById('hero-camera-flash');
+  if (!gigi || !flash) return;
+
+  gigi.addEventListener('click', () => {
+    flash.classList.remove('is-flashing');
+    void flash.offsetWidth;
+    flash.classList.add('is-flashing');
+  });
 }
 
 function hydrateProfile() {
@@ -206,7 +241,9 @@ function renderProjects() {
               .map(
                 (f, i) => `
               <div class="masonry-item${i >= initialCount ? ' is-extra' : ''}" data-gal="${cap.id}" data-idx="${i}" ${i >= initialCount ? 'hidden' : ''}>
-                <img src="${f.w1024 || f.w1920}" alt="${f.alt}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" />
+                <div class="masonry-thumb">
+                  <img src="${f.w1024 || f.w1920}" alt="${f.alt}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" />
+                </div>
               </div>
             `
               )
@@ -347,6 +384,7 @@ function bindModals() {
 }
 
 initButterflies();
+initHeroInteractions();
 hydrateProfile();
 renderProjects();
 initScrollReveal();
