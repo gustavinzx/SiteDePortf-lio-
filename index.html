@@ -12,106 +12,122 @@
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <!-- Fundo atmosférico lilás e rosa para profundidade Glassmorphism -->
   <div class="glass-backdrop" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
-  <div class="page-shell">
-    <!-- ===== BLOCO SUPERIOR (INSPIRADO NA REFERÊNCIA) ===== -->
-    <section class="hero-grid" aria-label="Apresentação">
-      <!-- Slide Principal: PORT [Bonequinha 3D] FOLIO -->
-      <div class="glass-slide hero-main-slide">
-        <div class="hero-top-meta">
+  <!-- Navegação fixa minimalista -->
+  <header class="top-nav glass-surface">
+    <a href="#inicio" class="nav-brand">GIOVANNA LOBO</a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#sobre">Sobre Mim</a>
+      <a href="#casamento">Casamento</a>
+      <a href="#retrato">Retrato</a>
+      <a href="#intervencao">Cultura</a>
+      <a href="#redbull">Red Bull</a>
+      <a href="#meskla">Meskla</a>
+      <a href="#videos">Vídeos</a>
+    </nav>
+    <a id="nav-wa" href="#" target="_blank" rel="noopener noreferrer" class="nav-cta">Contato</a>
+  </header>
+
+  <main>
+    <!-- ===== PARTE 1: CAPA EM TELA CHEIA ===== -->
+    <section id="inicio" class="section-cover">
+      <div class="cover-frame glass-surface">
+        <div class="cover-meta">
           <span>BRASÍLIA · DF</span>
-          <span>EDIÇÃO 2026</span>
+          <span>PORTFÓLIO · 2026</span>
         </div>
 
-        <div class="hero-title-stage">
-          <div class="hero-word-row" aria-label="Portfólio">
-            <span class="hero-word">PORT</span>
-            <span class="hero-word hero-word--right">FOLIO</span>
+        <div class="cover-stage">
+          <div class="cover-words" aria-label="Portfólio">
+            <span class="cover-word">PORT</span>
+            <span class="cover-word">FOLIO</span>
           </div>
           <img
             src="/assets/img/giovanna-3d-avatar.png"
             alt="Giovanna Lobo 3D"
-            class="hero-avatar-3d"
+            class="cover-avatar-3d"
             loading="eager"
           />
         </div>
 
-        <div class="hero-bottom-meta">
-          <span>FOTOGRAFIA</span>
-          <span>AUDIOVISUAL</span>
+        <div class="cover-bottom">
+          <span class="cover-role">FOTOGRAFIA</span>
+          <a href="#sobre" class="cover-scroll-btn">Explorar projetos ↓</a>
+          <span class="cover-role">AUDIOVISUAL</span>
         </div>
-      </div>
-
-      <!-- Coluna Direita: Introdução + Conteúdo -->
-      <div class="hero-side-stack">
-        <!-- Slide Sobre Mim -->
-        <article class="glass-slide intro-slide">
-          <h2 class="slide-heading">SOBRE MIM</h2>
-          <div class="intro-slide-body">
-            <img
-              id="profile-photo"
-              src="/optimized/featured/sobre-512.webp"
-              alt="Giovanna Lobo"
-              class="intro-avatar"
-            />
-            <div class="intro-info">
-              <p class="intro-name">Giovanna Lobo Caridade</p>
-              <p class="intro-bio" id="profile-bio"></p>
-              <div class="intro-tags">
-                <span>IFB</span>
-                <span>UnB Audiovisual</span>
-                <span>Pupila Jr.</span>
-              </div>
-              <div class="intro-links">
-                <button type="button" id="open-sobre-tab" class="intro-more-btn">Ver completo →</button>
-                <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                <a id="link-instagram" href="#" target="_blank" rel="noopener noreferrer">@pictures_gl</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slide Conteúdo (01 a 06) -->
-        <nav class="glass-slide content-slide" aria-label="Índice de capítulos">
-          <h2 class="slide-heading slide-heading--center">CONTEÚDO</h2>
-          <div class="content-numbers" id="content-index"></div>
-        </nav>
       </div>
     </section>
 
-    <!-- ===== BARRA DE ABAS DOS TRABALHOS ===== -->
-    <nav class="tabs-bar glass-slide" aria-label="Abas de trabalhos">
-      <button type="button" class="tab-btn is-active" data-tab="all">Visão Geral</button>
-      <button type="button" class="tab-btn" data-tab="sobre">Sobre Mim</button>
-      <button type="button" class="tab-btn" data-tab="casamento">01 · Casamento</button>
-      <button type="button" class="tab-btn" data-tab="retrato">02 · Retrato</button>
-      <button type="button" class="tab-btn" data-tab="intervencao">03 · Intervenção Cultural</button>
-      <button type="button" class="tab-btn" data-tab="redbull">04 · Red Bull UnB</button>
-      <button type="button" class="tab-btn" data-tab="meskla">05 · Meskla 2026</button>
-      <button type="button" class="tab-btn" data-tab="videos">06 · Vídeos &amp; Real Time</button>
-    </nav>
+    <!-- ===== PARTE 2: SOBRE MIM (INTRODUÇÃO DEDICADA E AMPLA) ===== -->
+    <section id="sobre" class="section-block">
+      <div class="glass-surface intro-panel">
+        <div class="intro-photo-col">
+          <img
+            src="/optimized/featured/sobre-1024.webp"
+            alt="Giovanna Lobo"
+            class="intro-photo"
+          />
+        </div>
 
-    <!-- ===== CONTEÚDO DINÂMICO DAS ABAS ===== -->
-    <main id="tab-viewport" class="tab-viewport" aria-live="polite"></main>
+        <div class="intro-text-col">
+          <span class="section-eyebrow">00 · Introdução</span>
+          <h2 class="section-title">SOBRE MIM</h2>
+          <p class="intro-lead" id="profile-quote"></p>
+          <p class="intro-paragraph" id="profile-bio"></p>
+          <p class="intro-paragraph">
+            Meu estilo fotográfico é guiado pela emoção e pelo uso da luz natural. Cada clique busca retratar a essência real de quem vive o momento — em casamentos, ensaios de retrato, intervenções culturais ou coberturas ao vivo.
+          </p>
 
-    <!-- Rodapé limpo -->
-    <footer class="site-footer">
-      <span>© 2026 Giovanna Lobo Caridade — Brasília, DF</span>
-      <div class="footer-links">
-        <a id="footer-wa" href="#" target="_blank" rel="noopener noreferrer">+55 61 99408-8137</a>
-        <a id="footer-ig" href="#" target="_blank" rel="noopener noreferrer">@pictures_gl</a>
-        <a id="footer-mail" href="#">giovannaloboav@gmail.com</a>
+          <div class="intro-details-grid">
+            <div class="intro-detail-card">
+              <h3>Formação</h3>
+              <ul id="profile-edu"></ul>
+            </div>
+            <div class="intro-detail-card">
+              <h3>Contato Direto</h3>
+              <p id="profile-phone"></p>
+              <p id="profile-mail"></p>
+              <div class="intro-social-row">
+                <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a id="link-instagram" href="#" target="_blank" rel="noopener noreferrer">@pictures_gl</a>
+                <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </footer>
-  </div>
+    </section>
 
-  <!-- ===== LIGHTBOX DE FOTOS ===== -->
+    <!-- ===== PARTE 3: ÍNDICE EDITORIAL (CONTEÚDO 01 A 06) ===== -->
+    <section class="section-block section-index">
+      <div class="glass-surface index-panel">
+        <div class="index-header">
+          <span class="section-eyebrow">Índice</span>
+          <h2 class="section-title">CONTEÚDO</h2>
+        </div>
+        <div class="index-grid" id="content-index"></div>
+      </div>
+    </section>
+
+    <!-- ===== PARTE 4: SEÇÕES COMPLETAS DE CADA PROJETO ===== -->
+    <div id="projects-container"></div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Giovanna Lobo Caridade — Brasília, DF</span>
+    <div class="footer-links">
+      <a id="footer-wa" href="#" target="_blank" rel="noopener noreferrer">+55 61 99408-8137</a>
+      <a id="footer-ig" href="#" target="_blank" rel="noopener noreferrer">@pictures_gl</a>
+      <a id="footer-mail" href="#">giovannaloboav@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox de Fotos -->
   <div id="lightbox" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Visualizador de foto" hidden>
     <button id="lb-close" type="button" class="modal-btn modal-close" aria-label="Fechar">&times;</button>
     <button id="lb-prev" type="button" class="modal-btn modal-prev" aria-label="Anterior">&#8249;</button>
@@ -122,13 +138,13 @@
     <button id="lb-next" type="button" class="modal-btn modal-next" aria-label="Próxima">&#8250;</button>
   </div>
 
-  <!-- ===== MODAL DE VÍDEO ===== -->
+  <!-- Modal de Vídeo -->
   <div id="video-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo" hidden>
-    <div class="video-modal-card glass-slide">
+    <div class="video-modal-card glass-surface">
       <div class="video-modal-head">
         <div>
-          <span id="vm-cat" class="vm-cat"></span>
-          <h3 id="vm-title" class="slide-heading"></h3>
+          <span id="vm-cat" class="section-eyebrow"></span>
+          <h3 id="vm-title" class="section-title" style="font-size:1.5rem;"></h3>
         </div>
         <button id="vm-close" type="button" class="modal-btn" aria-label="Fechar">&times;</button>
       </div>

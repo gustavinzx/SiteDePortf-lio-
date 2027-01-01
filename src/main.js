@@ -6,54 +6,52 @@ const GALLERY_CHAPTERS = CAPITULOS.filter((c) => c.tipo === 'galeria');
 const INDEX_ITEMS = [
   { id: 'casamento', num: '01', label: 'Casamento' },
   { id: 'retrato', num: '02', label: 'Retrato' },
-  { id: 'intervencao', num: '03', label: 'Cultura' },
-  { id: 'redbull', num: '04', label: 'Red Bull' },
-  { id: 'meskla', num: '05', label: 'Meskla' },
-  { id: 'videos', num: '06', label: 'Vídeos' },
+  { id: 'intervencao', num: '03', label: 'Intervenção Cultural' },
+  { id: 'redbull', num: '04', label: 'Red Bull UnB' },
+  { id: 'meskla', num: '05', label: 'Meskla 2026' },
+  { id: 'videos', num: '06', label: 'Vídeos & Real Time' },
 ];
 
-let activeTab = 'all';
 let lbItems = [];
 let lbIndex = 0;
 
 function hydrateProfile() {
+  const quote = document.getElementById('profile-quote');
   const bio = document.getElementById('profile-bio');
+  const edu = document.getElementById('profile-edu');
+  const phone = document.getElementById('profile-phone');
+  const mail = document.getElementById('profile-mail');
+
+  if (quote) quote.textContent = `“${PERFIL.fraseDestaque}”`;
   if (bio) bio.textContent = PERFIL.bioCurta;
+  if (edu) edu.innerHTML = PERFIL.formacao.map((f) => `<li>• ${f}</li>`).join('');
+  if (phone) phone.textContent = `WhatsApp: ${PERFIL.contatos.whatsappNumero}`;
+  if (mail) mail.textContent = `E-mail: ${PERFIL.contatos.email}`;
 
-  const wa = document.getElementById('link-whatsapp');
-  const ig = document.getElementById('link-instagram');
-  const fWa = document.getElementById('footer-wa');
-  const fIg = document.getElementById('footer-ig');
-  const fMail = document.getElementById('footer-mail');
-
-  if (wa) wa.href = PERFIL.contatos.whatsappUrl;
-  if (ig) ig.href = PERFIL.contatos.instagramUrl;
-  if (fWa) fWa.href = PERFIL.contatos.whatsappUrl;
-  if (fIg) fIg.href = PERFIL.contatos.instagramUrl;
-  if (fMail) fMail.href = `mailto:${PERFIL.contatos.email}`;
-
-  document.getElementById('open-sobre-tab')?.addEventListener('click', () => {
-    setActiveTab('sobre');
-    document.querySelector('.tabs-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const links = {
+    'nav-wa': PERFIL.contatos.whatsappUrl,
+    'link-whatsapp': PERFIL.contatos.whatsappUrl,
+    'link-instagram': PERFIL.contatos.instagramUrl,
+    'link-linkedin': PERFIL.contatos.linkedinUrl,
+    'footer-wa': PERFIL.contatos.whatsappUrl,
+    'footer-ig': PERFIL.contatos.instagramUrl,
+    'footer-mail': `mailto:${PERFIL.contatos.email}`,
+  };
+  Object.entries(links).forEach(([id, href]) => {
+    const el = document.getElementById(id);
+    if (el) el.href = href;
   });
 
-  const contentIndex = document.getElementById('content-index');
-  if (contentIndex) {
-    contentIndex.innerHTML = INDEX_ITEMS.map(
+  const indexEl = document.getElementById('content-index');
+  if (indexEl) {
+    indexEl.innerHTML = INDEX_ITEMS.map(
       (item) => `
-      <button type="button" class="content-num-btn" data-jump-tab="${item.id}">
+      <a href="#${item.id}" class="index-item">
         <strong>${item.num}</strong>
         <span>${item.label}</span>
-      </button>
+      </a>
     `
     ).join('');
-
-    contentIndex.querySelectorAll('[data-jump-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setActiveTab(btn.getAttribute('data-jump-tab'));
-        document.querySelector('.tabs-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
   }
 }
 
@@ -111,166 +109,78 @@ function closeVideoModal() {
   document.body.style.overflow = '';
 }
 
-function renderOverview(viewport) {
-  const cardsHtml = GALLERY_CHAPTERS.map((cap, idx) => {
-    const thumbs = (cap.fotos || []).slice(0, 3);
+function renderProjects() {
+  const container = document.getElementById('projects-container');
+  if (!container) return;
+
+  const gallerySectionsHtml = GALLERY_CHAPTERS.map((cap, idx) => {
     const num = String(idx + 1).padStart(2, '0');
+    const photos = cap.fotos || [];
+    const lead = photos[0];
+    const previewFour = photos.slice(1, 5);
+    const rest = photos.slice(5);
+
     return `
-      <button type="button" class="glass-slide slide-card" data-open-tab="${cap.id}">
-        <div class="slide-card-head">
-          <div>
-            <h3 class="slide-heading">${num} · ${cap.titulo}</h3>
+      <section id="${cap.id}" class="section-block">
+        <div class="glass-surface project-panel">
+          <div class="project-top">
+            <div>
+              <span class="section-eyebrow">Projeto ${num}</span>
+              <h2 class="section-title">${cap.titulo}</h2>
+              <p class="project-desc">${cap.descricao}</p>
+            </div>
+            <span class="project-count-pill">${photos.length} Fotografias</span>
           </div>
-          <span class="slide-count">${cap.fotos.length} fotos</span>
+
+          <div class="project-showcase">
+            ${
+              lead
+                ? `<div class="project-lead-photo" data-gal="${cap.id}" data-idx="0">
+                    <img src="${lead.w1024 || lead.w512}" alt="${lead.alt}" loading="lazy" />
+                  </div>`
+                : ''
+            }
+            <div class="project-sub-grid">
+              ${previewFour
+                .map(
+                  (f, i) => `
+                <div class="project-thumb" data-gal="${cap.id}" data-idx="${i + 1}">
+                  <img src="${f.w512 || f.w1024}" alt="${f.alt}" loading="lazy" />
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          ${
+            rest.length > 0
+              ? `
+            <div class="project-more-grid" id="more-${cap.id}" hidden>
+              ${rest
+                .map(
+                  (f, i) => `
+                <div class="project-thumb" data-gal="${cap.id}" data-idx="${i + 5}">
+                  <img src="${f.w512 || f.w1024}" alt="${f.alt}" loading="lazy" />
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+            <button type="button" class="project-expand-btn" data-toggle-more="${cap.id}">
+              Ver todas as ${photos.length} fotos ↓
+            </button>
+          `
+              : ''
+          }
         </div>
-        <p class="slide-desc">${cap.subtitulo}</p>
-        <div class="slide-thumbs">
-          ${thumbs.map((f) => `<img src="${f.w512 || f.w1024}" alt="${f.alt}" loading="lazy" />`).join('')}
-        </div>
-      </button>
+      </section>
     `;
   }).join('');
 
-  const videoThumbs = VIDEOS.slice(0, 3);
-  const videoCardHtml = `
-    <button type="button" class="glass-slide slide-card" data-open-tab="videos">
-      <div class="slide-card-head">
-        <div>
-          <h3 class="slide-heading">06 · Vídeos &amp; Real Time</h3>
-        </div>
-        <span class="slide-count">${VIDEOS.length} vídeos</span>
-      </div>
-      <p class="slide-desc">Coberturas ao vivo para Stories, vinheta e redes sociais.</p>
-      <div class="slide-thumbs">
-        ${videoThumbs.map((v) => `<img src="${v.poster?.w512 || ''}" alt="${v.titulo}" loading="lazy" />`).join('')}
-      </div>
-    </button>
-  `;
-
-  viewport.innerHTML = `<div class="overview-grid">${cardsHtml}${videoCardHtml}</div>`;
-
-  viewport.querySelectorAll('[data-open-tab]').forEach((card) => {
-    card.addEventListener('click', () => {
-      setActiveTab(card.getAttribute('data-open-tab'));
-      document.querySelector('.tabs-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-}
-
-function renderSobreTab(viewport) {
-  viewport.innerHTML = `
-    <section class="glass-slide chapter-panel">
-      <div class="chapter-header">
-        <div>
-          <span class="chapter-kicker">Perfil Profissional · Brasília - DF</span>
-          <h2 class="slide-heading">Sobre Mim — ${PERFIL.nomeCompleto}</h2>
-        </div>
-        <button type="button" class="chapter-back-btn" id="back-to-overview">← Visão Geral</button>
-      </div>
-
-      <div class="sobre-full-grid">
-        <img src="${PERFIL.sobreFoto.w1024 || PERFIL.sobreFoto.w512}" alt="${PERFIL.sobreFoto.alt}" class="sobre-full-photo" />
-
-        <div>
-          <h3 class="slide-heading" style="color:#fbcfe8;">"${PERFIL.fraseDestaque}"</h3>
-          <p class="chapter-desc">${PERFIL.bioCurta}</p>
-          <p class="chapter-desc">
-            Meu estilo fotográfico é guiado pela emoção e pelo uso da luz natural. O objetivo é retratar não apenas a estética, mas a verdadeira essência do que está sendo vivido em cada evento, ensaio ou cobertura audiovisual.
-          </p>
-
-          <div class="sobre-blocks">
-            <div class="sobre-mini-box">
-              <h4>Formação &amp; Atuação</h4>
-              <ul>
-                ${PERFIL.formacao.map((f) => `<li>• ${f}</li>`).join('')}
-              </ul>
-            </div>
-
-            <div class="sobre-mini-box">
-              <h4>Áreas de Cobertura</h4>
-              <ul>
-                <li>• Casamentos &amp; Celebrações</li>
-                <li>• Retratos &amp; Ensaios</li>
-                <li>• Cobertura Real Time (Stories)</li>
-                <li>• Eventos Culturais &amp; Esportivos</li>
-              </ul>
-            </div>
-
-            <div class="sobre-mini-box">
-              <h4>Contato Direto</h4>
-              <p>WhatsApp: ${PERFIL.contatos.whatsappNumero}</p>
-              <p>E-mail: ${PERFIL.contatos.email}</p>
-            </div>
-
-            <div class="sobre-mini-box">
-              <h4>Redes Sociais</h4>
-              <div class="intro-links" style="margin-top:6px;">
-                <a href="${PERFIL.contatos.whatsappUrl}" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-                <a href="${PERFIL.contatos.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram ${PERFIL.contatos.instagramHandle}</a>
-                <a href="${PERFIL.contatos.linkedinUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
-
-  document.getElementById('back-to-overview')?.addEventListener('click', () => setActiveTab('all'));
-}
-
-function renderGalleryTab(viewport, cap, numLabel) {
-  const photos = cap.fotos || [];
-  const coverPhoto = photos[0];
-  viewport.innerHTML = `
-    <section class="glass-slide chapter-panel">
-      <div class="chapter-header">
-        <div>
-          <span class="chapter-kicker">Capítulo ${numLabel} · ${photos.length} Fotografias</span>
-          <h2 class="slide-heading">${cap.titulo}</h2>
-        </div>
-        <button type="button" class="chapter-back-btn" id="back-to-overview">← Todas as abas</button>
-      </div>
-
-      <div class="chapter-hero-box">
-        <div>
-          <h3 class="slide-heading" style="font-size:1.25rem; color:#fbcfe8;">${cap.subtitulo}</h3>
-          <p class="chapter-desc">${cap.descricao}</p>
-        </div>
-        ${
-          coverPhoto
-            ? `<img src="${coverPhoto.w1024 || coverPhoto.w512}" alt="${coverPhoto.alt}" class="chapter-cover-thumb" />`
-            : ''
-        }
-      </div>
-
-      <div class="photo-grid">
-        ${photos
-          .map(
-            (f, i) => `
-          <div class="photo-card" data-photo-idx="${i}">
-            <img src="${f.w512 || f.w1024}" alt="${f.alt}" loading="${i < 8 ? 'eager' : 'lazy'}" />
-          </div>
-        `
-          )
-          .join('')}
-      </div>
-    </section>
-  `;
-
-  document.getElementById('back-to-overview')?.addEventListener('click', () => setActiveTab('all'));
-  viewport.querySelectorAll('[data-photo-idx]').forEach((card) => {
-    card.addEventListener('click', () => {
-      openLightbox(photos, Number(card.getAttribute('data-photo-idx')));
-    });
-  });
-}
-
-function renderVideosTab(viewport) {
   const realtime = VIDEOS.filter((v) => v.categoria === 'realtime');
   const social = VIDEOS.filter((v) => v.categoria === 'social');
-
-  const renderGroup = (list) =>
+  const renderVideoGroup = (list) =>
     list
       .map(
         (v) => `
@@ -286,69 +196,60 @@ function renderVideosTab(viewport) {
       )
       .join('');
 
-  viewport.innerHTML = `
-    <section class="glass-slide chapter-panel">
-      <div class="chapter-header">
-        <div>
-          <span class="chapter-kicker">Capítulo 06 · ${VIDEOS.length} Produções</span>
-          <h2 class="slide-heading">Vídeos &amp; Cobertura Real Time</h2>
+  const videosSectionHtml = `
+    <section id="videos" class="section-block">
+      <div class="glass-surface project-panel">
+        <div class="project-top">
+          <div>
+            <span class="section-eyebrow">Projeto 06</span>
+            <h2 class="section-title">Vídeos &amp; Cobertura Real Time</h2>
+            <p class="project-desc">Captação, edição e publicação em tempo real para Stories, ativações de marca, vinhetas e conteúdos para redes sociais.</p>
+          </div>
+          <span class="project-count-pill">${VIDEOS.length} Vídeos</span>
         </div>
-        <button type="button" class="chapter-back-btn" id="back-to-overview">← Todas as abas</button>
-      </div>
 
-      <div class="chapter-hero-box">
         <div>
-          <h3 class="slide-heading" style="font-size:1.25rem; color:#fbcfe8;">Captação, edição e entrega ágil em tempo real</h3>
-          <p class="chapter-desc">Produções verticais para Stories, ativações de marca ao vivo (I RELtratos UnB e Frescatto Super Sunshine Run), vinhetas e conteúdos dinâmicos para redes sociais.</p>
+          <h3 class="video-group-title">Cobertura Real Time</h3>
+          <div class="video-grid">${renderVideoGroup(realtime)}</div>
         </div>
-        <img src="${VIDEOS[0]?.poster?.w512 || ''}" alt="Cobertura Real Time" class="chapter-cover-thumb" />
-      </div>
 
-      <div>
-        <h3 class="video-group-title">Cobertura Real Time (${realtime.length})</h3>
-        <div class="video-grid">${renderGroup(realtime)}</div>
-      </div>
-
-      <div>
-        <h3 class="video-group-title">Vinheta &amp; Redes Sociais (${social.length})</h3>
-        <div class="video-grid">${renderGroup(social)}</div>
+        <div>
+          <h3 class="video-group-title">Vinheta &amp; Redes Sociais</h3>
+          <div class="video-grid">${renderVideoGroup(social)}</div>
+        </div>
       </div>
     </section>
   `;
 
-  document.getElementById('back-to-overview')?.addEventListener('click', () => setActiveTab('all'));
-  viewport.querySelectorAll('[data-vid-id]').forEach((btn) => {
+  container.innerHTML = gallerySectionsHtml + videosSectionHtml;
+
+  container.querySelectorAll('[data-gal]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const cap = GALLERY_CHAPTERS.find((c) => c.id === el.getAttribute('data-gal'));
+      if (cap) openLightbox(cap.fotos, Number(el.getAttribute('data-idx')));
+    });
+  });
+
+  container.querySelectorAll('[data-toggle-more]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-toggle-more');
+      const grid = document.getElementById(`more-${id}`);
+      if (!grid) return;
+      const isHidden = grid.hidden;
+      grid.hidden = !isHidden;
+      const cap = GALLERY_CHAPTERS.find((c) => c.id === id);
+      btn.textContent = isHidden
+        ? 'Recolher fotos ↑'
+        : `Ver todas as ${cap?.fotos.length || ''} fotos ↓`;
+    });
+  });
+
+  container.querySelectorAll('[data-vid-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const vid = VIDEOS.find((v) => v.id === btn.getAttribute('data-vid-id'));
       openVideoModal(vid);
     });
   });
-}
-
-function setActiveTab(tabId) {
-  activeTab = tabId || 'all';
-
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.getAttribute('data-tab') === activeTab);
-  });
-  document.querySelectorAll('.content-num-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.getAttribute('data-jump-tab') === activeTab);
-  });
-
-  const viewport = document.getElementById('tab-viewport');
-  if (!viewport) return;
-
-  if (activeTab === 'all') {
-    renderOverview(viewport);
-  } else if (activeTab === 'sobre') {
-    renderSobreTab(viewport);
-  } else if (activeTab === 'videos') {
-    renderVideosTab(viewport);
-  } else {
-    const idx = GALLERY_CHAPTERS.findIndex((c) => c.id === activeTab);
-    if (idx >= 0) renderGalleryTab(viewport, GALLERY_CHAPTERS[idx], String(idx + 1).padStart(2, '0'));
-    else renderOverview(viewport);
-  }
 }
 
 function bindModals() {
@@ -377,13 +278,6 @@ function bindModals() {
   });
 }
 
-function init() {
-  hydrateProfile();
-  bindModals();
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => setActiveTab(btn.getAttribute('data-tab')));
-  });
-  setActiveTab('all');
-}
-
-init();
+hydrateProfile();
+renderProjects();
+bindModals();
