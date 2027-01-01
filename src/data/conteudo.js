@@ -16,12 +16,12 @@ export const PALETA = {
 export const PERFIL = {
   nome: 'Giovanna Lobo',
   nomeCompleto: 'Giovanna Lobo Caridade',
-  titulo: 'Fotografia & Audiovisual',
+  titulo: 'Audiovisual, Vídeo & Marketing',
   cidade: 'Brasília - DF',
   slogan: 'Transformando visões em realidade.',
-  fraseDestaque: 'Cada clique é uma escolha intencional para contar uma história autêntica.',
+  fraseDestaque: 'Edição de vídeo, marketing digital, produção audiovisual e fotografia em projetos pensados do roteiro à entrega.',
   bioCurta:
-    'Técnica em Áudio e Vídeo pelo IFB, graduanda em Comunicação Social – Audiovisual pela UnB e integrante da Pupila Audiovisual (Empresa Júnior da UnB). Atua em casamentos, retratos, cobertura real time, eventos culturais, corporativos e esportivos.',
+    'Técnica em Áudio e Vídeo pelo IFB, graduanda em Comunicação Social – Audiovisual pela UnB e integrante da Pupila Audiovisual (Empresa Júnior da UnB). Meu trabalho vai além da fotografia: atuo com edição de vídeo, marketing, cobertura em tempo real, produção de conteúdos para redes sociais e registros fotográficos em eventos e ensaios.',
   formacao: [
     'Técnica em Áudio e Vídeo — IFB',
     'Comunicação Social: Audiovisual — UnB',

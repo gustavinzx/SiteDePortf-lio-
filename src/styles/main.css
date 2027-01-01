@@ -314,10 +314,27 @@ a {
 
 .hero-float-play {
   width: 78px;
-  left: 6%;
-  bottom: 14%;
+  left: 4%;
+  bottom: 16%;
   filter: drop-shadow(0 16px 24px rgba(236, 72, 153, 0.22));
   animation: gentleFloat 6.8s ease-in-out infinite reverse;
+}
+
+.hero-fox-3d {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  width: clamp(120px, 13vw, 172px);
+  height: auto;
+  z-index: 4;
+  filter: drop-shadow(0 18px 26px rgba(147, 51, 234, 0.2));
+  animation: foxPlay 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes foxPlay {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
 }
 
 @keyframes gentleFloat {
@@ -342,6 +359,9 @@ a {
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -584,9 +604,73 @@ a {
   white-space: nowrap;
 }
 
-/* ===== EXPLORADOR DA PASTA ATIVA ===== */
-.explorer-section {
-  padding: 16px 0 72px;
+/* ===== VIEW DEDICADA DA PASTA ABERTA ===== */
+.folder-view-page {
+  padding: 108px 0 80px;
+  min-height: 82vh;
+}
+
+.folder-view-page[hidden],
+#home-view[hidden] {
+  display: none;
+}
+
+.folder-topbar {
+  border-radius: 20px;
+  padding: 12px 16px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.btn-back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c084fc, #f472b6);
+  color: #ffffff;
+  border: none;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(192, 132, 252, 0.28);
+}
+
+.folder-tabs-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.folder-strip-tab {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.folder-strip-tab:hover {
+  border-color: rgba(192, 132, 252, 0.7);
+  color: var(--ink);
+}
+
+.folder-strip-tab.is-active {
+  background: #ffffff;
+  color: var(--lilac-accent);
+  border-color: rgba(147, 51, 234, 0.45);
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.1);
 }
 
 .folder-viewer {
@@ -751,16 +835,16 @@ a {
   color: var(--ink-muted);
 }
 
-/* ===== SOBRE MIM (COM GIGI 3D FORA DA CAPA) ===== */
+/* ===== SOBRE MIM (FOTO ORIGINAL SEM CROPS) ===== */
 .sobre-section {
-  padding: 24px 0 80px;
+  padding: 40px 0 36px;
 }
 
 .sobre-card {
   border-radius: 30px;
   padding: clamp(24px, 4vw, 44px);
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: 0.92fr 1.08fr;
   gap: 38px;
   align-items: center;
 }
@@ -778,28 +862,45 @@ a {
 
 .sobre-photo {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  height: auto;
+  display: block;
 }
 
-.sobre-avatar-badge {
-  position: absolute;
-  right: -14px;
-  bottom: -14px;
-  width: 136px;
-  height: 158px;
-  border-radius: 22px;
-  padding: 6px;
+/* ===== CONTATO DIRETO (COM BONEQUINHO 3D AO LADO) ===== */
+.contato-section {
+  padding: 12px 0 80px;
+}
+
+.contato-card {
+  border-radius: 30px;
+  padding: clamp(24px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.contato-details {
+  margin: 18px 0;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  box-shadow: 0 18px 36px rgba(147, 51, 234, 0.18);
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.sobre-gigi-3d {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.contato-gigi-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contato-gigi-3d {
+  width: clamp(190px, 22vw, 270px);
+  height: auto;
+  filter: drop-shadow(0 20px 34px rgba(147, 51, 234, 0.2));
+  animation: gentleFloat 5.8s ease-in-out infinite;
 }
 
 .sobre-title-row {
@@ -1019,7 +1120,8 @@ a {
 /* ===== RESPONSIVO ===== */
 @media (max-width: 1024px) {
   .hero-grid,
-  .sobre-card {
+  .sobre-card,
+  .contato-card {
     grid-template-columns: 1fr;
   }
   .bento-strip,
@@ -1067,16 +1169,15 @@ a {
   .hero-float-play {
     width: 58px;
   }
+  .hero-fox-3d {
+    width: 102px;
+    right: 0;
+    bottom: 0;
+  }
   .bento-strip,
   .folders-grid,
   .sobre-meta-grid {
     grid-template-columns: 1fr;
-  }
-  .sobre-avatar-badge {
-    right: 10px;
-    bottom: 10px;
-    width: 104px;
-    height: 122px;
   }
   .masonry-grid {
     column-count: 1;

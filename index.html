@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Giovanna Lobo — Fotografia &amp; Audiovisual</title>
-  <meta name="description" content="Portfólio de Giovanna Lobo em Brasília-DF: Casamentos, Retratos, Intervenção Cultural, Red Bull UnB, Meskla 2026 e Vídeos Real Time." />
+  <title>Giovanna Lobo — Audiovisual, Edição de Vídeo &amp; Marketing</title>
+  <meta name="description" content="Portfólio de Giovanna Lobo em Brasília-DF: Edição de Vídeo, Marketing Digital, Cobertura Real Time, Vídeos e Fotografia." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,18 +13,18 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 <body>
-  <!-- Navegação flutuante em vidro fosco claro (estética pastel lavender & pink) -->
+  <!-- Navegação flutuante em vidro fosco -->
   <header class="top-nav glass-surface">
-    <a href="#inicio" class="nav-brand-wrap" aria-label="Voltar ao início">
-      <span class="nav-brand-icon"><i class="fa-solid fa-camera"></i></span>
+    <a href="#inicio" id="nav-home-link" class="nav-brand-wrap" aria-label="Voltar ao início">
+      <span class="nav-brand-icon"><i class="fa-solid fa-clapperboard"></i></span>
       <span class="nav-brand-logo">Giovanna Lobo</span>
     </a>
 
     <nav class="nav-links" aria-label="Navegação principal">
-      <a href="#pastas">Pastas</a>
-      <a href="#explorar">Galeria</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
+      <a href="#inicio" data-go-home>Início</a>
+      <a href="#pastas" data-go-home="pastas">Pastas</a>
+      <a href="#sobre" data-go-home="sobre">Sobre</a>
+      <a href="#contato" data-go-home="contato">Contato</a>
     </nav>
 
     <a id="nav-wa" href="#" target="_blank" rel="noopener noreferrer" class="nav-cta">
@@ -34,177 +34,224 @@
   </header>
 
   <main>
-    <!-- ===== HERO PASTEL GLASSMORPHISM ===== -->
-    <section id="inicio" class="hero-section">
-      <canvas id="butterflies-canvas" class="butterflies-canvas" aria-hidden="true"></canvas>
+    <!-- ===== VIEW PRINCIPAL (INÍCIO + PASTAS + SOBRE + CONTATO) ===== -->
+    <div id="home-view">
+      <!-- HERO PASTEL GLASSMORPHISM -->
+      <section id="inicio" class="hero-section">
+        <canvas id="butterflies-canvas" class="butterflies-canvas" aria-hidden="true"></canvas>
 
-      <div class="section-container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-badges">
-            <span class="pastel-badge badge-lilac"><i class="fa-solid fa-star"></i> PORTFÓLIO 2026</span>
-            <span class="pastel-badge badge-pink">BRASÍLIA · DF</span>
-          </div>
-
-          <!-- Escrita "PORTFÓLIO" translúcida conforme pedido -->
-          <div class="hero-watermark" aria-hidden="true">PORTFÓLIO</div>
-
-          <h1 class="hero-title">
-            AUDIOVISUAL &amp;<br />
-            FOTOGRAFIA
-          </h1>
-
-          <p class="hero-subtitle">
-            Transformando visões em realidade através da luz natural, retratos, coberturas em tempo real e direção criativa.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#pastas" class="btn-primary">
-              <span>Explorar Pastas</span>
-              <i class="fa-regular fa-folder-open"></i>
-            </a>
-            <a href="#sobre" class="btn-glass glass-surface">
-              <span>Sobre a Gigi</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-glow-orb" aria-hidden="true"></div>
-          <img
-            src="/assets/img/elements/camera-3d.png"
-            alt="Câmera 3D translúcida lilás com laço rosa"
-            class="hero-camera-3d"
-            loading="eager"
-          />
-          <img
-            src="/assets/img/elements/play-3d.png"
-            alt="Elemento play 3D rosa"
-            class="hero-float-el hero-float-play"
-            aria-hidden="true"
-          />
-        </div>
-      </div>
-
-      <!-- Bento Preview Cards (estética da referência) -->
-      <div class="section-container bento-strip">
-        <a href="#pastas" class="bento-card glass-surface" data-jump-folder="videos">
-          <div class="bento-head">
-            <span class="bento-kicker">REELS &amp; COBERTURA</span>
-            <h3>Vídeos em Destaque</h3>
-          </div>
-          <div class="bento-media bento-showreel">
-            <img src="/assets/img/elements/play-3d.png" alt="Play 3D" class="bento-el-play" />
-            <span class="bento-pill">9 vídeos · Real Time</span>
-          </div>
-        </a>
-
-        <a href="#pastas" class="bento-card glass-surface" data-jump-folder="casamento">
-          <div class="bento-head">
-            <span class="bento-kicker">ACERVO FOTOGRÁFICO</span>
-            <h3>75+ Registros</h3>
-          </div>
-          <div class="bento-media bento-lens">
-            <img src="/assets/img/elements/lente-3d.png" alt="Lente 3D" class="bento-el-lens" />
-          </div>
-          <div class="bento-tags">
-            <span>Casamento</span>
-            <span>Retrato</span>
-            <span>Eventos</span>
-          </div>
-        </a>
-
-        <a href="#pastas" class="bento-card glass-surface" data-jump-folder="meskla">
-          <div class="bento-head">
-            <span class="bento-kicker">PASTAS DE TRABALHO</span>
-            <h3>Eventos &amp; Cultura</h3>
-          </div>
-          <div id="bento-mini-thumbs" class="bento-mini-thumbs"></div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ===== PASTAS DO PORTFÓLIO ===== -->
-    <section id="pastas" class="folders-section">
-      <div class="section-container">
-        <div class="section-head-row">
-          <div>
-            <span class="pastel-badge badge-lilac"><i class="fa-regular fa-folder-open"></i> ACERVO ORGANIZADO</span>
-            <h2 class="section-heading">Pastas do Portfólio</h2>
-            <p class="section-lead">
-              Selecione uma pasta para abrir todas as fotografias em alta resolução ou assistir aos vídeos produzidos em tempo real.
-            </p>
-          </div>
-          <img src="/assets/img/elements/lente-3d.png" alt="" class="section-deco-el" aria-hidden="true" />
-        </div>
-
-        <div id="folders-grid" class="folders-grid" role="tablist" aria-label="Pastas de projetos"></div>
-      </div>
-    </section>
-
-    <!-- ===== CONTEÚDO DA PASTA SELECIONADA ===== -->
-    <section id="explorar" class="explorer-section">
-      <div class="section-container">
-        <div id="folder-viewer" class="folder-viewer glass-surface"></div>
-      </div>
-    </section>
-
-    <!-- ===== SOBRE MIM (COM A PERSONAGEM 3D DA GIGI) ===== -->
-    <section id="sobre" class="sobre-section">
-      <div class="section-container">
-        <div class="sobre-card glass-surface">
-          <div class="sobre-visual-col">
-            <div class="sobre-photo-wrap">
-              <img
-                src="/optimized/featured/sobre-1920.webp"
-                alt="Giovanna Lobo segurando sua câmera"
-                class="sobre-photo"
-                loading="lazy"
-              />
-            </div>
-            <!-- Personagem 3D da Gigi reposicionada fora da capa -->
-            <div class="sobre-avatar-badge glass-surface" title="Gigi 3D">
-              <img
-                src="/assets/img/giovanna-cartoon-3d.png"
-                alt="Giovanna Lobo 3D"
-                class="sobre-gigi-3d"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          <div class="sobre-content-col">
-            <div class="sobre-title-row">
-              <div>
-                <span class="pastel-badge badge-pink"><i class="fa-regular fa-user"></i> SOBRE MIM</span>
-                <h2 class="section-heading">Giovanna Lobo Caridade</h2>
-              </div>
-              <img src="/assets/img/elements/microfone-3d.png" alt="" class="sobre-mic-3d" aria-hidden="true" />
+        <div class="section-container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badges">
+              <span class="pastel-badge badge-lilac"><i class="fa-solid fa-star"></i> PORTFÓLIO 2026</span>
+              <span class="pastel-badge badge-pink">VÍDEO · MARKETING · FOTO</span>
             </div>
 
-            <p class="sobre-quote" id="profile-quote"></p>
-            <p class="sobre-text" id="profile-bio"></p>
-            <p class="sobre-text">
-              Meu estilo fotográfico é guiado pela emoção e pelo uso da luz natural. Cada clique busca retratar a essência real de quem vive o momento — em casamentos, ensaios de retrato, intervenções culturais ou coberturas ao vivo.
+            <div class="hero-watermark" aria-hidden="true">PORTFÓLIO</div>
+
+            <h1 class="hero-title">
+              AUDIOVISUAL,<br />
+              VÍDEO &amp; MARKETING
+            </h1>
+
+            <p class="hero-subtitle">
+              Edição de vídeo, estratégias de marketing, cobertura em tempo real e produção audiovisual — com a fotografia integrando parte dos projetos.
             </p>
 
-            <div class="sobre-meta-grid">
-              <div class="meta-box">
-                <h3><i class="fa-solid fa-graduation-cap"></i> Formação &amp; Atuação</h3>
-                <ul id="profile-edu"></ul>
+            <div class="hero-actions">
+              <a href="#pastas" class="btn-primary">
+                <span>Abrir Pastas</span>
+                <i class="fa-regular fa-folder-open"></i>
+              </a>
+              <a href="#sobre" class="btn-glass glass-surface">
+                <span>Sobre a Gigi</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-glow-orb" aria-hidden="true"></div>
+            <img
+              src="/assets/img/elements/camera-3d.png"
+              alt="Câmera 3D translúcida lilás com laço rosa"
+              class="hero-camera-3d"
+              loading="eager"
+            />
+            <img
+              src="/assets/img/elements/play-3d.png"
+              alt="Elemento play 3D rosa"
+              class="hero-float-el hero-float-play"
+              aria-hidden="true"
+            />
+            <img
+              src="/assets/img/raposinha-3d.png"
+              alt="Raposinha brincando com borboletas"
+              class="hero-fox-3d"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+        <!-- Bento Preview Cards -->
+        <div class="section-container bento-strip">
+          <button type="button" class="bento-card glass-surface" data-open-folder="videos">
+            <div class="bento-head">
+              <span class="bento-kicker">EDIÇÃO DE VÍDEO &amp; REELS</span>
+              <h3>Vídeos &amp; Real Time</h3>
+            </div>
+            <div class="bento-media bento-showreel">
+              <img src="/assets/img/elements/play-3d.png" alt="Play 3D" class="bento-el-play" />
+              <span class="bento-pill">9 vídeos · Reels &amp; Vinhetas</span>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card glass-surface" data-open-folder="meskla">
+            <div class="bento-head">
+              <span class="bento-kicker">MARKETING &amp; EVENTOS</span>
+              <h3>Coberturas &amp; Marcas</h3>
+            </div>
+            <div class="bento-media bento-lens">
+              <img src="/assets/img/elements/claquete-3d.png" alt="Claquete 3D" class="bento-el-lens" />
+            </div>
+            <div class="bento-tags">
+              <span>Social Media</span>
+              <span>Real Time</span>
+              <span>Eventos</span>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card glass-surface" data-open-folder="casamento">
+            <div class="bento-head">
+              <span class="bento-kicker">FOTOGRAFIA NOS PROJETOS</span>
+              <h3>Registros &amp; Ensaios</h3>
+            </div>
+            <div id="bento-mini-thumbs" class="bento-mini-thumbs"></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- PASTAS DO PORTFÓLIO -->
+      <section id="pastas" class="folders-section">
+        <div class="section-container">
+          <div class="section-head-row">
+            <div>
+              <span class="pastel-badge badge-lilac"><i class="fa-regular fa-folder-open"></i> PASTAS DO PORTFÓLIO</span>
+              <h2 class="section-heading">Escolha uma pasta para abrir</h2>
+              <p class="section-lead">
+                Cada pasta abre sua própria página dedicada com os vídeos ou fotografias em qualidade máxima.
+              </p>
+            </div>
+            <img src="/assets/img/elements/lente-3d.png" alt="" class="section-deco-el" aria-hidden="true" />
+          </div>
+
+          <div id="folders-grid" class="folders-grid"></div>
+        </div>
+      </section>
+
+      <!-- SOBRE MIM (FOTO EM ALTA RESOLUÇÃO SEM CORTE) -->
+      <section id="sobre" class="sobre-section">
+        <div class="section-container">
+          <div class="sobre-card glass-surface">
+            <div class="sobre-visual-col">
+              <div class="sobre-photo-wrap">
+                <img
+                  src="/assets/img/sobre-original.jpg"
+                  alt="Giovanna Lobo"
+                  class="sobre-photo"
+                  loading="eager"
+                />
               </div>
-              <div class="meta-box" id="contato">
-                <h3><i class="fa-regular fa-paper-plane"></i> Contato Direto</h3>
-                <p id="profile-phone"></p>
-                <p id="profile-mail"></p>
-                <div class="sobre-links">
-                  <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-                  <a id="link-instagram" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> @pictures_gl</a>
-                  <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            </div>
+
+            <div class="sobre-content-col">
+              <div class="sobre-title-row">
+                <div>
+                  <span class="pastel-badge badge-pink"><i class="fa-regular fa-user"></i> SOBRE MIM</span>
+                  <h2 class="section-heading">Giovanna Lobo Caridade</h2>
+                </div>
+                <img src="/assets/img/elements/microfone-3d.png" alt="" class="sobre-mic-3d" aria-hidden="true" />
+              </div>
+
+              <p class="sobre-quote" id="profile-quote"></p>
+              <p class="sobre-text" id="profile-bio"></p>
+              <p class="sobre-text">
+                Não atuo apenas como fotógrafa: meu foco principal está na edição de vídeo, marketing digital, criação de conteúdo para redes sociais e coberturas audiovisuais em tempo real — usando também a fotografia para complementar histórias e campanhas.
+              </p>
+
+              <div class="sobre-meta-grid">
+                <div class="meta-box">
+                  <h3><i class="fa-solid fa-graduation-cap"></i> Formação &amp; Atuação</h3>
+                  <ul id="profile-edu"></ul>
+                </div>
+                <div class="meta-box">
+                  <h3><i class="fa-solid fa-briefcase"></i> Áreas de Trabalho</h3>
+                  <ul>
+                    <li>• Edição de Vídeo &amp; Reels</li>
+                    <li>• Marketing &amp; Social Media</li>
+                    <li>• Cobertura Real Time &amp; Fotografia</li>
+                  </ul>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- CONTATO DIRETO (COM O BONEQUINHO 3D AO LADO) -->
+      <section id="contato" class="contato-section">
+        <div class="section-container">
+          <div class="contato-card glass-surface">
+            <div class="contato-info-col">
+              <span class="pastel-badge badge-lilac"><i class="fa-regular fa-paper-plane"></i> CONTATO DIRETO</span>
+              <h2 class="section-heading">Vamos tirar seu projeto do papel?</h2>
+              <p class="section-lead">
+                Disponível para edição de vídeo, campanhas de marketing, cobertura em tempo real e ensaios fotográficos em Brasília e região.
+              </p>
+              <div class="contato-details">
+                <p id="profile-phone"></p>
+                <p id="profile-mail"></p>
+              </div>
+              <div class="sobre-links">
+                <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <i class="fa-brands fa-whatsapp"></i>
+                  <span>Chamar no WhatsApp</span>
+                </a>
+                <a id="link-instagram" href="#" target="_blank" rel="noopener noreferrer" class="btn-glass glass-surface">
+                  <i class="fa-brands fa-instagram"></i>
+                  <span>@pictures_gl</span>
+                </a>
+                <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="btn-glass glass-surface">
+                  <i class="fa-brands fa-linkedin"></i>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contato-gigi-col">
+              <img
+                src="/assets/img/giovanna-cartoon-3d.png"
+                alt="Giovanna Lobo 3D"
+                class="contato-gigi-3d"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== VIEW DEDICADA DA PASTA ABERTA (ISOLADA, SEM SOBRE MIM EMBAIXO) ===== -->
+    <section id="folder-view" class="folder-view-page" hidden>
+      <div class="section-container">
+        <div class="folder-topbar glass-surface">
+          <button type="button" id="btn-back-folders" class="btn-back-home">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Voltar às Pastas</span>
+          </button>
+          <div id="folder-tabs-strip" class="folder-tabs-strip" role="tablist" aria-label="Alternar pasta"></div>
+        </div>
+
+        <div id="folder-viewer" class="folder-viewer glass-surface"></div>
       </div>
     </section>
   </main>
