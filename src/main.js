@@ -342,60 +342,100 @@ function initHeroScene() {
     const isRunning = state === 'run';
     const stride = isRunning ? Math.sin(t * 0.22) * 7 : 0;
     const bob = isRunning ? Math.abs(Math.sin(t * 0.22)) * -3.5 : 0;
+    const hairFlow = isRunning ? Math.sin(t * 0.18) * 3 : Math.sin(t * 0.06) * 1.2;
 
     ctx.save();
     ctx.translate(x, groundY + bob);
     ctx.scale(dir, 1);
 
+    // Sombra suave no chão
     ctx.fillStyle = 'rgba(147, 51, 234, 0.16)';
     ctx.beginPath();
     ctx.ellipse(0, 14 - bob, 15, 4.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = '#7e22ce';
-    ctx.lineWidth = 4.4;
+    // Cabelo longo mel/loiro escuro ondulando atrás
+    ctx.fillStyle = '#b9834e';
+    ctx.beginPath();
+    ctx.moveTo(-4, -27);
+    ctx.quadraticCurveTo(-17 - hairFlow * 0.6, -18, -15 - hairFlow, -2);
+    ctx.quadraticCurveTo(-12 - hairFlow * 0.5, 4, -5, 1);
+    ctx.quadraticCurveTo(-3, -12, -4, -27);
+    ctx.fill();
+
+    // Pernas
+    ctx.strokeStyle = '#f3c3af';
+    ctx.lineWidth = 4;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(-4, 4);
-    ctx.lineTo(-4 + stride, 14);
+    ctx.moveTo(-3.5, 5);
+    ctx.lineTo(-3.5 + stride, 14);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(4, 4);
-    ctx.lineTo(4 - stride, 14);
+    ctx.moveTo(3.5, 5);
+    ctx.lineTo(3.5 - stride, 14);
     ctx.stroke();
 
-    ctx.fillStyle = '#c084fc';
+    // Shortinho jeans azul claro
+    ctx.fillStyle = '#6c91c7';
     ctx.beginPath();
-    ctx.roundRect(-9.5, -13, 19, 19, 8.5);
+    ctx.roundRect(-8, 1, 16, 7, 3);
     ctx.fill();
 
-    ctx.fillStyle = '#fde6da';
+    // Regata preta da Gigi
+    ctx.fillStyle = '#231b2e';
     ctx.beginPath();
-    ctx.arc(0, -21, 10.8, 0, Math.PI * 2);
+    ctx.roundRect(-7.5, -13, 15, 15, 5);
     ctx.fill();
 
-    ctx.fillStyle = '#a855f7';
+    // Pescoço e cabecinha
+    ctx.fillStyle = '#f9d2c0';
     ctx.beginPath();
-    ctx.arc(-1, -24, 10.8, Math.PI * 0.9, Math.PI * 2.1);
+    ctx.arc(0, -21, 10.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Topo e franja do cabelo mel com mecha iluminada
+    ctx.fillStyle = '#c8935c';
+    ctx.beginPath();
+    ctx.arc(-1, -24, 10.8, Math.PI * 0.85, Math.PI * 2.08);
+    ctx.fill();
+    ctx.fillStyle = '#dfaf78';
+    ctx.beginPath();
+    ctx.ellipse(-2, -29, 6, 2.2, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Brinquinhos de coração rosa
+    ctx.fillStyle = '#f472b6';
+    ctx.beginPath();
+    ctx.arc(-4.5, -17.5, 1.8, 0, Math.PI * 2);
     ctx.fill();
 
     // Bochecha rosada
-    ctx.fillStyle = 'rgba(244, 114, 182, 0.38)';
+    ctx.fillStyle = 'rgba(244, 114, 182, 0.42)';
     ctx.beginPath();
     ctx.ellipse(3.5, -18, 2.8, 1.8, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = '#2e1065';
+    // Olhinho castanho + sorrisinho
+    ctx.fillStyle = '#2b1636';
     ctx.beginPath();
-    ctx.arc(5.2, -20.8, 1.8, 0, Math.PI * 2);
+    ctx.arc(5, -20.8, 1.8, 0, Math.PI * 2);
     ctx.fill();
 
-    const camY = isRunning ? -4 : -13;
+    // Óculos geométricos fininhos (estilo da Gigi)
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(1.8, -23.5, 6.2, 5.2, 1.5);
+    ctx.stroke();
+
+    // Braço + Câmera rosa/lilás (levantada quando para pra tirar foto!)
+    const camY = isRunning ? -4 : -13.5;
     const camX = isRunning ? 10 : 13.5;
 
-    ctx.strokeStyle = '#f9c7b8';
-    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = '#f9d2c0';
+    ctx.lineWidth = 3.4;
     ctx.beginPath();
     ctx.moveTo(3, -8);
     ctx.lineTo(camX - 2, camY + 1);
@@ -403,11 +443,15 @@ function initHeroScene() {
 
     ctx.fillStyle = '#f472b6';
     ctx.beginPath();
-    ctx.roundRect(camX - 4, camY - 4, 11.5, 8.5, 2.5);
+    ctx.roundRect(camX - 4, camY - 4, 12, 8.5, 2.5);
+    ctx.fill();
+    ctx.fillStyle = '#d8b4fe';
+    ctx.beginPath();
+    ctx.arc(camX + 2.5, camY, 2.8, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(camX + 2.5, camY, 2.5, 0, Math.PI * 2);
+    ctx.arc(camX + 2.5, camY, 1.4, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();

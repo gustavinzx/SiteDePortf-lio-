@@ -31,10 +31,12 @@ body {
   color: var(--ink);
   background-color: #f8f3fc;
   background-image:
-    radial-gradient(circle at 12% 10%, rgba(244, 114, 182, 0.22) 0%, transparent 42%),
-    radial-gradient(circle at 88% 16%, rgba(192, 132, 252, 0.24) 0%, transparent 45%),
-    radial-gradient(circle at 75% 75%, rgba(251, 207, 232, 0.35) 0%, transparent 48%),
-    linear-gradient(165deg, #fdfaff 0%, #f4ecfb 48%, #fceff7 100%);
+    radial-gradient(circle at 10% 8%, rgba(244, 114, 182, 0.28) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(192, 132, 252, 0.30) 0%, transparent 44%),
+    radial-gradient(circle at 50% 42%, rgba(224, 231, 255, 0.45) 0%, transparent 52%),
+    radial-gradient(circle at 18% 72%, rgba(233, 213, 255, 0.36) 0%, transparent 46%),
+    radial-gradient(circle at 82% 84%, rgba(251, 207, 232, 0.42) 0%, transparent 46%),
+    linear-gradient(165deg, #fefcff 0%, #f3e8ff 46%, #fcebf5 100%);
   overflow-x: hidden;
   line-height: 1.6;
 }
