@@ -31,6 +31,29 @@ let activeFolderId = null;
 let lbItems = [];
 let lbIndex = 0;
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeHref(url) {
+  const raw = String(url ?? '').trim();
+  if (raw === '#' || raw.startsWith('/')) return raw;
+  try {
+    const parsed = new URL(raw, window.location.origin);
+    if (['https:', 'http:', 'mailto:'].includes(parsed.protocol)) {
+      return parsed.href;
+    }
+  } catch {
+    return '#';
+  }
+  return '#';
+}
+
 function drawPastelButterfly(ctx, b, t) {
   const flap = Math.abs(Math.sin(t * b.flapSpeed + b.phase));
   const wingW = b.size * (0.32 + flap * 0.68);
@@ -578,7 +601,7 @@ function hydrateProfile() {
 
   if (quote) quote.textContent = `“${PERFIL.fraseDestaque}”`;
   if (bio) bio.textContent = PERFIL.bioCurta;
-  if (edu) edu.innerHTML = PERFIL.formacao.map((f) => `<li>• ${f}</li>`).join('');
+  if (edu) edu.innerHTML = PERFIL.formacao.map((f) => `<li>• ${escapeHtml(f)}</li>`).join('');
   if (phone) phone.textContent = `WhatsApp: ${PERFIL.contatos.whatsappNumero}`;
   if (mail) mail.textContent = `E-mail: ${PERFIL.contatos.email}`;
 
@@ -593,7 +616,7 @@ function hydrateProfile() {
   };
   Object.entries(links).forEach(([id, href]) => {
     const el = document.getElementById(id);
-    if (el) el.href = href;
+    if (el) el.href = safeHref(href);
   });
 }
 
