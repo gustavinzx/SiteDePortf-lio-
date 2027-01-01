@@ -50,7 +50,7 @@ async function processImage(srcPath, outBaseRel) {
     await sharp(srcPath)
       .rotate()
       .resize({ width: size, height: size, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: size === 512 ? 78 : 84 })
+      .webp({ quality: size === 512 ? 86 : size === 1024 ? 92 : 96 })
       .toFile(outFile);
   }
 

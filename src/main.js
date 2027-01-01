@@ -11,7 +11,7 @@ const FOLDERS = [
     descricao: cap.descricao,
     tipo: 'fotos',
     countLabel: `${cap.fotos.length} fotos`,
-    previews: cap.fotos.slice(0, 3).map((f) => f.w1024 || f.w1920),
+    previews: cap.fotos.slice(0, 3).map((f) => f.w1920 || f.w1024),
     fotos: cap.fotos,
     deco: '/assets/img/elements/lente-3d.png',
   })),
@@ -691,7 +691,7 @@ function hydrateBentoThumbs() {
     .map((id) => GALLERY_CHAPTERS.find((c) => c.id === id))
     .filter((c) => c && c.fotos?.length);
   wrap.innerHTML = picks
-    .map((c) => `<img src="${c.fotos[0].w1024 || c.fotos[0].w1920}" alt="${c.titulo}" loading="eager" />`)
+    .map((c) => `<img src="${c.fotos[0].w1920 || c.fotos[0].w1024}" alt="${c.titulo}" loading="eager" />`)
     .join('');
 }
 
