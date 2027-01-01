@@ -13,6 +13,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 <body>
+  <!-- Borboletas discretas voando por todo o site -->
+  <canvas id="butterflies-canvas" class="butterflies-canvas" aria-hidden="true"></canvas>
+
   <!-- Navegação flutuante em vidro fosco -->
   <header class="top-nav glass-surface">
     <a href="#inicio" id="nav-home-link" class="nav-brand-wrap" aria-label="Voltar ao início">
@@ -38,8 +41,6 @@
     <div id="home-view">
       <!-- HERO PASTEL GLASSMORPHISM -->
       <section id="inicio" class="hero-section">
-        <canvas id="butterflies-canvas" class="butterflies-canvas" aria-hidden="true"></canvas>
-
         <div class="section-container hero-grid">
           <div class="hero-copy">
             <div class="hero-badges">
@@ -228,12 +229,15 @@
             </div>
 
             <div class="contato-gigi-col">
-              <img
-                src="/assets/img/giovanna-cartoon-3d.png"
-                alt="Giovanna Lobo 3D"
-                class="contato-gigi-3d"
-                loading="lazy"
-              />
+              <div class="contato-gigi-stage">
+                <div class="contato-lens-flash" aria-hidden="true"></div>
+                <img
+                  src="/assets/img/giovanna-cartoon-3d.png"
+                  alt="Giovanna Lobo 3D tirando foto"
+                  class="contato-gigi-3d"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </div>

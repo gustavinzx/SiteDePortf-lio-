@@ -177,12 +177,18 @@ a {
 }
 
 .butterflies-canvas {
-  position: absolute;
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-grid {
@@ -328,13 +334,30 @@ a {
   height: auto;
   z-index: 4;
   filter: drop-shadow(0 18px 26px rgba(147, 51, 234, 0.2));
-  animation: foxPlay 6s ease-in-out infinite;
-  pointer-events: none;
+  transform-origin: bottom center;
+  animation: foxHopPlay 2.8s cubic-bezier(0.36, 0, 0.66, 1) infinite;
+  cursor: pointer;
 }
 
-@keyframes foxPlay {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-10px) rotate(3deg); }
+@keyframes foxHopPlay {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1) rotate(-2deg);
+  }
+  12% {
+    transform: translateY(3px) scale(1.04, 0.94) rotate(-3deg);
+  }
+  38% {
+    transform: translateY(-24px) scale(0.97, 1.04) rotate(5deg);
+  }
+  62% {
+    transform: translateY(0) scale(1.03, 0.95) rotate(-1deg);
+  }
+  76% {
+    transform: translateY(-9px) scale(0.99, 1.02) rotate(3deg);
+  }
+  88% {
+    transform: translateY(0) scale(1, 1) rotate(-2deg);
+  }
 }
 
 @keyframes gentleFloat {
@@ -896,11 +919,61 @@ a {
   justify-content: center;
 }
 
+.contato-gigi-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contato-lens-flash {
+  position: absolute;
+  left: 24%;
+  top: 40%;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(244, 114, 182, 0.55) 45%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  animation: photoSnapFlash 4.2s ease-out infinite;
+}
+
 .contato-gigi-3d {
+  position: relative;
+  z-index: 2;
   width: clamp(190px, 22vw, 270px);
   height: auto;
   filter: drop-shadow(0 20px 34px rgba(147, 51, 234, 0.2));
-  animation: gentleFloat 5.8s ease-in-out infinite;
+  animation: gigiSnapPhoto 4.2s ease-in-out infinite;
+}
+
+@keyframes gigiSnapPhoto {
+  0%, 68%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  76% {
+    transform: translateY(-8px) rotate(-2.5deg) scale(1.02);
+  }
+  84% {
+    transform: translateY(-4px) rotate(1.5deg) scale(1.03);
+  }
+}
+
+@keyframes photoSnapFlash {
+  0%, 77%, 100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  80% {
+    opacity: 0.95;
+    transform: scale(1.45);
+  }
+  90% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
 }
 
 .sobre-title-row {

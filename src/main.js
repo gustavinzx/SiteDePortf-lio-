@@ -42,10 +42,8 @@ function initButterflies() {
   let height = 0;
 
   const resize = () => {
-    const parent = canvas.parentElement;
-    if (!parent) return;
-    width = parent.clientWidth;
-    height = parent.clientHeight;
+    width = window.innerWidth;
+    height = window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * dpr;
     canvas.height = height * dpr;
@@ -54,15 +52,15 @@ function initButterflies() {
   resize();
   window.addEventListener('resize', resize);
 
-  const butterflies = Array.from({ length: 10 }, (_, i) => ({
+  const butterflies = Array.from({ length: 14 }, (_, i) => ({
     x: Math.random() * (width || 1200),
-    y: Math.random() * (height || 700),
-    vx: 0.25 + Math.random() * 0.3,
-    vy: -0.16 + Math.random() * 0.32,
-    size: 8 + Math.random() * 6,
+    y: Math.random() * (height || 800),
+    vx: (i % 3 === 0 ? -1 : 1) * (0.28 + Math.random() * 0.34),
+    vy: -0.18 + Math.random() * 0.36,
+    size: 8 + Math.random() * 7,
     phase: Math.random() * Math.PI * 2,
-    flapSpeed: 0.08 + Math.random() * 0.04,
-    alpha: 0.24 + Math.random() * 0.18,
+    flapSpeed: 0.09 + Math.random() * 0.05,
+    alpha: 0.22 + Math.random() * 0.18,
     tint: i % 2 === 0 ? '236, 72, 153' : '168, 85, 247',
   }));
 
@@ -100,8 +98,9 @@ function initButterflies() {
     ctx.clearRect(0, 0, width, height);
     butterflies.forEach((b) => {
       b.x += b.vx;
-      b.y += b.vy + Math.sin(frame * 0.02 + b.phase) * 0.16;
+      b.y += b.vy + Math.sin(frame * 0.02 + b.phase) * 0.18;
       if (b.x > width + 30) b.x = -30;
+      if (b.x < -30) b.x = width + 30;
       if (b.y < -30) b.y = height + 30;
       if (b.y > height + 30) b.y = -30;
       drawButterfly(b, frame);
