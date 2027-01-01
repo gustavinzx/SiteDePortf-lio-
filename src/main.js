@@ -190,7 +190,7 @@ function renderActiveFolderContent(folder) {
         .map(
           (f, i) => `
         <div class="masonry-item" data-photo-idx="${i}">
-          <div class="masonry-thumb" style="aspect-ratio: ${f.aspect || 0.75}">
+          <div class="masonry-thumb">
             <img src="${f.w1024 || f.w1920}" alt="${f.alt}" loading="eager" decoding="async" />
           </div>
         </div>
