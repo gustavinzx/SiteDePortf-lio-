@@ -1,54 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <defs>
-    <linearGradient id="glBg" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bgGrad" x1="8" y1="8" x2="112" y2="112" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fdf2f8"/>
-      <stop offset="55%" stop-color="#f3e8ff"/>
-      <stop offset="100%" stop-color="#fce7f3"/>
+      <stop offset="50%" stop-color="#f3e8ff"/>
+      <stop offset="100%" stop-color="#fae8ff"/>
     </linearGradient>
-    <linearGradient id="glStroke" x1="20" y1="18" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+    <linearGradient id="glCamGrad" x1="18" y1="24" x2="104" y2="96" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ec4899"/>
-      <stop offset="55%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#db2777"/>
+      <stop offset="52%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
     </linearGradient>
-    <linearGradient id="camFill" x1="36" y1="20" x2="84" y2="48" gradientUnits="userSpaceOnUse">
+    <linearGradient id="lensGrad" x1="34" y1="48" x2="58" y2="74" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#f472b6"/>
-      <stop offset="100%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
     </linearGradient>
   </defs>
 
-  <!-- Fundo suave em vidro pastel -->
-  <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#glBg)" stroke="#f9a8d4" stroke-opacity="0.55" stroke-width="2.5"/>
+  <!-- Fundo suave rosa/lilás -->
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#bgGrad)" stroke="#e9d5ff" stroke-width="2.5"/>
 
-  <!-- Estrelinhas mágicas estilo série da Disney -->
-  <path d="M27 25C27 29.5 29.5 32 34 32C29.5 32 27 34.5 27 39C27 34.5 24.5 32 20 32C24.5 32 27 29.5 27 25Z" fill="#f472b6"/>
-  <path d="M93 21C93 24.2 94.8 26 98 26C94.8 26 93 27.8 93 31C93 27.8 91.2 26 88 26C91.2 26 93 24.2 93 21Z" fill="#c084fc"/>
-  <circle cx="85" cy="18" r="1.8" fill="#f472b6" opacity="0.85"/>
+  <!-- Topo da câmera (visor trapezoidal + botão de disparo que coroam o GL) -->
+  <path d="M36 33L42 22.5C43 20.8 44.8 20 46.8 20H61.2C63.2 20 65 20.8 66 22.5L72 33" stroke="url(#glCamGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="81" y="25" width="12" height="5" rx="2.5" fill="#ec4899"/>
 
-  <!-- Câmera delicada em cima do GL -->
-  <g transform="translate(0, 1)">
-    <!-- Visor / topo da câmera -->
-    <path d="M51 22C52 19.5 54 18.5 56.5 18.5H63.5C66 18.5 68 19.5 69 22L71 25H49L51 22Z" fill="url(#camFill)"/>
-    <!-- Corpo da câmera -->
-    <rect x="40" y="24.5" width="40" height="23.5" rx="7" fill="url(#camFill)"/>
-    <!-- Botão de disparo -->
-    <rect x="44" y="21.5" width="5.5" height="3" rx="1.5" fill="#ec4899"/>
-    <!-- Lente externa -->
-    <circle cx="60" cy="36.2" r="8.2" fill="#ffffff" fill-opacity="0.92"/>
-    <!-- Lente interna com brilho -->
-    <circle cx="60" cy="36.2" r="5.2" fill="url(#glStroke)"/>
-    <circle cx="58.2" cy="34.4" r="1.6" fill="#ffffff" fill-opacity="0.9"/>
-    <!-- Flashzinho -->
-    <circle cx="73.5" cy="30.2" r="1.8" fill="#ffffff" fill-opacity="0.9"/>
-  </g>
+  <!-- G formando o corpo esquerdo + lente da câmera -->
+  <path
+    d="M62 43.5C57.2 38.8 50.8 36.5 43.5 36.8C29.5 37.4 19.5 48.2 19.5 62.5C19.5 76.8 29.8 87.5 44.5 87.5C56.8 87.5 65.5 79.5 66 67.5H48.5"
+    stroke="url(#glCamGrad)"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 
-  <!-- Monograma GL elegante e entrelaçado -->
-  <g stroke="url(#glStroke)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <!-- Letra G -->
-    <path d="M54 63.5C50.5 59.2 44.5 57.5 38.5 59.2C30.5 61.5 26 69.5 27.5 78.2C29 87 36.2 92.5 45 91.5C52 90.7 56.5 85.8 56.5 79.5H45.5"/>
-    <!-- Letra L entrelaçada com curva suave -->
-    <path d="M67 59V85.5C67 89 69.2 91.2 72.8 91.2H89.5"/>
-  </g>
+  <!-- Lente da câmera encaixada dentro do G -->
+  <circle cx="44" cy="62" r="10.5" fill="url(#lensGrad)"/>
+  <circle cx="44" cy="62" r="5" fill="#fdf4ff" fill-opacity="0.35"/>
+  <circle cx="40.5" cy="58.5" r="2.6" fill="#ffffff" fill-opacity="0.92"/>
 
-  <!-- Pequeno coração rosa no detalhe do L -->
-  <path d="M89.5 82.5C89.5 80.8 91.8 80 93 81.4C94.2 80 96.5 80.8 96.5 82.5C96.5 84.7 93 87 93 87C93 87 89.5 84.7 89.5 82.5Z" fill="#ec4899"/>
+  <!-- L formando a lateral direita + base da câmera -->
+  <path
+    d="M78 37.5V80.5C78 84.8 81.2 87.5 85.5 87.5H101.5"
+    stroke="url(#glCamGrad)"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Flash/visor no canto superior direito da câmera -->
+  <circle cx="94" cy="43" r="4" fill="#ec4899"/>
+  <circle cx="93" cy="42" r="1.3" fill="#ffffff" fill-opacity="0.9"/>
+
+  <!-- Estrelinha discreta de brilho -->
+  <path d="M23 23C23 26.2 24.8 28 28 28C24.8 28 23 29.8 23 33C23 29.8 21.2 28 18 28C21.2 28 23 26.2 23 23Z" fill="#f472b6"/>
 </svg>
