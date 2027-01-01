@@ -202,10 +202,10 @@ function renderProjects() {
           </div>
 
           <div class="masonry-grid" id="grid-${cap.id}">
-            ${initialPhotos
+            ${photos
               .map(
                 (f, i) => `
-              <div class="masonry-item" data-gal="${cap.id}" data-idx="${i}">
+              <div class="masonry-item${i >= initialCount ? ' is-extra' : ''}" data-gal="${cap.id}" data-idx="${i}" ${i >= initialCount ? 'hidden' : ''}>
                 <img src="${f.w1024 || f.w1920}" alt="${f.alt}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" />
               </div>
             `
@@ -216,17 +216,6 @@ function renderProjects() {
           ${
             extraPhotos.length > 0
               ? `
-            <div class="masonry-grid" id="more-${cap.id}" hidden style="margin-top: 22px;">
-              ${extraPhotos
-                .map(
-                  (f, i) => `
-                <div class="masonry-item" data-gal="${cap.id}" data-idx="${i + initialCount}">
-                  <img src="${f.w1024 || f.w1920}" alt="${f.alt}" loading="lazy" decoding="async" />
-                </div>
-              `
-                )
-                .join('')}
-            </div>
             <div class="gallery-expand-wrap">
               <button type="button" class="expand-btn glass-pill" data-toggle-more="${cap.id}">
                 <span>Ver todas as ${photos.length} fotos</span>
@@ -292,12 +281,16 @@ function renderProjects() {
   container.querySelectorAll('[data-toggle-more]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-toggle-more');
-      const grid = document.getElementById(`more-${id}`);
+      const grid = document.getElementById(`grid-${id}`);
       if (!grid) return;
-      const isHidden = grid.hidden;
-      grid.hidden = !isHidden;
+      const extras = Array.from(grid.querySelectorAll('.is-extra'));
+      if (!extras.length) return;
+      const isCurrentlyHidden = extras[0].hidden;
+      extras.forEach((el) => {
+        el.hidden = !isCurrentlyHidden;
+      });
       const cap = GALLERY_CHAPTERS.find((c) => c.id === id);
-      btn.innerHTML = isHidden
+      btn.innerHTML = isCurrentlyHidden
         ? '<span>Recolher fotos</span><i class="fa-solid fa-chevron-up"></i>'
         : `<span>Ver todas as ${cap?.fotos.length || ''} fotos</span><i class="fa-solid fa-images"></i>`;
     });
