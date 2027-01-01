@@ -2,18 +2,36 @@ import './styles/main.css';
 import { CAPITULOS, PERFIL, VIDEOS } from './data/conteudo.js';
 
 const GALLERY_CHAPTERS = CAPITULOS.filter((c) => c.tipo === 'galeria');
-const CHAPTER_ICONS = {
-  casamento: 'fa-solid fa-ring',
-  retrato: 'fa-solid fa-camera',
-  intervencao: 'fa-solid fa-masks-theater',
-  redbull: 'fa-solid fa-bolt',
-  meskla: 'fa-solid fa-music',
-};
 
+const FOLDERS = [
+  ...GALLERY_CHAPTERS.map((cap) => ({
+    id: cap.id,
+    titulo: cap.titulo,
+    subtitulo: cap.subtitulo,
+    descricao: cap.descricao,
+    tipo: 'fotos',
+    countLabel: `${cap.fotos.length} fotos`,
+    previews: cap.fotos.slice(0, 3).map((f) => f.w512 || f.w1024),
+    fotos: cap.fotos,
+    deco: '/assets/img/elements/lente-3d.png',
+  })),
+  {
+    id: 'videos',
+    titulo: 'Vídeos & Real Time',
+    subtitulo: 'Audiovisual & Stories',
+    descricao: 'Captação, edição e publicação em tempo real para Stories, ativações de marca, vinhetas e conteúdos para redes sociais.',
+    tipo: 'videos',
+    countLabel: `${VIDEOS.length} vídeos`,
+    previews: VIDEOS.slice(0, 3).map((v) => v.poster?.w512 || ''),
+    deco: '/assets/img/elements/claquete-3d.png',
+  },
+];
+
+let activeFolderId = FOLDERS[0]?.id || 'casamento';
 let lbItems = [];
 let lbIndex = 0;
 
-// ===== BORBOLETAS DISCRETAS VOANDO AO FUNDO DA CAPA =====
+// ===== BORBOLETAS DISCRETAS EM TONS PASTEL =====
 function initButterflies() {
   const canvas = document.getElementById('butterflies-canvas');
   if (!canvas) return;
@@ -36,25 +54,16 @@ function initButterflies() {
   resize();
   window.addEventListener('resize', resize);
 
-  const butterflies = Array.from({ length: 10 }, (_, i) => ({
+  const butterflies = Array.from({ length: 8 }, (_, i) => ({
     x: Math.random() * (width || 1200),
-    y: Math.random() * (height || 800),
-    vx: 0.28 + Math.random() * 0.35,
-    vy: -0.18 + Math.random() * 0.36,
-    size: 9 + Math.random() * 7,
+    y: Math.random() * (height || 700),
+    vx: 0.25 + Math.random() * 0.3,
+    vy: -0.16 + Math.random() * 0.32,
+    size: 8 + Math.random() * 6,
     phase: Math.random() * Math.PI * 2,
-    flapSpeed: 0.08 + Math.random() * 0.05,
-    alpha: 0.18 + Math.random() * 0.18,
-    tint: i % 2 === 0 ? '249, 168, 212' : '216, 180, 254',
-  }));
-
-  const bokeh = Array.from({ length: 24 }, () => ({
-    x: Math.random() * (width || 1200),
-    y: Math.random() * (height || 800),
-    r: 1.5 + Math.random() * 3.5,
-    vy: -0.12 - Math.random() * 0.22,
-    phase: Math.random() * Math.PI * 2,
-    alpha: 0.12 + Math.random() * 0.22,
+    flapSpeed: 0.08 + Math.random() * 0.04,
+    alpha: 0.22 + Math.random() * 0.16,
+    tint: i % 2 === 0 ? '236, 72, 153' : '168, 85, 247',
   }));
 
   function drawButterfly(b, t) {
@@ -68,7 +77,6 @@ function initButterflies() {
     ctx.rotate(angle);
     ctx.fillStyle = `rgba(${b.tint}, ${b.alpha})`;
 
-    // Asa esquerda
     ctx.beginPath();
     ctx.ellipse(-wingW * 0.55, -wingH * 0.15, wingW * 0.6, wingH * 0.45, -0.35, 0, Math.PI * 2);
     ctx.fill();
@@ -76,7 +84,6 @@ function initButterflies() {
     ctx.ellipse(-wingW * 0.4, wingH * 0.3, wingW * 0.42, wingH * 0.32, 0.35, 0, Math.PI * 2);
     ctx.fill();
 
-    // Asa direita
     ctx.beginPath();
     ctx.ellipse(wingW * 0.55, -wingH * 0.15, wingW * 0.6, wingH * 0.45, 0.35, 0, Math.PI * 2);
     ctx.fill();
@@ -91,43 +98,17 @@ function initButterflies() {
   function animate() {
     frame++;
     ctx.clearRect(0, 0, width, height);
-
-    bokeh.forEach((p) => {
-      p.y += p.vy;
-      if (p.y < -10) {
-        p.y = height + 10;
-        p.x = Math.random() * width;
-      }
-      const pulse = 0.65 + 0.35 * Math.sin(frame * 0.03 + p.phase);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 228, 245, ${p.alpha * pulse})`;
-      ctx.fill();
-    });
-
     butterflies.forEach((b) => {
       b.x += b.vx;
-      b.y += b.vy + Math.sin(frame * 0.02 + b.phase) * 0.18;
-      if (b.x > width + 40) b.x = -40;
-      if (b.y < -40) b.y = height + 40;
-      if (b.y > height + 40) b.y = -40;
+      b.y += b.vy + Math.sin(frame * 0.02 + b.phase) * 0.16;
+      if (b.x > width + 30) b.x = -30;
+      if (b.y < -30) b.y = height + 30;
+      if (b.y > height + 30) b.y = -30;
       drawButterfly(b, frame);
     });
     requestAnimationFrame(animate);
   }
   animate();
-}
-
-function initHeroInteractions() {
-  const gigi = document.getElementById('hero-gigi-3d');
-  const flash = document.getElementById('hero-camera-flash');
-  if (!gigi || !flash) return;
-
-  gigi.addEventListener('click', () => {
-    flash.classList.remove('is-flashing');
-    void flash.offsetWidth;
-    flash.classList.add('is-flashing');
-  });
 }
 
 function hydrateProfile() {
@@ -168,7 +149,6 @@ function openLightbox(items, idx) {
   lbIndex = (idx + items.length) % items.length;
   const item = lbItems[lbIndex];
 
-  // Alta qualidade 1920px no lightbox
   img.src = item.w1920 || item.w1024 || item.src;
   img.alt = item.alt || item.titulo || '';
   if (cap) cap.textContent = `${lbIndex + 1} / ${lbItems.length} — ${item.titulo || ''}`;
@@ -213,148 +193,154 @@ function closeVideoModal() {
   document.body.style.overflow = '';
 }
 
-function renderProjects() {
-  const container = document.getElementById('projects-container');
-  if (!container) return;
+function renderFolders() {
+  const grid = document.getElementById('folders-grid');
+  if (!grid) return;
 
-  const gallerySectionsHtml = GALLERY_CHAPTERS.map((cap) => {
-    const photos = cap.fotos || [];
-    const initialCount = 6;
-    const initialPhotos = photos.slice(0, initialCount);
-    const extraPhotos = photos.slice(initialCount);
-    const icon = CHAPTER_ICONS[cap.id] || 'fa-solid fa-camera';
-
+  grid.innerHTML = FOLDERS.map((folder) => {
+    const isActive = folder.id === activeFolderId;
     return `
-      <section id="${cap.id}" class="full-section reveal-on-scroll">
-        <div class="section-container">
-          <div class="gallery-header">
-            <div>
-              <span class="section-kicker"><i class="${icon}"></i> ${cap.subtitulo}</span>
-              <h2 class="editorial-heading">${cap.titulo}</h2>
-              <p class="gallery-desc">${cap.descricao}</p>
-            </div>
-            <span class="gallery-count glass-pill">${photos.length} Fotografias</span>
-          </div>
-
-          <div class="masonry-grid" id="grid-${cap.id}">
-            ${photos
+      <button
+        type="button"
+        class="folder-card${isActive ? ' is-active' : ''}"
+        role="tab"
+        aria-selected="${isActive}"
+        data-folder-id="${folder.id}"
+      >
+        <span class="folder-tab">
+          <i class="${folder.tipo === 'videos' ? 'fa-solid fa-clapperboard' : 'fa-regular fa-folder'}"></i>
+          ${folder.subtitulo}
+        </span>
+        <div class="folder-body">
+          <div class="folder-preview">
+            ${folder.previews
               .map(
-                (f, i) => `
-              <div class="masonry-item${i >= initialCount ? ' is-extra' : ''}" data-gal="${cap.id}" data-idx="${i}" ${i >= initialCount ? 'hidden' : ''}>
-                <div class="masonry-thumb">
-                  <img src="${f.w1024 || f.w1920}" alt="${f.alt}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" />
-                </div>
+                (src) => `
+              <div class="folder-preview-thumb">
+                <img src="${src}" alt="${folder.titulo}" loading="lazy" />
               </div>
             `
               )
               .join('')}
           </div>
-
-          ${
-            extraPhotos.length > 0
-              ? `
-            <div class="gallery-expand-wrap">
-              <button type="button" class="expand-btn glass-pill" data-toggle-more="${cap.id}">
-                <span>Ver todas as ${photos.length} fotos</span>
-                <i class="fa-solid fa-images"></i>
-              </button>
+          <div class="folder-info">
+            <div>
+              <h3>${folder.titulo}</h3>
+              <p>${folder.tipo === 'videos' ? 'Reels, Stories &amp; Vinheta' : 'Galeria em alta resolução'}</p>
             </div>
-          `
-              : ''
-          }
+            <span class="folder-count">${folder.countLabel}</span>
+          </div>
         </div>
-      </section>
+      </button>
     `;
   }).join('');
 
-  const realtime = VIDEOS.filter((v) => v.categoria === 'realtime');
-  const social = VIDEOS.filter((v) => v.categoria === 'social');
-  const renderVideoGroup = (list) =>
-    list
-      .map(
-        (v) => `
-      <button type="button" class="video-card" data-vid-id="${v.id}">
-        <div class="video-poster-wrap">
-          <img src="${v.poster?.w1024 || v.poster?.w512 || ''}" alt="${v.titulo}" loading="lazy" />
-          <span class="video-play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-        </div>
-        <h4>${v.titulo}</h4>
-        <p>${v.descricao}</p>
-      </button>
-    `
-      )
-      .join('');
-
-  const videosSectionHtml = `
-    <section id="videos" class="full-section reveal-on-scroll">
-      <div class="section-container">
-        <div class="gallery-header">
-          <div>
-            <span class="section-kicker"><i class="fa-solid fa-film"></i> Audiovisual &amp; Stories</span>
-            <h2 class="editorial-heading">Vídeos &amp; Cobertura Real Time</h2>
-            <p class="gallery-desc">Captação, edição e publicação em tempo real para Stories, ativações de marca, vinhetas e conteúdos para redes sociais.</p>
-          </div>
-          <span class="gallery-count glass-pill">${VIDEOS.length} Vídeos</span>
-        </div>
-
-        <h3 class="video-group-heading"><i class="fa-solid fa-bolt"></i> Cobertura Real Time</h3>
-        <div class="video-grid">${renderVideoGroup(realtime)}</div>
-
-        <h3 class="video-group-heading"><i class="fa-solid fa-clapperboard"></i> Vinheta &amp; Redes Sociais</h3>
-        <div class="video-grid">${renderVideoGroup(social)}</div>
-      </div>
-    </section>
-  `;
-
-  container.innerHTML = gallerySectionsHtml + videosSectionHtml;
-
-  container.querySelectorAll('[data-gal]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const cap = GALLERY_CHAPTERS.find((c) => c.id === el.getAttribute('data-gal'));
-      if (cap) openLightbox(cap.fotos, Number(el.getAttribute('data-idx')));
-    });
-  });
-
-  container.querySelectorAll('[data-toggle-more]').forEach((btn) => {
+  grid.querySelectorAll('[data-folder-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-toggle-more');
-      const grid = document.getElementById(`grid-${id}`);
-      if (!grid) return;
-      const extras = Array.from(grid.querySelectorAll('.is-extra'));
-      if (!extras.length) return;
-      const isCurrentlyHidden = extras[0].hidden;
-      extras.forEach((el) => {
-        el.hidden = !isCurrentlyHidden;
-      });
-      const cap = GALLERY_CHAPTERS.find((c) => c.id === id);
-      btn.innerHTML = isCurrentlyHidden
-        ? '<span>Recolher fotos</span><i class="fa-solid fa-chevron-up"></i>'
-        : `<span>Ver todas as ${cap?.fotos.length || ''} fotos</span><i class="fa-solid fa-images"></i>`;
-    });
-  });
-
-  container.querySelectorAll('[data-vid-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const vid = VIDEOS.find((v) => v.id === btn.getAttribute('data-vid-id'));
-      openVideoModal(vid);
+      activeFolderId = btn.getAttribute('data-folder-id');
+      renderFolders();
+      renderActiveFolder();
+      document.getElementById('explorar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 }
 
-function initScrollReveal() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
+function renderActiveFolder() {
+  const viewer = document.getElementById('folder-viewer');
+  if (!viewer) return;
 
-  document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+  const folder = FOLDERS.find((f) => f.id === activeFolderId) || FOLDERS[0];
+  if (!folder) return;
+
+  let bodyHtml = '';
+
+  if (folder.tipo === 'fotos') {
+    bodyHtml = `
+      <div class="masonry-grid">
+        ${folder.fotos
+          .map(
+            (f, i) => `
+          <div class="masonry-item" data-photo-idx="${i}">
+            <div class="masonry-thumb">
+              <img src="${f.w1024 || f.w1920}" alt="${f.alt}" loading="${i < 6 ? 'eager' : 'lazy'}" decoding="async" />
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+  } else {
+    const realtime = VIDEOS.filter((v) => v.categoria === 'realtime');
+    const social = VIDEOS.filter((v) => v.categoria === 'social');
+    const renderGroup = (list) =>
+      list
+        .map(
+          (v) => `
+        <button type="button" class="video-card" data-vid-id="${v.id}">
+          <div class="video-poster-wrap">
+            <img src="${v.poster?.w1024 || v.poster?.w512 || ''}" alt="${v.titulo}" loading="lazy" />
+            <span class="video-play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+          </div>
+          <h4>${v.titulo}</h4>
+          <p>${v.descricao}</p>
+        </button>
+      `
+        )
+        .join('');
+
+    bodyHtml = `
+      <h3 class="video-group-heading"><i class="fa-solid fa-bolt"></i> Cobertura Real Time</h3>
+      <div class="video-grid">${renderGroup(realtime)}</div>
+
+      <h3 class="video-group-heading"><i class="fa-solid fa-clapperboard"></i> Vinheta &amp; Redes Sociais</h3>
+      <div class="video-grid">${renderGroup(social)}</div>
+    `;
+  }
+
+  viewer.innerHTML = `
+    <div class="viewer-header">
+      <div>
+        <div class="viewer-breadcrumb">
+          <i class="fa-regular fa-folder-open"></i>
+          <span>Pastas</span>
+          <span>/</span>
+          <span>${folder.titulo}</span>
+        </div>
+        <h2>${folder.titulo}</h2>
+        <p class="viewer-desc">${folder.descricao}</p>
+      </div>
+      <img src="${folder.deco}" alt="" class="viewer-deco" aria-hidden="true" />
+    </div>
+    ${bodyHtml}
+  `;
+
+  if (folder.tipo === 'fotos') {
+    viewer.querySelectorAll('[data-photo-idx]').forEach((el) => {
+      el.addEventListener('click', () => {
+        openLightbox(folder.fotos, Number(el.getAttribute('data-photo-idx')));
+      });
+    });
+  } else {
+    viewer.querySelectorAll('[data-vid-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vid = VIDEOS.find((v) => v.id === btn.getAttribute('data-vid-id'));
+        openVideoModal(vid);
+      });
+    });
+  }
+}
+
+function bindBentoJumps() {
+  document.querySelectorAll('[data-jump-folder]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      activeFolderId = link.getAttribute('data-jump-folder');
+      renderFolders();
+      renderActiveFolder();
+      document.getElementById('explorar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 }
 
 function bindModals() {
@@ -383,9 +369,21 @@ function bindModals() {
   });
 }
 
+function hydrateBentoThumbs() {
+  const wrap = document.getElementById('bento-mini-thumbs');
+  if (!wrap) return;
+  const picks = ['meskla', 'redbull', 'intervencao', 'casamento']
+    .map((id) => GALLERY_CHAPTERS.find((c) => c.id === id))
+    .filter((c) => c && c.fotos?.length);
+  wrap.innerHTML = picks
+    .map((c) => `<img src="${c.fotos[0].w512 || c.fotos[0].w1024}" alt="${c.titulo}" loading="eager" />`)
+    .join('');
+}
+
 initButterflies();
-initHeroInteractions();
 hydrateProfile();
-renderProjects();
-initScrollReveal();
+hydrateBentoThumbs();
+renderFolders();
+renderActiveFolder();
+bindBentoJumps();
 bindModals();
