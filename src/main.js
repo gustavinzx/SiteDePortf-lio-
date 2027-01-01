@@ -13,7 +13,7 @@ const FOLDERS = [
     countLabel: `${cap.fotos.length} fotos`,
     previews: cap.fotos.slice(0, 3).map((f) => f.w1920 || f.w1024),
     fotos: cap.fotos,
-    deco: '/assets/img/elements/lente-3d.png',
+    deco: '/assets/img/elements/lente-3d.webp',
   })),
   {
     id: 'videos',
@@ -23,7 +23,7 @@ const FOLDERS = [
     tipo: 'videos',
     countLabel: `${VIDEOS.length} vídeos`,
     previews: VIDEOS.slice(0, 3).map((v) => v.poster?.w1024 || v.poster?.w512 || ''),
-    deco: '/assets/img/elements/claquete-3d.png',
+    deco: '/assets/img/elements/claquete-3d.webp',
   },
 ];
 
