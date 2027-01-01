@@ -74,9 +74,14 @@ function playUiClick(kind = 'tap') {
 
 function initThemeToggle() {
   const btn = document.getElementById('theme-toggle');
+  const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('gl-theme', theme);
+    if (metaScheme) metaScheme.setAttribute('content', theme);
+    if (metaThemeColor) metaThemeColor.setAttribute('content', theme === 'dark' ? '#160924' : '#f8f3fc');
     if (btn) {
       btn.innerHTML =
         theme === 'dark'

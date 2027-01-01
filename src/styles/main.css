@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --font-signature: 'Great Vibes', cursive;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -17,6 +18,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --ink: #f8f4fc;
   --ink-muted: #d6c8eb;
   --ink-soft: #b8a3d8;
