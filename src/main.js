@@ -31,7 +31,66 @@ let activeFolderId = null;
 let lbItems = [];
 let lbIndex = 0;
 
-// ===== CENA ANIMADA PADRONIZADA: BORBOLETAS, RAPOSINHA E BONEQUINHO TIRANDO FOTOS =====
+function drawPastelButterfly(ctx, b, t) {
+  const flap = Math.abs(Math.sin(t * b.flapSpeed + b.phase));
+  const wingW = b.size * (0.32 + flap * 0.68);
+  const wingH = b.size * 0.92;
+  const angle = Math.atan2(b.vy, b.vx) + Math.PI / 2;
+
+  ctx.save();
+  ctx.translate(b.x, b.y);
+  ctx.rotate(angle);
+
+  // Brilho suave ao redor da borboleta
+  ctx.shadowColor = `rgba(${b.tint}, ${b.alpha * 0.9})`;
+  ctx.shadowBlur = 10;
+  ctx.fillStyle = `rgba(${b.tint}, ${b.alpha})`;
+
+  // Asas superiores
+  ctx.beginPath();
+  ctx.ellipse(-wingW * 0.56, -wingH * 0.16, wingW * 0.62, wingH * 0.46, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(wingW * 0.56, -wingH * 0.16, wingW * 0.62, wingH * 0.46, 0.35, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Asas inferiores
+  ctx.fillStyle = `rgba(${b.tint}, ${b.alpha * 0.82})`;
+  ctx.beginPath();
+  ctx.ellipse(-wingW * 0.42, wingH * 0.3, wingW * 0.44, wingH * 0.34, 0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(wingW * 0.42, wingH * 0.3, wingW * 0.44, wingH * 0.34, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Detalhe luminoso interno nas asas
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = `rgba(255, 255, 255, ${b.alpha * 0.55})`;
+  ctx.beginPath();
+  ctx.ellipse(-wingW * 0.5, -wingH * 0.16, wingW * 0.25, wingH * 0.18, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(wingW * 0.5, -wingH * 0.16, wingW * 0.25, wingH * 0.18, 0.35, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawSparkle(ctx, x, y, r, alpha) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+  ctx.beginPath();
+  ctx.moveTo(0, -r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.quadraticCurveTo(0, 0, 0, r);
+  ctx.quadraticCurveTo(0, 0, -r, 0);
+  ctx.quadraticCurveTo(0, 0, 0, -r);
+  ctx.fill();
+  ctx.restore();
+}
+
+// ===== EFEITOS DE FUNDO NO SITE INTEIRO (BORBOLETAS, BOKEH E BRILHOS) =====
 function initButterflies() {
   const canvas = document.getElementById('butterflies-canvas');
   if (!canvas) return;
@@ -60,101 +119,152 @@ function initButterflies() {
     size: 8 + Math.random() * 7,
     phase: Math.random() * Math.PI * 2,
     flapSpeed: 0.09 + Math.random() * 0.05,
-    alpha: 0.24 + Math.random() * 0.18,
+    alpha: 0.22 + Math.random() * 0.18,
     tint: i % 2 === 0 ? '236, 72, 153' : '168, 85, 247',
   }));
 
-  // Borboleta guia que a raposinha e o bonequinho perseguem
+  const bokehOrbs = Array.from({ length: 18 }, (_, i) => ({
+    x: Math.random() * (width || 1200),
+    y: Math.random() * (height || 800),
+    r: 14 + Math.random() * 34,
+    vy: -0.08 - Math.random() * 0.14,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.08 + Math.random() * 0.1,
+    tint: i % 2 === 0 ? '244, 114, 182' : '192, 132, 252',
+  }));
+
+  const sparkles = Array.from({ length: 16 }, () => ({
+    x: Math.random() * (width || 1200),
+    y: Math.random() * (height || 800),
+    r: 3 + Math.random() * 4.5,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.03 + Math.random() * 0.03,
+  }));
+
+  let frame = 0;
+  function animate() {
+    frame++;
+    ctx.clearRect(0, 0, width, height);
+
+    bokehOrbs.forEach((o) => {
+      o.y += o.vy;
+      if (o.y < -60) {
+        o.y = height + 60;
+        o.x = Math.random() * width;
+      }
+      const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+      g.addColorStop(0, `rgba(${o.tint}, ${o.alpha})`);
+      g.addColorStop(1, `rgba(${o.tint}, 0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    sparkles.forEach((s) => {
+      const a = Math.max(0, Math.sin(frame * s.speed + s.phase)) * 0.65;
+      if (a > 0.05) drawSparkle(ctx, s.x, s.y, s.r, a);
+    });
+
+    butterflies.forEach((b) => {
+      b.x += b.vx;
+      b.y += b.vy + Math.sin(frame * 0.02 + b.phase) * 0.18;
+      if (b.x > width + 30) b.x = -30;
+      if (b.x < -30) b.x = width + 30;
+      if (b.y < -30) b.y = height + 30;
+      if (b.y > height + 30) b.y = -30;
+      drawPastelButterfly(ctx, b, frame);
+    });
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// ===== CENA ANIMADA FIXA NO RODAPÉ DA CAPA (RAPOSINHA + BONEQUINHO TIRANDO FOTO) =====
+function initHeroScene() {
+  const canvas = document.getElementById('hero-scene-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 120;
+
+  const resize = () => {
+    const parent = canvas.parentElement;
+    if (!parent) return;
+    width = parent.clientWidth;
+    height = 120;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
   const guideButterfly = {
-    x: Math.max(220, width * 0.35),
-    y: Math.max(200, height - 125),
-    vx: 1.05,
+    x: Math.max(180, (width || 1000) * 0.4),
+    y: 44,
+    vx: 1.15,
     phase: 0,
   };
 
-  // Raposinha padronizada em tons pastel
   const fox = {
-    x: Math.max(120, width * 0.22),
+    x: Math.max(110, (width || 1000) * 0.25),
     yOffset: 0,
     vy: 0,
     dir: 1,
-    jumpCooldown: 90,
+    jumpCooldown: 75,
   };
 
-  // Bonequinho padronizado correndo atrás, parando e tirando foto
   const buddy = {
-    x: Math.max(40, width * 0.1),
+    x: Math.max(30, (width || 1000) * 0.1),
     dir: 1,
-    state: 'run', // 'run' | 'aim' | 'flash'
-    timer: 180,
+    state: 'run',
+    timer: 165,
     flashAlpha: 0,
     flashX: 0,
     flashY: 0,
+    sparkleY: 0,
+    sparkleAlpha: 0,
   };
-
-  function drawButterfly(b, t) {
-    const flap = Math.abs(Math.sin(t * b.flapSpeed + b.phase));
-    const wingW = b.size * (0.35 + flap * 0.65);
-    const wingH = b.size * 0.9;
-    const angle = Math.atan2(b.vy, b.vx) + Math.PI / 2;
-
-    ctx.save();
-    ctx.translate(b.x, b.y);
-    ctx.rotate(angle);
-    ctx.fillStyle = `rgba(${b.tint}, ${b.alpha})`;
-
-    ctx.beginPath();
-    ctx.ellipse(-wingW * 0.55, -wingH * 0.15, wingW * 0.6, wingH * 0.45, -0.35, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(-wingW * 0.4, wingH * 0.3, wingW * 0.42, wingH * 0.32, 0.35, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.ellipse(wingW * 0.55, -wingH * 0.15, wingW * 0.6, wingH * 0.45, 0.35, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(wingW * 0.4, wingH * 0.3, wingW * 0.42, wingH * 0.32, -0.35, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-  }
 
   function drawPastelFox(x, groundY, yOffset, dir, t, isJumping) {
     const stride = isJumping ? 0.55 : Math.sin(t * 0.24) * 0.65;
-    const wag = Math.sin(t * 0.2) * 0.28;
+    const wag = Math.sin(t * 0.22) * 0.3;
 
     ctx.save();
     ctx.translate(x, groundY + yOffset);
     ctx.scale(dir, 1);
-    ctx.globalAlpha = 0.72;
 
-    // Sombra suave no chão (encolhe no pulo)
+    // Sombra suave no chão
     ctx.save();
     ctx.translate(0, -yOffset);
-    ctx.fillStyle = 'rgba(147, 51, 234, 0.14)';
+    ctx.fillStyle = 'rgba(147, 51, 234, 0.16)';
     ctx.beginPath();
-    ctx.ellipse(0, 14, Math.max(10, 20 + yOffset * 0.25), 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 14, Math.max(11, 22 + yOffset * 0.25), 4.5, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    // Cauda fofa balançando
+    // Cauda fofa
     ctx.save();
-    ctx.translate(-16, -2);
+    ctx.translate(-17, -2);
     ctx.rotate(-0.35 + wag);
-    ctx.fillStyle = '#f59e8b';
+    ctx.fillStyle = '#f8a491';
     ctx.beginPath();
-    ctx.ellipse(-10, -4, 14, 7.5, -0.25, 0, Math.PI * 2);
+    ctx.ellipse(-10, -4, 15, 8, -0.25, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = '#fff5f7';
     ctx.beginPath();
-    ctx.ellipse(-19, -6, 6, 4.5, -0.2, 0, Math.PI * 2);
+    ctx.ellipse(-20, -6, 6.5, 5, -0.2, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    // Perninhas animadas
-    ctx.strokeStyle = '#e88b7d';
-    ctx.lineWidth = 4;
+    // Perninhas
+    ctx.strokeStyle = '#ee8f7f';
+    ctx.lineWidth = 4.2;
     ctx.lineCap = 'round';
     [
       [-9, stride * 6],
@@ -169,15 +279,15 @@ function initButterflies() {
     });
 
     // Corpinho
-    ctx.fillStyle = '#f7a593';
+    ctx.fillStyle = '#f9ad9b';
     ctx.beginPath();
-    ctx.ellipse(0, 0, 16, 10, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 16.5, 10.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Peitinho creme
-    ctx.fillStyle = '#fff4f2';
+    ctx.fillStyle = '#fff6f5';
     ctx.beginPath();
-    ctx.ellipse(9, 2, 7, 6, 0.2, 0, Math.PI * 2);
+    ctx.ellipse(9, 2, 7.5, 6, 0.2, 0, Math.PI * 2);
     ctx.fill();
 
     // Cabecinha
@@ -185,41 +295,43 @@ function initButterflies() {
     ctx.translate(15, -10);
     ctx.rotate(isJumping ? -0.18 : Math.sin(t * 0.12) * 0.06);
 
-    // Orelhas
-    ctx.fillStyle = '#f59e8b';
+    ctx.fillStyle = '#f8a491';
     ctx.beginPath();
     ctx.moveTo(-6, -6);
-    ctx.lineTo(-10, -19);
+    ctx.lineTo(-10, -20);
     ctx.lineTo(0, -10);
     ctx.closePath();
     ctx.fill();
 
     ctx.beginPath();
     ctx.moveTo(2, -7);
-    ctx.lineTo(5, -20);
+    ctx.lineTo(5, -21);
     ctx.lineTo(10, -8);
     ctx.closePath();
     ctx.fill();
 
-    // Rosto
-    ctx.fillStyle = '#f7a593';
+    ctx.fillStyle = '#f9ad9b';
     ctx.beginPath();
-    ctx.ellipse(2, -2, 11, 9.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(2, -2, 11.5, 9.8, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Bochecha creme
-    ctx.fillStyle = '#fff5f7';
+    ctx.fillStyle = '#fff6f5';
     ctx.beginPath();
-    ctx.ellipse(5, 2, 8, 5.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(5, 2, 8.2, 5.6, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Olhinho e narizinho
+    // Bochecha rosada
+    ctx.fillStyle = 'rgba(244, 114, 182, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(2, 1.5, 3, 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.fillStyle = '#3b1d5e';
     ctx.beginPath();
-    ctx.arc(6, -3, 1.8, 0, Math.PI * 2);
+    ctx.arc(6.2, -3, 1.9, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.arc(12.5, 0.5, 1.9, 0, Math.PI * 2);
+    ctx.arc(12.8, 0.5, 2, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -229,22 +341,19 @@ function initButterflies() {
   function drawPastelBuddy(x, groundY, dir, state, t) {
     const isRunning = state === 'run';
     const stride = isRunning ? Math.sin(t * 0.22) * 7 : 0;
-    const bob = isRunning ? Math.abs(Math.sin(t * 0.22)) * -3 : 0;
+    const bob = isRunning ? Math.abs(Math.sin(t * 0.22)) * -3.5 : 0;
 
     ctx.save();
     ctx.translate(x, groundY + bob);
     ctx.scale(dir, 1);
-    ctx.globalAlpha = 0.76;
 
-    // Sombra suave
-    ctx.fillStyle = 'rgba(147, 51, 234, 0.14)';
+    ctx.fillStyle = 'rgba(147, 51, 234, 0.16)';
     ctx.beginPath();
-    ctx.ellipse(0, 14 - bob, 14, 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 14 - bob, 15, 4.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Pernas
     ctx.strokeStyle = '#7e22ce';
-    ctx.lineWidth = 4.2;
+    ctx.lineWidth = 4.4;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(-4, 4);
@@ -256,33 +365,34 @@ function initButterflies() {
     ctx.lineTo(4 - stride, 14);
     ctx.stroke();
 
-    // Corpinho pastel lilás/rosa
     ctx.fillStyle = '#c084fc';
     ctx.beginPath();
-    ctx.roundRect(-9, -13, 18, 19, 8);
+    ctx.roundRect(-9.5, -13, 19, 19, 8.5);
     ctx.fill();
 
-    // Cabecinha redonda fofa
     ctx.fillStyle = '#fde6da';
     ctx.beginPath();
-    ctx.arc(0, -21, 10.5, 0, Math.PI * 2);
+    ctx.arc(0, -21, 10.8, 0, Math.PI * 2);
     ctx.fill();
 
-    // Cabelinho/franja lilás suave
     ctx.fillStyle = '#a855f7';
     ctx.beginPath();
-    ctx.arc(-1, -24, 10.5, Math.PI * 0.9, Math.PI * 2.1);
+    ctx.arc(-1, -24, 10.8, Math.PI * 0.9, Math.PI * 2.1);
     ctx.fill();
 
-    // Olhinho
+    // Bochecha rosada
+    ctx.fillStyle = 'rgba(244, 114, 182, 0.38)';
+    ctx.beginPath();
+    ctx.ellipse(3.5, -18, 2.8, 1.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.fillStyle = '#2e1065';
     ctx.beginPath();
-    ctx.arc(5, -20.5, 1.7, 0, Math.PI * 2);
+    ctx.arc(5.2, -20.8, 1.8, 0, Math.PI * 2);
     ctx.fill();
 
-    // Braço + Câmera (levantada quando para pra tirar foto!)
     const camY = isRunning ? -4 : -13;
-    const camX = isRunning ? 10 : 13;
+    const camX = isRunning ? 10 : 13.5;
 
     ctx.strokeStyle = '#f9c7b8';
     ctx.lineWidth = 3.5;
@@ -291,14 +401,13 @@ function initButterflies() {
     ctx.lineTo(camX - 2, camY + 1);
     ctx.stroke();
 
-    // Câmera pastel rosa
     ctx.fillStyle = '#f472b6';
     ctx.beginPath();
-    ctx.roundRect(camX - 4, camY - 4, 11, 8, 2.5);
+    ctx.roundRect(camX - 4, camY - 4, 11.5, 8.5, 2.5);
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(camX + 2.5, camY, 2.4, 0, Math.PI * 2);
+    ctx.arc(camX + 2.5, camY, 2.5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -309,42 +418,30 @@ function initButterflies() {
     frame++;
     ctx.clearRect(0, 0, width, height);
 
-    const groundY = height - 34;
+    const groundY = height - 24;
 
-    // 1. Borboletas discretas pelo site inteiro
-    butterflies.forEach((b) => {
-      b.x += b.vx;
-      b.y += b.vy + Math.sin(frame * 0.02 + b.phase) * 0.18;
-      if (b.x > width + 30) b.x = -30;
-      if (b.x < -30) b.x = width + 30;
-      if (b.y < -30) b.y = height + 30;
-      if (b.y > height + 30) b.y = -30;
-      drawButterfly(b, frame);
-    });
-
-    // 2. Borboleta guia que a raposinha e o bonequinho perseguem
-    guideButterfly.phase += 0.04;
+    guideButterfly.phase += 0.045;
     guideButterfly.x += guideButterfly.vx;
-    if (guideButterfly.x > width - 70) guideButterfly.vx = -Math.abs(guideButterfly.vx);
-    if (guideButterfly.x < 70) guideButterfly.vx = Math.abs(guideButterfly.vx);
-    guideButterfly.y = groundY - 58 + Math.sin(guideButterfly.phase) * 20;
+    if (guideButterfly.x > width - 60) guideButterfly.vx = -Math.abs(guideButterfly.vx);
+    if (guideButterfly.x < 60) guideButterfly.vx = Math.abs(guideButterfly.vx);
+    guideButterfly.y = groundY - 56 + Math.sin(guideButterfly.phase) * 18;
 
-    drawButterfly(
+    drawPastelButterfly(
+      ctx,
       {
         x: guideButterfly.x,
         y: guideButterfly.y,
         vx: guideButterfly.vx,
         vy: Math.cos(guideButterfly.phase) * 0.6,
-        size: 11,
+        size: 11.5,
         phase: 0,
         flapSpeed: 0.18,
-        alpha: 0.72,
+        alpha: 0.85,
         tint: '236, 72, 153',
       },
       frame
     );
 
-    // 3. Raposinha correndo e pulando atrás da borboleta
     const targetFoxX = guideButterfly.x - Math.sign(guideButterfly.vx) * 46;
     const dxFox = targetFoxX - fox.x;
     fox.dir = dxFox >= 0 ? 1 : -1;
@@ -365,7 +462,6 @@ function initButterflies() {
     }
     drawPastelFox(fox.x, groundY, fox.yOffset, fox.dir, frame, fox.yOffset < -2);
 
-    // 4. Bonequinho correndo atrás, parando e tirando foto com flash
     buddy.timer--;
     if (buddy.state === 'run') {
       const targetBuddyX = fox.x - fox.dir * 86;
@@ -377,7 +473,7 @@ function initButterflies() {
       if (buddy.timer <= 0) {
         buddy.state = 'aim';
         buddy.dir = fox.x >= buddy.x ? 1 : -1;
-        buddy.timer = 42;
+        buddy.timer = 40;
       }
     } else if (buddy.state === 'aim') {
       buddy.dir = fox.x >= buddy.x ? 1 : -1;
@@ -387,6 +483,8 @@ function initButterflies() {
         buddy.flashAlpha = 0.95;
         buddy.flashX = buddy.x + buddy.dir * 20;
         buddy.flashY = groundY - 13;
+        buddy.sparkleY = groundY - 34;
+        buddy.sparkleAlpha = 1;
       }
     } else if (buddy.state === 'flash') {
       if (buddy.timer <= 0) {
@@ -397,7 +495,6 @@ function initButterflies() {
 
     drawPastelBuddy(buddy.x, groundY, buddy.dir, buddy.state, frame);
 
-    // Flash suave do clique da foto
     if (buddy.flashAlpha > 0.02) {
       const grad = ctx.createRadialGradient(
         buddy.flashX,
@@ -405,16 +502,22 @@ function initButterflies() {
         2,
         buddy.flashX,
         buddy.flashY,
-        46
+        48
       );
       grad.addColorStop(0, `rgba(255, 255, 255, ${buddy.flashAlpha})`);
       grad.addColorStop(0.45, `rgba(244, 114, 182, ${buddy.flashAlpha * 0.45})`);
       grad.addColorStop(1, 'rgba(244, 114, 182, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(buddy.flashX, buddy.flashY, 46, 0, Math.PI * 2);
+      ctx.arc(buddy.flashX, buddy.flashY, 48, 0, Math.PI * 2);
       ctx.fill();
       buddy.flashAlpha *= 0.86;
+    }
+
+    if (buddy.sparkleAlpha > 0.04) {
+      drawSparkle(ctx, buddy.x + buddy.dir * 16, buddy.sparkleY, 6, buddy.sparkleAlpha);
+      buddy.sparkleY -= 0.45;
+      buddy.sparkleAlpha *= 0.94;
     }
 
     requestAnimationFrame(animate);
@@ -747,6 +850,7 @@ function bindModals() {
 }
 
 initButterflies();
+initHeroScene();
 hydrateProfile();
 hydrateBentoThumbs();
 renderFoldersGrid();
