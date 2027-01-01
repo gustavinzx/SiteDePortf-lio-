@@ -30,6 +30,8 @@ const FOLDERS = [
 let activeFolderId = null;
 let lbItems = [];
 let lbIndex = 0;
+let musicUserMuted = false;
+let musicWasPlayingBeforeVideo = false;
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -664,6 +666,15 @@ function openVideoModal(video) {
   const desc = document.getElementById('vm-desc');
   if (!modal || !player || !video) return;
 
+  const bgMusic = document.getElementById('bg-music');
+  if (bgMusic && !bgMusic.paused) {
+    musicWasPlayingBeforeVideo = true;
+    bgMusic.pause();
+    updateMusicUi(false);
+  } else {
+    musicWasPlayingBeforeVideo = false;
+  }
+
   if (cat) cat.textContent = video.categoriaLabel;
   if (title) title.textContent = video.titulo;
   if (desc) desc.textContent = video.descricao;
@@ -683,6 +694,58 @@ function closeVideoModal() {
   player.load();
   modal.hidden = true;
   document.body.style.overflow = '';
+
+  const bgMusic = document.getElementById('bg-music');
+  if (bgMusic && musicWasPlayingBeforeVideo && !musicUserMuted) {
+    bgMusic.play().then(() => updateMusicUi(true)).catch(() => {});
+  }
+  musicWasPlayingBeforeVideo = false;
+}
+
+function updateMusicUi(playing) {
+  const btn = document.getElementById('music-toggle');
+  const label = document.getElementById('music-label');
+  if (btn) {
+    btn.classList.toggle('is-playing', playing);
+    btn.setAttribute('aria-pressed', String(playing));
+  }
+  if (label) {
+    label.textContent = playing ? 'Música tocando' : 'Tocar música';
+  }
+}
+
+function initBackgroundMusic() {
+  const audio = document.getElementById('bg-music');
+  const btn = document.getElementById('music-toggle');
+  if (!audio || !btn) return;
+
+  audio.volume = 0.24;
+
+  const tryStart = () => {
+    if (musicUserMuted || !audio.paused) return;
+    audio.play().then(() => updateMusicUi(true)).catch(() => {});
+  };
+
+  // Inicia suavemente na primeira interação na página (política dos navegadores)
+  const onFirstGesture = (e) => {
+    if (e.target.closest('#music-toggle')) return;
+    tryStart();
+    window.removeEventListener('pointerdown', onFirstGesture);
+    window.removeEventListener('keydown', onFirstGesture);
+  };
+  window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+  window.addEventListener('keydown', onFirstGesture, { passive: true });
+
+  btn.addEventListener('click', () => {
+    if (audio.paused) {
+      musicUserMuted = false;
+      audio.play().then(() => updateMusicUi(true)).catch(() => {});
+    } else {
+      musicUserMuted = true;
+      audio.pause();
+      updateMusicUi(false);
+    }
+  });
 }
 
 function renderFoldersGrid() {
@@ -924,3 +987,4 @@ renderFoldersGrid();
 bindFolderTriggers();
 bindNavigation();
 bindModals();
+initBackgroundMusic();
