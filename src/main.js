@@ -31,15 +31,15 @@ let activeFolderId = null;
 let lbItems = [];
 let lbIndex = 0;
 
-// ===== BORBOLETAS DISCRETAS VOANDO AO REDOR DA RAPOSINHA =====
+// ===== CENA ANIMADA PADRONIZADA: BORBOLETAS, RAPOSINHA E BONEQUINHO TIRANDO FOTOS =====
 function initButterflies() {
   const canvas = document.getElementById('butterflies-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  let width = 0;
-  let height = 0;
+  let width = window.innerWidth;
+  let height = window.innerHeight;
 
   const resize = () => {
     width = window.innerWidth;
@@ -60,9 +60,37 @@ function initButterflies() {
     size: 8 + Math.random() * 7,
     phase: Math.random() * Math.PI * 2,
     flapSpeed: 0.09 + Math.random() * 0.05,
-    alpha: 0.22 + Math.random() * 0.18,
+    alpha: 0.24 + Math.random() * 0.18,
     tint: i % 2 === 0 ? '236, 72, 153' : '168, 85, 247',
   }));
+
+  // Borboleta guia que a raposinha e o bonequinho perseguem
+  const guideButterfly = {
+    x: Math.max(220, width * 0.35),
+    y: Math.max(200, height - 125),
+    vx: 1.05,
+    phase: 0,
+  };
+
+  // Raposinha padronizada em tons pastel
+  const fox = {
+    x: Math.max(120, width * 0.22),
+    yOffset: 0,
+    vy: 0,
+    dir: 1,
+    jumpCooldown: 90,
+  };
+
+  // Bonequinho padronizado correndo atrás, parando e tirando foto
+  const buddy = {
+    x: Math.max(40, width * 0.1),
+    dir: 1,
+    state: 'run', // 'run' | 'aim' | 'flash'
+    timer: 180,
+    flashAlpha: 0,
+    flashX: 0,
+    flashY: 0,
+  };
 
   function drawButterfly(b, t) {
     const flap = Math.abs(Math.sin(t * b.flapSpeed + b.phase));
@@ -92,10 +120,198 @@ function initButterflies() {
     ctx.restore();
   }
 
+  function drawPastelFox(x, groundY, yOffset, dir, t, isJumping) {
+    const stride = isJumping ? 0.55 : Math.sin(t * 0.24) * 0.65;
+    const wag = Math.sin(t * 0.2) * 0.28;
+
+    ctx.save();
+    ctx.translate(x, groundY + yOffset);
+    ctx.scale(dir, 1);
+    ctx.globalAlpha = 0.72;
+
+    // Sombra suave no chão (encolhe no pulo)
+    ctx.save();
+    ctx.translate(0, -yOffset);
+    ctx.fillStyle = 'rgba(147, 51, 234, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(0, 14, Math.max(10, 20 + yOffset * 0.25), 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Cauda fofa balançando
+    ctx.save();
+    ctx.translate(-16, -2);
+    ctx.rotate(-0.35 + wag);
+    ctx.fillStyle = '#f59e8b';
+    ctx.beginPath();
+    ctx.ellipse(-10, -4, 14, 7.5, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff5f7';
+    ctx.beginPath();
+    ctx.ellipse(-19, -6, 6, 4.5, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Perninhas animadas
+    ctx.strokeStyle = '#e88b7d';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    [
+      [-9, stride * 6],
+      [-3, -stride * 6],
+      [7, -stride * 6],
+      [12, stride * 6],
+    ].forEach(([lx, swing]) => {
+      ctx.beginPath();
+      ctx.moveTo(lx, 5);
+      ctx.lineTo(lx + swing * 0.6, 13 - Math.abs(swing) * 0.25);
+      ctx.stroke();
+    });
+
+    // Corpinho
+    ctx.fillStyle = '#f7a593';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 16, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Peitinho creme
+    ctx.fillStyle = '#fff4f2';
+    ctx.beginPath();
+    ctx.ellipse(9, 2, 7, 6, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cabecinha
+    ctx.save();
+    ctx.translate(15, -10);
+    ctx.rotate(isJumping ? -0.18 : Math.sin(t * 0.12) * 0.06);
+
+    // Orelhas
+    ctx.fillStyle = '#f59e8b';
+    ctx.beginPath();
+    ctx.moveTo(-6, -6);
+    ctx.lineTo(-10, -19);
+    ctx.lineTo(0, -10);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(2, -7);
+    ctx.lineTo(5, -20);
+    ctx.lineTo(10, -8);
+    ctx.closePath();
+    ctx.fill();
+
+    // Rosto
+    ctx.fillStyle = '#f7a593';
+    ctx.beginPath();
+    ctx.ellipse(2, -2, 11, 9.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bochecha creme
+    ctx.fillStyle = '#fff5f7';
+    ctx.beginPath();
+    ctx.ellipse(5, 2, 8, 5.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Olhinho e narizinho
+    ctx.fillStyle = '#3b1d5e';
+    ctx.beginPath();
+    ctx.arc(6, -3, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(12.5, 0.5, 1.9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawPastelBuddy(x, groundY, dir, state, t) {
+    const isRunning = state === 'run';
+    const stride = isRunning ? Math.sin(t * 0.22) * 7 : 0;
+    const bob = isRunning ? Math.abs(Math.sin(t * 0.22)) * -3 : 0;
+
+    ctx.save();
+    ctx.translate(x, groundY + bob);
+    ctx.scale(dir, 1);
+    ctx.globalAlpha = 0.76;
+
+    // Sombra suave
+    ctx.fillStyle = 'rgba(147, 51, 234, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(0, 14 - bob, 14, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pernas
+    ctx.strokeStyle = '#7e22ce';
+    ctx.lineWidth = 4.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-4, 4);
+    ctx.lineTo(-4 + stride, 14);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(4, 4);
+    ctx.lineTo(4 - stride, 14);
+    ctx.stroke();
+
+    // Corpinho pastel lilás/rosa
+    ctx.fillStyle = '#c084fc';
+    ctx.beginPath();
+    ctx.roundRect(-9, -13, 18, 19, 8);
+    ctx.fill();
+
+    // Cabecinha redonda fofa
+    ctx.fillStyle = '#fde6da';
+    ctx.beginPath();
+    ctx.arc(0, -21, 10.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cabelinho/franja lilás suave
+    ctx.fillStyle = '#a855f7';
+    ctx.beginPath();
+    ctx.arc(-1, -24, 10.5, Math.PI * 0.9, Math.PI * 2.1);
+    ctx.fill();
+
+    // Olhinho
+    ctx.fillStyle = '#2e1065';
+    ctx.beginPath();
+    ctx.arc(5, -20.5, 1.7, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Braço + Câmera (levantada quando para pra tirar foto!)
+    const camY = isRunning ? -4 : -13;
+    const camX = isRunning ? 10 : 13;
+
+    ctx.strokeStyle = '#f9c7b8';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(3, -8);
+    ctx.lineTo(camX - 2, camY + 1);
+    ctx.stroke();
+
+    // Câmera pastel rosa
+    ctx.fillStyle = '#f472b6';
+    ctx.beginPath();
+    ctx.roundRect(camX - 4, camY - 4, 11, 8, 2.5);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(camX + 2.5, camY, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   let frame = 0;
   function animate() {
     frame++;
     ctx.clearRect(0, 0, width, height);
+
+    const groundY = height - 34;
+
+    // 1. Borboletas discretas pelo site inteiro
     butterflies.forEach((b) => {
       b.x += b.vx;
       b.y += b.vy + Math.sin(frame * 0.02 + b.phase) * 0.18;
@@ -105,6 +321,102 @@ function initButterflies() {
       if (b.y > height + 30) b.y = -30;
       drawButterfly(b, frame);
     });
+
+    // 2. Borboleta guia que a raposinha e o bonequinho perseguem
+    guideButterfly.phase += 0.04;
+    guideButterfly.x += guideButterfly.vx;
+    if (guideButterfly.x > width - 70) guideButterfly.vx = -Math.abs(guideButterfly.vx);
+    if (guideButterfly.x < 70) guideButterfly.vx = Math.abs(guideButterfly.vx);
+    guideButterfly.y = groundY - 58 + Math.sin(guideButterfly.phase) * 20;
+
+    drawButterfly(
+      {
+        x: guideButterfly.x,
+        y: guideButterfly.y,
+        vx: guideButterfly.vx,
+        vy: Math.cos(guideButterfly.phase) * 0.6,
+        size: 11,
+        phase: 0,
+        flapSpeed: 0.18,
+        alpha: 0.72,
+        tint: '236, 72, 153',
+      },
+      frame
+    );
+
+    // 3. Raposinha correndo e pulando atrás da borboleta
+    const targetFoxX = guideButterfly.x - Math.sign(guideButterfly.vx) * 46;
+    const dxFox = targetFoxX - fox.x;
+    fox.dir = dxFox >= 0 ? 1 : -1;
+    fox.x += dxFox * 0.032;
+
+    fox.jumpCooldown--;
+    if (fox.jumpCooldown <= 0 && fox.yOffset === 0) {
+      fox.vy = -7.2;
+      fox.jumpCooldown = 85 + Math.floor(Math.random() * 65);
+    }
+    if (fox.yOffset < 0 || fox.vy < 0) {
+      fox.yOffset += fox.vy;
+      fox.vy += 0.38;
+      if (fox.yOffset >= 0) {
+        fox.yOffset = 0;
+        fox.vy = 0;
+      }
+    }
+    drawPastelFox(fox.x, groundY, fox.yOffset, fox.dir, frame, fox.yOffset < -2);
+
+    // 4. Bonequinho correndo atrás, parando e tirando foto com flash
+    buddy.timer--;
+    if (buddy.state === 'run') {
+      const targetBuddyX = fox.x - fox.dir * 86;
+      const dxBuddy = targetBuddyX - buddy.x;
+      if (Math.abs(dxBuddy) > 6) {
+        buddy.dir = dxBuddy >= 0 ? 1 : -1;
+        buddy.x += Math.sign(dxBuddy) * Math.min(Math.abs(dxBuddy), 1.45);
+      }
+      if (buddy.timer <= 0) {
+        buddy.state = 'aim';
+        buddy.dir = fox.x >= buddy.x ? 1 : -1;
+        buddy.timer = 42;
+      }
+    } else if (buddy.state === 'aim') {
+      buddy.dir = fox.x >= buddy.x ? 1 : -1;
+      if (buddy.timer <= 0) {
+        buddy.state = 'flash';
+        buddy.timer = 24;
+        buddy.flashAlpha = 0.95;
+        buddy.flashX = buddy.x + buddy.dir * 20;
+        buddy.flashY = groundY - 13;
+      }
+    } else if (buddy.state === 'flash') {
+      if (buddy.timer <= 0) {
+        buddy.state = 'run';
+        buddy.timer = 170 + Math.floor(Math.random() * 90);
+      }
+    }
+
+    drawPastelBuddy(buddy.x, groundY, buddy.dir, buddy.state, frame);
+
+    // Flash suave do clique da foto
+    if (buddy.flashAlpha > 0.02) {
+      const grad = ctx.createRadialGradient(
+        buddy.flashX,
+        buddy.flashY,
+        2,
+        buddy.flashX,
+        buddy.flashY,
+        46
+      );
+      grad.addColorStop(0, `rgba(255, 255, 255, ${buddy.flashAlpha})`);
+      grad.addColorStop(0.45, `rgba(244, 114, 182, ${buddy.flashAlpha * 0.45})`);
+      grad.addColorStop(1, 'rgba(244, 114, 182, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(buddy.flashX, buddy.flashY, 46, 0, Math.PI * 2);
+      ctx.fill();
+      buddy.flashAlpha *= 0.86;
+    }
+
     requestAnimationFrame(animate);
   }
   animate();
