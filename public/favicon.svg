@@ -1,21 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <defs>
-    <linearGradient id="glBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f472b6"/>
-      <stop offset="50%" stop-color="#c084fc"/>
-      <stop offset="100%" stop-color="#7e22ce"/>
+    <linearGradient id="glBg" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="55%" stop-color="#f3e8ff"/>
+      <stop offset="100%" stop-color="#fce7f3"/>
     </linearGradient>
-    <linearGradient id="glRing" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0.4"/>
+    <linearGradient id="glStroke" x1="20" y1="18" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="55%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+    <linearGradient id="camFill" x1="36" y1="20" x2="84" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#c084fc"/>
     </linearGradient>
   </defs>
-  <rect x="6" y="6" width="108" height="108" rx="32" fill="url(#glBg)"/>
-  <circle cx="60" cy="60" r="44" stroke="url(#glRing)" stroke-width="2" stroke-dasharray="6 4"/>
-  <circle cx="60" cy="60" r="37" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
-  <!-- Monograma GL entrelaçado estilo joia/editorial -->
-  <path d="M54 39C43 39 35 47.5 35 59.5C35 71.5 43 80 54 80C61.5 80 66.5 76 68 71V60H53" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M68 38V80H86" stroke="#fdf2f8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Estrela de luz -->
-  <path d="M84 34L85.8 38.2L90 40L85.8 41.8L84 46L82.2 41.8L78 40L82.2 38.2L84 34Z" fill="#ffffff"/>
+  <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#glBg)" stroke="#f9a8d4" stroke-opacity="0.55" stroke-width="2.5"/>
+  <path d="M27 25C27 29.5 29.5 32 34 32C29.5 32 27 34.5 27 39C27 34.5 24.5 32 20 32C24.5 32 27 29.5 27 25Z" fill="#f472b6"/>
+  <path d="M93 21C93 24.2 94.8 26 98 26C94.8 26 93 27.8 93 31C93 27.8 91.2 26 88 26C91.2 26 93 24.2 93 21Z" fill="#c084fc"/>
+  <path d="M51 23C52 20.5 54 19.5 56.5 19.5H63.5C66 19.5 68 20.5 69 23L71 26H49L51 23Z" fill="url(#camFill)"/>
+  <rect x="40" y="25.5" width="40" height="23.5" rx="7" fill="url(#camFill)"/>
+  <circle cx="60" cy="37.2" r="8.2" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="60" cy="37.2" r="5.2" fill="url(#glStroke)"/>
+  <circle cx="58.2" cy="35.4" r="1.6" fill="#ffffff" fill-opacity="0.9"/>
+  <g stroke="url(#glStroke)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M54 63.5C50.5 59.2 44.5 57.5 38.5 59.2C30.5 61.5 26 69.5 27.5 78.2C29 87 36.2 92.5 45 91.5C52 90.7 56.5 85.8 56.5 79.5H45.5"/>
+    <path d="M67 59V85.5C67 89 69.2 91.2 72.8 91.2H89.5"/>
+  </g>
+  <path d="M89.5 82.5C89.5 80.8 91.8 80 93 81.4C94.2 80 96.5 80.8 96.5 82.5C96.5 84.7 93 87 93 87C93 87 89.5 84.7 89.5 82.5Z" fill="#ec4899"/>
 </svg>
