@@ -713,7 +713,7 @@ function openLightbox(items, idx) {
 
   img.src = item.w1920 || item.w1024 || item.src;
   img.alt = item.alt || item.titulo || '';
-  if (cap) cap.textContent = `${lbIndex + 1} / ${lbItems.length} — ${item.titulo || ''}`;
+  if (cap) cap.textContent = `${lbIndex + 1} / ${lbItems.length}`;
 
   lb.hidden = false;
   document.body.style.overflow = 'hidden';
