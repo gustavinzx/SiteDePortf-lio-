@@ -558,9 +558,10 @@ function initHeroScene() {
 
     guideButterfly.phase += 0.045;
     guideButterfly.x += guideButterfly.vx;
-    if (guideButterfly.x > width - 60) guideButterfly.vx = -Math.abs(guideButterfly.vx);
-    if (guideButterfly.x < 60) guideButterfly.vx = Math.abs(guideButterfly.vx);
-    guideButterfly.y = groundY - 56 + Math.sin(guideButterfly.phase) * 18;
+    const edgeMargin = width < 480 ? 34 : 60;
+    if (guideButterfly.x > width - edgeMargin) guideButterfly.vx = -Math.abs(guideButterfly.vx);
+    if (guideButterfly.x < edgeMargin) guideButterfly.vx = Math.abs(guideButterfly.vx);
+    guideButterfly.y = groundY - 52 + Math.sin(guideButterfly.phase) * 16;
 
     drawPastelButterfly(
       ctx,
@@ -578,10 +579,11 @@ function initHeroScene() {
       frame
     );
 
-    const targetFoxX = guideButterfly.x - Math.sign(guideButterfly.vx) * 46;
+    const foxOffset = width < 480 ? 32 : 46;
+    const targetFoxX = Math.max(24, Math.min(width - 24, guideButterfly.x - Math.sign(guideButterfly.vx) * foxOffset));
     const dxFox = targetFoxX - fox.x;
     fox.dir = dxFox >= 0 ? 1 : -1;
-    fox.x += dxFox * 0.032;
+    fox.x = Math.max(24, Math.min(width - 24, fox.x + dxFox * 0.035));
 
     fox.jumpCooldown--;
     if (fox.jumpCooldown <= 0 && fox.yOffset === 0) {
@@ -598,13 +600,14 @@ function initHeroScene() {
     }
     drawPastelFox(fox.x, groundY, fox.yOffset, fox.dir, frame, fox.yOffset < -2);
 
+    const buddyFollowDist = width < 480 ? 54 : 86;
     buddy.timer--;
     if (buddy.state === 'run') {
-      const targetBuddyX = fox.x - fox.dir * 86;
+      const targetBuddyX = Math.max(22, Math.min(width - 22, fox.x - fox.dir * buddyFollowDist));
       const dxBuddy = targetBuddyX - buddy.x;
       if (Math.abs(dxBuddy) > 6) {
         buddy.dir = dxBuddy >= 0 ? 1 : -1;
-        buddy.x += Math.sign(dxBuddy) * Math.min(Math.abs(dxBuddy), 1.45);
+        buddy.x = Math.max(22, Math.min(width - 22, buddy.x + Math.sign(dxBuddy) * Math.min(Math.abs(dxBuddy), 1.45)));
       }
       if (buddy.timer <= 0) {
         buddy.state = 'aim';
